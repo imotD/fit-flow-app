@@ -23,3 +23,12 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Zero `any`, zero import lintas layer; `progress.ts → workout.ts` satu arah.
 - Test: `src/models/__tests__/result.test.ts` (5 test).
 - Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 5 passed.
+
+#### PBI-0.3 – Native Bridge Wrapper & Android SAF ✅
+- **Host Android dipulihkan** (sebelumnya manifest menunjuk class yang tidak ada): `SparklingApplication`, `SplashActivity`, `SparklingHostRouterDepend`, `BuiltinTemplateProvider` (adaptasi template Sparkling 2.0.1, paket `com.tomlabs.fitflow`).
+- **Modul native Kotlin** (`android/.../fitflow/bridge/`): `WakeLockMethod` (`FLAG_KEEP_SCREEN_ON`), `AudioEngine` + preload/play/setAudioPhase (SoundPool + AudioFocus MAY_DUCK), `StorageMethods` (SharedPreferences privat `fit_flow_prefs`), `StorageSafMethods` + `SafProxyActivity` (SAF CreateDocument/OpenDocument via `ActivityResultContracts`, cancel → `cancelled`, pending callback dibersihkan).
+- **TS wrapper** (`src/native/` dipecah < 150 baris): semua API `Promise<Result<T, AppError>>`, mapper respons murni `bridgeResponse.ts`, `playAudio` bertipe `SoundId`, guard `isOk`. Dependency `sparkling-method@2.0.1` (pnpm).
+- Graceful fallback: kegagalan wakeLock/audio/asset hilang/tanpa activity tidak menghentikan latihan; tidak ada auto-wipe storage.
+- Test: `src/native/__tests__/bridgeResponse.test.ts` (mapper & type guard).
+- Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 12 passed · `./gradlew assembleDebug` exit 0 (APK 70 MB debug; target < 20 MB diuji di Sprint 4/release).
+- Tertunda: smoke test perangkat Xiaomi Redmi Note 11 (device belum terhubung saat QA); checklist 15 poin sudah disiapkan.

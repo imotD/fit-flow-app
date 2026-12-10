@@ -25,7 +25,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-0.2 – Kontrak Model Data & Typed Result (`src/models/`)
 - Implementasikan `workout.ts`, `progress.ts` (termasuk themeMode, audioLanguage, defaultMuted), `bridge.ts`, tipe diskriminan `Result<T, AppError>`, dan konstanta soundId.
 
-### [ ] PBI-0.3 – Native Bridge Wrapper & Android SAF (`src/native/` & Kotlin)
+### [x] PBI-0.3 – Native Bridge Wrapper & Android SAF (`src/native/` & Kotlin)
 - Bungkus `workout.wakeLock`, `workout.audio`, dan `workout.storage` ke fungsi bertipe ketat yang mengembalikan `Result<T, AppError>` dengan graceful fallback.
 - Tambahkan method `exportJsonFile` dan `importJsonFile` berbasis Android Storage Access Framework (SAF) di Kotlin.
 

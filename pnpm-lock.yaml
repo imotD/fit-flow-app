@@ -11,6 +11,9 @@ importers:
       '@lynx-js/react':
         specifier: ^0.116.2
         version: 0.116.5(@lynx-js/types@3.9.0)(@types/react@18.3.32)
+      sparkling-method:
+        specifier: 2.0.1
+        version: 2.0.1
       sparkling-navigation:
         specifier: ^2.0.1
         version: 2.0.1

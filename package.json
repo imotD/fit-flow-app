@@ -11,6 +11,7 @@
   "type": "module",
   "dependencies": {
     "@lynx-js/react": "^0.116.2",
+    "sparkling-method": "2.0.1",
     "sparkling-navigation": "^2.0.1"
   },
   "devDependencies": {

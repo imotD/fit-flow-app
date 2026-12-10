@@ -1,0 +1,53 @@
+/* Fit Flow — Navigasi tab bawah 3 tab (DESIGN v1.0 §3, pill --brand-surface). */
+
+.bottom-tab-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Target sentuh wajib >= 48px (--touch-min). */
+.bottom-tab {
+  flex: 1;
+  min-height: var(--touch-min);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 0;
+}
+
+.bottom-tab__pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 2px 18px;
+  border-radius: var(--radius-lg);
+  background-color: transparent;
+}
+
+.bottom-tab__pill--active {
+  background-color: var(--brand-surface);
+}
+
+.bottom-tab__icon {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+}
+
+.bottom-tab__icon--active {
+  color: var(--brand-primary);
+}
+
+.bottom-tab__label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.bottom-tab__label--active {
+  color: var(--brand-primary);
+}

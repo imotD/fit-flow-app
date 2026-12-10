@@ -7,6 +7,14 @@ import { createVitestConfig } from '@lynx-js/react/testing-library/vitest-config
 const defaultConfig = await createVitestConfig()
 const config = defineConfig({
   test: {
+    // lynx-ui Button -> @lynx-js/react-use -> react-use/esm (import relative
+    // tanpa ekstensi; Node ESM ketak gagal resolusi). Inline agar Vite yang
+    // memproses & meresolusi ekstensi.
+    server: {
+      deps: {
+        inline: [/react-use/],
+      },
+    },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'lcov', 'html'],

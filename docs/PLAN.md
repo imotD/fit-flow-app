@@ -46,7 +46,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Verifikasi & lengkapi token semantik yang sudah dibuat di PBI-0.1 (`src/styles/tokens.css`): Light Mode (#F8F9FC), Dark Mode (#0D0E14, `.dark`), aksen ungu gelap (#5B3CC4 / #7C5DFA). Dilarang membuat ulang/menimpa token dari nol.
 - Petakan token ke utility Tailwind CSS (warna, spacing, touch target).
 
-### [ ] PBI-1.2 – Slicing Komponen Inti (`src/components/`)
+### [x] PBI-1.2 – Slicing Komponen Inti (`src/components/`)
 - Bangun `ExerciseVisual.tsx` (tumpukan 2 WebP position: absolute + opacity toggle & fallback siluet), `BlindTapOverlay.tsx` (elemen sibling z-index: 10), `WeightStepper.tsx` (tombol lynx-ui - / + 64px), dan `BottomTabBar.tsx`.
 
 ### [ ] PBI-1.3 – UI Slicing 3 Tab Utama (HomeView, ProgressView, SettingsView)
@@ -99,3 +99,4 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 
 ### [ ] PBI-4.3 – Verifikasi Release Build & Backup End-to-End
 - Uji build release Gradle dan pastikan seluruh alur Export/Import JSON, Light/Dark Mode, serta Mute Total berjalan tanpa kendala.
+- Kejar budget APK < 20 MB: arm64-only untuk Redmi Note 11 (drop `armeabi-v7a`), keluarkan `liblynx_debug.so`/`liblynxdevtool.so` dari release, evaluasi ABI split/AAB. Baseline release tanpa aset final: 71,6 MB (QA PBI-1.2).

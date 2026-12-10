@@ -46,24 +46,3 @@
   font-size: var(--font-md);
 }
 
-.tab-bar {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.tab-bar__item {
-  flex: 1;
-  height: var(--touch-min);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--font-md);
-  color: var(--text-secondary);
-}
-
-.tab-bar__item--active {
-  color: var(--brand-primary);
-}

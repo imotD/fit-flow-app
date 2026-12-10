@@ -1,0 +1,46 @@
+/* Fit Flow — Kartu WeightStepper (DESIGN v1.0 §3, tombol 64px). */
+
+.weight-stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  gap: 12px;
+}
+
+/* Tombol lynx-ui 64x64 (token --touch-workout), target sentuh aman. */
+.weight-stepper__btn {
+  width: var(--touch-workout);
+  height: var(--touch-workout);
+  min-width: var(--touch-workout);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-surface);
+}
+
+.weight-stepper__sign {
+  font-size: var(--font-lg);
+  color: var(--brand-primary);
+}
+
+.weight-stepper__value-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.weight-stepper__value {
+  font-size: var(--font-xl);
+  color: var(--text-primary);
+}
+
+.weight-stepper__label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}

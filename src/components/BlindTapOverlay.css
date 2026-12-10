@@ -1,0 +1,15 @@
+/* Fit Flow — Overlay sentuh sibling untuk Pause/Resume (DESIGN v1.0 §3). */
+
+/* SIBLING overlay: z-index 10. Kontainer tombol interaktif (Akhiri,
+   WeightStepper, Lewati Istirahat, bottom sheet Pause 4 tombol) WAJIB
+   menjadi sibling terpisah dengan z-index: 20 — bukan anak overlay ini,
+   karena catchtap ReactLynx tidak memblokir bubbling ke bindtap parent. */
+.blind-tap-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: transparent;
+}

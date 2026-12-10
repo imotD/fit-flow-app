@@ -63,3 +63,14 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - `tokens.css` diverifikasi 100% identik DESIGN §2 (28 token Light + 17 Dark), tidak diubah.
 - Bukti utility ter-compile: `bg-surface`, `text-sm`, `min-h-touch` → var token di bundel; tanpa preflight.
 - Verifikasi: `tsc` 0 · `test` 48 passed · `build` 110.0 kB · `assembleDebug` 0.
+
+#### PBI-1.2 – Slicing Komponen Inti ✅
+- `ExerciseVisual` (+ `ExerciseVisualFallback`): 2 `<image>` start/end ter-mount bersamaan, posisi absolute inset 0, `src` statis, hanya opacity 1↔0 per `frame`; fallback siluet + inisial saat `images: null` atau `binderror`.
+- `BlindTapOverlay`: sibling `position: fixed; inset: 0; z-index: 10`, `bindtap` (bukan catchtap), tanpa children; aturan kontainer tombol `z-index: 20` didokumentasikan.
+- `WeightStepper`: lynx-ui `Button` 64×64, format koma, clamp ≥ 0, null → `—`, step 0,5/1 aman dari float drift (`round1`).
+- `BottomTabBar`: Beranda/Progres/Pengaturan, pill aktif `--brand-surface`/`--brand-primary`, touch ≥ 48px.
+- `RootNavigator` memakai `BottomTabBar` (tab bar sementara dihapus); placeholder layar tetap.
+- `vitest.config.ts`: `server.deps.inline: [/react-use/]` (resolusi ESM transitive lynx-ui).
+- Test: 4 file komponen; total suite **65 test / 13 file**.
+- Verifikasi: `tsc` 0 · `test` 65 passed · `build` 112.6 kB · `assembleDebug` 0.
+- Risiko dicatat: APK release baseline 71,6 MB (> budget 20 MB) — tuas arm64-only/exclude debug libs dipindah eksplisit ke PBI-4.3.

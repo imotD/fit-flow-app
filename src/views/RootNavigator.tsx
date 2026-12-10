@@ -4,6 +4,8 @@
 
 import type { FullscreenRoute, TabRoute } from '../viewmodels/navigationReducer.js';
 
+import { BottomTabBar } from '../components/BottomTabBar.js';
+
 import './RootNavigator.css';
 
 export interface RootNavigatorProps {
@@ -13,8 +15,6 @@ export interface RootNavigatorProps {
   onSwitchTab: (tab: TabRoute) => void;
   onBack: () => void;
 }
-
-const TAB_ORDER: readonly TabRoute[] = ['home', 'progress', 'settings'];
 
 const TAB_LABELS: Record<TabRoute, string> = {
   home: 'Home',
@@ -79,21 +79,7 @@ export function RootNavigator(props: RootNavigatorProps) {
   return (
     <view className="root-nav">
       <TabPlaceholder route={activeTab} />
-      <view className="tab-bar bg-surface">
-        {TAB_ORDER.map((tab) => (
-          <text
-            key={tab}
-            className={
-              tab === activeTab
-                ? 'tab-bar__item tab-bar__item--active flex-1 min-h-touch'
-                : 'tab-bar__item flex-1 min-h-touch'
-            }
-            bindtap={() => onSwitchTab(tab)}
-          >
-            {TAB_LABELS[tab]}
-          </text>
-        ))}
-      </view>
+      <BottomTabBar activeTab={activeTab} onSelect={onSwitchTab} />
     </view>
   );
 }

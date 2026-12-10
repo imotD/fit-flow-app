@@ -29,7 +29,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Bungkus `workout.wakeLock`, `workout.audio`, dan `workout.storage` ke fungsi bertipe ketat yang mengembalikan `Result<T, AppError>` dengan graceful fallback.
 - Tambahkan method `exportJsonFile` dan `importJsonFile` berbasis Android Storage Access Framework (SAF) di Kotlin.
 
-### [ ] PBI-0.4 – Pure Engine: Drift Timer, Audio Cue Planner & State Machine (`src/engine/`)
+### [x] PBI-0.4 – Pure Engine: Drift Timer, Audio Cue Planner & State Machine (`src/engine/`)
 - Implementasikan `driftTimer.ts` (1 jam acuan + kompensasi pausedAt).
 - Implementasikan `audioCuePlanner.ts` (dukungan Mute Total), dan `workoutMachine.ts` (FSM lengkap termasuk Selesaikan Set Ini).
 - Tulis unit test untuk skenario pause/resume, selesai set parsial, dan mode Mute Total.

@@ -32,3 +32,10 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test: `src/native/__tests__/bridgeResponse.test.ts` (mapper & type guard).
 - Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 12 passed · `./gradlew assembleDebug` exit 0 (APK 70 MB debug; target < 20 MB diuji di Sprint 4/release).
 - Tertunda: smoke test perangkat Xiaomi Redmi Note 11 (device belum terhubung saat QA); checklist 15 poin sudah disiapkan.
+
+#### PBI-0.4 – Pure Engine: Drift Timer, Audio Cue Planner & State Machine ✅
+- `src/engine/driftTimer.ts`: timer murni inject `nowMs`, akurat lintas 1 jam, pause/resume dengan kompensasi `pausedAt` eksak (immutable).
+- `src/engine/audioCuePlanner.ts`: `planSetCues` (tick_up/tick_down/REP_DONE + `count_en_*`), clamp reps 1–20 via konstanta, Mute Total → phase tetap & `soundId null`; helper `phaseAtElapsed`/`frameAtElapsed`.
+- `src/engine/workoutMachine.ts` (+ `machineTypes`/`machineTransitions`/`machineTicks`): FSM `IDLE→COUNTDOWN→ACTIVE_SET→PAUSED/REST→SUMMARY→COMPLETED`, TICK idempoten via kursor jendela (tanpa loop 60fps), `FINISH_SET` mid-rep mencatat rep penuh, `SKIP_EXERCISE`, status sesi completed/partial, efek deklaratif (`play_sound`, `set_audio_phase`) tanpa eksekusi.
+- Test: total **39 test / 7 file** (driftTimer, audioCuePlanner, workoutMachine, workoutMachinePause).
+- Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 39 passed.

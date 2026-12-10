@@ -34,16 +34,17 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Implementasikan `audioCuePlanner.ts` (dukungan Mute Total), dan `workoutMachine.ts` (FSM lengkap termasuk Selesaikan Set Ini).
 - Tulis unit test untuk skenario pause/resume, selesai set parsial, dan mode Mute Total.
 
-### [ ] PBI-0.5 – Global Error Boundary & Root Navigation (App.tsx)
-- Buat `ErrorBoundary.tsx` (layar pemulihan dengan tombol "Muat Ulang Layar") serta state-based navigation stack ringan (3 Tab Utama + 4 Layar Fullscreen) beserta manajemen tema `.dark` / light / system.
+### [ ] PBI-0.5 – Global Error Boundary & Root Navigation (`src/pages/main/App.tsx`)
+- Buat `src/components/ErrorBoundary.tsx` (layar pemulihan dengan tombol "Muat Ulang Layar") serta state-based navigation stack ringan (3 Tab Utama + 4 Layar Fullscreen) beserta manajemen tema `.dark` / light / system di `src/pages/main/App.tsx`.
 
 ## Sprint 1: Design System (lynx-ui + Tailwind CSS) & UI Slicing 7 Layar
 
 **Sprint Goal:** Mengimplementasikan sistem desain Light & Dark Mode beraksen ungu gelap (DESIGN v1.0) menggunakan komponen lynx-ui + Tailwind CSS, serta melakukan UI slicing seluruh 7 layar dengan data mock hingga nyaman dilihat di Redmi Note 11.
 
-### [ ] PBI-1.1 – Konfigurasi lynx-ui, Tailwind CSS & tokens.css
+### [ ] PBI-1.1 – Konfigurasi lynx-ui & Tailwind CSS (Verifikasi Token)
 - Pasang `lynx-ui` dan konfigurasi Tailwind CSS di Rspeedy.
-- Implementasikan variabel semantik Light Mode (#F8F9FC) dan Dark Mode (#0D0E14, `.dark`) dengan warna ikonik ungu gelap (#5B3CC4 / #7C5DFA) di `src/styles/tokens.css`.
+- Verifikasi & lengkapi token semantik yang sudah dibuat di PBI-0.1 (`src/styles/tokens.css`): Light Mode (#F8F9FC), Dark Mode (#0D0E14, `.dark`), aksen ungu gelap (#5B3CC4 / #7C5DFA). Dilarang membuat ulang/menimpa token dari nol.
+- Petakan token ke utility Tailwind CSS (warna, spacing, touch target).
 
 ### [ ] PBI-1.2 – Slicing Komponen Inti (`src/components/`)
 - Bangun `ExerciseVisual.tsx` (tumpukan 2 WebP position: absolute + opacity toggle & fallback siluet), `BlindTapOverlay.tsx` (elemen sibling z-index: 10), `WeightStepper.tsx` (tombol lynx-ui - / + 64px), dan `BottomTabBar.tsx`.
@@ -55,12 +56,12 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Slice WorkoutDetailView, WorkoutEditorView (dipecah menjadi sub-komponen kecil < 150 baris), ActiveWorkoutView (3 kondisi: Active, Paused 4 tombol besar 2×2, Rest), dan SessionSummaryView.
 - Verifikasi visual & responsivitas sentuhan di Xiaomi Redmi Note 11 sebelum masuk tahap wiring data.
 
-## Sprint 2 (v0.2): Dataset 20 Gerakan, Pembuat Workout & Mesin Latihan Penuh
+## Sprint 2: Dataset 20 Gerakan, Pembuat Workout & Mesin Latihan Penuh
 
 **Sprint Goal:** Menghubungkan UI ke dataset nyata (20 gerakan dasar & 3 workout bawaan), repository workout custom, dan mesin latihan audio-first beserta auto-save draft per set.
 
-### [ ] PBI-2.1 – Kurasi Dataset JSON & Ekstraksi Placeholder WebP
-- Jalankan skrip `scripts/extract-frames.mjs` untuk menghasilkan 40 file placeholder (`<id>-start.webp` & `<id>-end.webp`).
+### [ ] PBI-2.1 – Skrip Ekstraksi, Kurasi Dataset JSON & Placeholder WebP
+- Buat `scripts/extract-frames.mjs` (belum ada; prasyarat ekstraksi) lalu jalankan untuk menghasilkan 40 file placeholder (`<id>-start.webp` & `<id>-end.webp`).
 - Lengkapi `src/data/exercises.json` (20 gerakan: 7 Chest, 7 Leg, 6 Back) dan `src/data/workouts.json` (Chest Day 15 set, Leg Day 15 set, Back Day 16 set).
 
 ### [ ] PBI-2.2 – Repository Gerakan & Workout (`exerciseRepo.ts` & `workoutRepo.ts`)

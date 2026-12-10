@@ -28,9 +28,12 @@ Aplikasi menerapkan pola MVVM (Model–View–ViewModel) yang dipadukan dengan R
 project-root/
 ├── src/
 │   ├── models/
-│   │   ├── workout.ts          # Exercise, Workout, WorkoutItem, Tempo
+│   │   ├── workout.ts          # Exercise, Workout, WorkoutItem, Tempo, SOUND_IDS
 │   │   ├── progress.ts         # WorkoutSession, SetLog, PR, UserGoals, BackupPayload
-│   │   └── bridge.ts           # Kontrak input/output 3 modul native
+│   │   ├── bridge.ts           # Kontrak input/output 3 modul native
+│   │   └── result.ts           # Result<T, AppError> diskriminan
+│   ├── config/
+│   │   └── constants.ts        # REP_MIN/REP_MAX, DEFAULT_TEMPO, STORAGE_KEYS, historyKey
 │   ├── data/
 │   │   ├── exercises.json      # 20 gerakan dasar bawaan (statis)
 │   │   └── workouts.json       # 3 workout bawaan: Chest, Leg, Back (statis)
@@ -65,7 +68,12 @@ project-root/
 │   ├── components/
 │   │   ├── ExerciseVisual.tsx  # Preload + stacked position:absolute opacity toggle
 │   │   ├── BlindTapOverlay.tsx # Elemen sibling khusus Pause/Resume
-│   │   └── WeightStepper.tsx   # Tombol - / + besar (0,5 kg / 1 kg)
+│   │   ├── WeightStepper.tsx   # Tombol - / + besar (0,5 kg / 1 kg)
+│   │   ├── BottomTabBar.tsx    # Navigasi 3 tab utama
+│   │   └── ErrorBoundary.tsx   # Layar pemulihan + "Muat Ulang Layar"
+│   ├── pages/
+│   │   └── main/
+│   │       └── App.tsx         # Root: ErrorBoundary, navigasi state-based, tema
 │   └── styles/
 │       └── tokens.css          # Design tokens (warna, tipografi, spacing)
 ├── scripts/

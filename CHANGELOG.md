@@ -84,3 +84,13 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test: 4 file baru; total **88 test / 17 file**.
 - Verifikasi: `tsc` 0 · `test` 88 passed · `build` 218.1 kB · `assembleDebug` 0.
 - Catatan: APK debug/release masih ~68–70 MB (bobot native Lynx, bukan aset aplikasi); lever tetap di PBI-4.3.
+
+#### PBI-1.4 – UI Slicing 4 Layar Fullscreen ✅
+- **WorkoutDetailView** (dipecah `workoutDetail/`): header kembali/menu ⋯ (Hapus khusus custom), hero ikon + badge + ringkasan 3 kolom, daftar gerakan bernomor 01–05 + badge tempo, banner "Dipandu audio", footer `Salin & Ubah`/`Ubah` + `Mulai Latihan` sesuai `isCustom`.
+- **WorkoutEditorView** (dipecah `workoutEditor/`): nama workout, kartu gerakan dengan urutkan ↑/↓, hapus, stepper SET/REP (1–20) & BEBAN (0,5 kg, format koma), pemilih TEMPO dan ISTIRAHAT 30–120 dtk, bottom sheet 20 gerakan + `+ Buat Gerakan Custom` (no-op, `ponytail:` Sprint 2), tombol Simpan Workout.
+- **ActiveWorkoutView** (dipecah `activeWorkout/`): 3 kondisi `active|paused|rest` — ExerciseVisual stacked WebP/fallback, pill rep, status tempo & audio, `BlindTapOverlay` sibling z-10, bottom sheet pause z-20 dengan 4 tombol 2×2 64px, REST countdown + kartu BERIKUTNYA + `WeightStepper` + Lewati Istirahat.
+- **SessionSummaryView** (dipecah `sessionSummary/`): hero ungu status SESI SELESAI/SEBAGIAN + DURASI/SET/REP, kartu PR kondisional (`--tint-amber-bg`), koreksi beban per gerakan (BW vs KG), banner kelengkapan, Simpan Sesi.
+- `RootNavigator` + `FullscreenRouter` merender 4 layar nyata dari `src/data/mockFullscreen.ts`; alur mock detail→active→paused/rest→summary→back tanpa placeholder.
+- Test `FullscreenSlicing.test.tsx` (4 interaksi wajib); checklist manual Redmi Note 11 di `docs/QA_CHECKLIST.md` (40 baris).
+- Verifikasi: `tsc` 0 · `test` 92 passed / 18 file · `build` 314,2 kB · `assembleDebug` 0 (APK debug 86 MB; budget release tetap PBI-4.3).
+- Revisi reviewer: SET max 10→20, opsi `+ Buat Gerakan Custom` pada sheet pemilih.

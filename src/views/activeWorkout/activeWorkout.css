@@ -1,0 +1,138 @@
+/* Fit Flow — ActiveWorkoutView aktif (DESIGN §4.6). Token semantik. */
+
+.active {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-app);
+}
+
+.active__stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px 20px;
+}
+
+.active__header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.active__header-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.active__set {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--brand-primary);
+}
+
+.active__name {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Tombol Akhiri harus di atas BlindTapOverlay (z-index 20). */
+.active__finish {
+  position: relative;
+  z-index: 20;
+  min-height: var(--touch-min);
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active__finish-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--status-partial);
+}
+
+/* Overlay tap-to-pause: sibling layar penuh, di bawah tombol aksi. */
+.active__tap-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.active__visual {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active__rep-pill {
+  margin-top: 22px;
+  min-width: 200px;
+  padding: 14px 32px;
+  border-radius: 40px;
+  background-color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active__rep {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--brand-on-primary);
+}
+
+.active__status {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.active__status-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.active__paused-pill {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active__paused-pill-text {
+  padding: 8px 18px;
+  border-radius: 30px;
+  background-color: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  font-size: var(--font-sm);
+  font-weight: 700;
+}

@@ -1,0 +1,109 @@
+/* Fit Flow — Summary list/stepper/banner/footer (DESIGN §4.7). Token. */
+
+.summary__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary__item {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.summary__item-name {
+  flex: 1;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary__stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary__step-btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary__step-sign {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.summary__step-value {
+  min-width: 52px;
+  text-align: center;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary__banner {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary__banner--done {
+  background-color: var(--status-done-bg);
+}
+
+.summary__banner--partial {
+  background-color: var(--status-partial-bg);
+}
+
+.summary__banner-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--status-done);
+}
+
+.summary__banner-text--partial {
+  color: var(--status-partial);
+}
+
+.summary__footer {
+  width: 100%;
+  padding: 12px 16px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-app);
+}
+
+.summary__save {
+  width: 100%;
+  min-height: var(--touch-workout);
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary__save-text {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--brand-on-primary);
+}

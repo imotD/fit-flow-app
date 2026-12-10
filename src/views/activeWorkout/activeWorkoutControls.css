@@ -1,0 +1,144 @@
+/* Fit Flow — ActiveWorkoutView paused sheet + REST (DESIGN §4.6). Token. */
+
+.active__sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px 24px;
+  background-color: var(--bg-surface);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.active__sheet-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.active__sheet-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.active__sheet-btn {
+  flex: 1;
+  min-height: var(--touch-workout);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.active__sheet-btn--primary {
+  background-color: var(--brand-primary);
+}
+
+.active__sheet-btn-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.active__sheet-btn-text--on {
+  color: var(--brand-on-primary);
+}
+
+.active__sheet-btn-sub {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+/* Kondisi REST. */
+.active__rest {
+  align-items: center;
+  padding: 24px 16px;
+  gap: 16px;
+}
+
+.active__rest-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.active__rest-eyebrow {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--brand-primary);
+}
+
+.active__rest-workout {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.active__countdown {
+  font-size: var(--font-hero);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.active__next-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.active__next-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.active__next-name {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.active__next-set {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.active__weight {
+  width: 100%;
+}
+
+.active__skip-rest {
+  width: 100%;
+  min-height: var(--touch-workout);
+  margin-top: auto;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active__skip-rest-text {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--brand-primary);
+}

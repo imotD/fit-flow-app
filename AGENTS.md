@@ -1,11 +1,17 @@
 # Fit Flow — Global Engineering Rules (`com.tomlabs.fitflow`)
 
-## 1. Hierarki Dokumen (Single Source of Truth)
-Sebelum menulis atau mengubah kode, wajib merujuk secara berurutan ke:
-1. `docs/PLAN.md` — Cek Sprint & PBI aktif; dilarang melompati Sprint.
+## 0. Anti Baca-Ulang (Hemat Token)
+- **Baca `docs/CONTEXT_PACK.md` dulu** — ini sumber aktif (PBI, file target, seksi dokumen yang relevan). Jangan baca `PLAN/SPEC/DESIGN/PRD` penuh; buka hanya seksi yang dirujuk CONTEXT_PACK.
+- Jangan baca ulang file yang sudah ada di konteks. Prompt/delegasi berisi delta (PBI + file target), bukan ringkasan ulang dokumen.
+- Load skill `lynx-ui` / `reactlynx-best-practices` **hanya untuk PBI yang menyentuh UI**, **sekali** per sesi/agent, lalu jangan reload. PBI non-UI: jangan load skill Lynx.
+- Verifikasi jalankan sekali (orchestrator): laporkan exit code + 1 baris; saat gagal kirim `tail` error saja.
+
+## 1. Hierarki Dokumen (Single Source of Truth, on-demand)
+Rujuk hanya saat dibutuhkan, sesuai pointer `docs/CONTEXT_PACK.md`:
+1. `docs/PLAN.md` — Sprint/PBI & status.
 2. `docs/SPEC.md` — Kontrak MVVM, State Machine, Kotlin Native Bridge, Error Handling.
-3. `docs/DESIGN.md` — Token warna Light/Dark ungu gelap `#5B3CC4`/`#7C5DFA`, komponen `lynx-ui` + Tailwind CSS, tata letak 7 layar.
-4. `docs/PRD.md` — Aturan bisnis & cakupan fitur MVP.
+3. `docs/DESIGN.md` — Token Light/Dark, komponen `lynx-ui` + Tailwind CSS, tata letak 7 layar.
+4. `docs/PRD.md` — Aturan bisnis & cakupan MVP.
 
 ## 2. Larangan Keras Tooling & Platform
 - **WAJIB `pnpm`:** Gunakan `pnpm add`, `pnpm install`, `pnpm run build`, dan `pnpm exec tsc --noEmit`. **DILARANG** menjalankan `npm install` (bug `edgesOut` di Sparkling).

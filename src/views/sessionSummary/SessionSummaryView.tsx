@@ -1,0 +1,41 @@
+// Fit Flow — SessionSummaryView fullscreen presentasional (PBI-1.4, DESIGN §4.7).
+
+import { Button } from '@lynx-js/lynx-ui';
+
+import type { MockSummary } from '../../data/mockFullscreen.js';
+
+import { SummaryExerciseList } from './SummaryExerciseList.js';
+import { SummaryHero } from './SummaryHero.js';
+import { SummaryPrCard } from './SummaryPrCard.js';
+import './sessionSummary.css';
+import './sessionSummaryList.css';
+
+export interface SessionSummaryViewProps {
+  data: MockSummary;
+  onWeightChange: (id: string, kg: number) => void;
+  onSave: () => void;
+}
+
+export function SessionSummaryView(props: SessionSummaryViewProps) {
+  const { data, onWeightChange, onSave } = props;
+  return (
+    <view className="summary">
+      <view className="summary__content">
+        <SummaryHero data={data} />
+        {data.pr !== null && <SummaryPrCard pr={data.pr} />}
+        <text className="summary__section">RINGKASAN GERAKAN</text>
+        <SummaryExerciseList exercises={data.exercises} onWeightChange={onWeightChange} />
+        <view className={data.allSetsDone ? 'summary__banner summary__banner--done' : 'summary__banner summary__banner--partial'}>
+          <text className={data.allSetsDone ? 'summary__banner-text' : 'summary__banner-text summary__banner-text--partial'}>
+            {data.allSetsDone ? 'Semua set tuntas' : 'Sebagian set tuntas'}
+          </text>
+        </view>
+      </view>
+      <view className="summary__footer">
+        <Button className="summary__save" onClick={onSave}>
+          <text className="summary__save-text">Simpan Sesi</text>
+        </Button>
+      </view>
+    </view>
+  );
+}

@@ -52,7 +52,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-1.3 – UI Slicing 3 Tab Utama (HomeView, ProgressView, SettingsView)
 - Slice tata letak dan styling seluruh kartu, kalender aktivitas, grafik SVG/CSS tipis, dan kontrol lynx-ui sesuai DESIGN v1.0 memakai data mock pada kedua tema (Light & Dark).
 
-### [ ] PBI-1.4 – UI Slicing 4 Layar Fullscreen (WorkoutDetail, WorkoutEditor, ActiveWorkout, SessionSummary)
+### [x] PBI-1.4 – UI Slicing 4 Layar Fullscreen (WorkoutDetail, WorkoutEditor, ActiveWorkout, SessionSummary)
 - Slice WorkoutDetailView, WorkoutEditorView (dipecah menjadi sub-komponen kecil < 150 baris), ActiveWorkoutView (3 kondisi: Active, Paused 4 tombol besar 2×2, Rest), dan SessionSummaryView.
 - Verifikasi visual & responsivitas sentuhan di Xiaomi Redmi Note 11 sebelum masuk tahap wiring data.
 

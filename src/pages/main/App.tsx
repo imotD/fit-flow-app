@@ -10,6 +10,7 @@ import { RootNavigator } from '../../views/RootNavigator.js';
 
 import './App.css';
 import '../../styles/tokens.css';
+import '../../styles/tailwind.css';
 
 export function App(props: { onMounted?: () => void }) {
   const { onMounted } = props;

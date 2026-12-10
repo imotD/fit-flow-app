@@ -1,0 +1,3 @@
+/* Fit Flow — entry Tailwind (PBI-1.1). Hanya utilities: preflight/base
+   memakai universal selector yang tidak didukung Lynx CSS. */
+@tailwind utilities;

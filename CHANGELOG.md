@@ -52,3 +52,14 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 ### Sprint 0 — SELESAI ✅
 - Seluruh PBI-0.1 s.d. PBI-0.5 selesai; `tsc`/build/test hijau; APK debug terbangun.
 - Gap terverifikasi saat penutupan: smoke test perangkat Redmi Note 11 (ADB belum terhubung); ukuran APK target < 20 MB baru relevan di build release (APK debug 70 MB universal ABI — wajar).
+
+### Sprint 1 – Design System & UI Slicing
+
+#### PBI-1.1 – Konfigurasi lynx-ui & Tailwind CSS (Verifikasi Token) ✅
+- Dependency pnpm: `@lynx-js/lynx-ui` 3.144.0, `tailwindcss` 3.4.19, `@lynx-js/tailwind-preset` 0.6.0.
+- `tailwind.config.js`: preset Lynx + `presets: []`, `content: src/**/*.{js,ts,jsx,tsx}`, `darkMode: 'class'`; semua warna/font/radius/touch dipetakan ke `var(--token)` (Light/Dark otomatis).
+- `src/styles/tailwind.css`: hanya `@tailwind utilities` (preflight universal selector tak didukung Lynx).
+- `postcss.config.js` terdeteksi Rspeedy; `src/components/ui.ts` barrel tipe `ButtonProps`.
+- `tokens.css` diverifikasi 100% identik DESIGN §2 (28 token Light + 17 Dark), tidak diubah.
+- Bukti utility ter-compile: `bg-surface`, `text-sm`, `min-h-touch` → var token di bundel; tanpa preflight.
+- Verifikasi: `tsc` 0 · `test` 48 passed · `build` 110.0 kB · `assembleDebug` 0.

@@ -34,17 +34,17 @@ const SPRINT_NOTE = 'Slice UI nyata di Sprint 1';
 function TabPlaceholder({ route }: { route: TabRoute }) {
   if (route === 'home') {
     return (
-      <view className="placeholder">
+      <view className="placeholder flex flex-col items-center justify-center">
         <text className="placeholder__brand">Fit Flow</text>
         <text className="placeholder__title">{TAB_LABELS.home}</text>
-        <text className="placeholder__note">{SPRINT_NOTE}</text>
+        <text className="placeholder__note text-sm">{SPRINT_NOTE}</text>
       </view>
     );
   }
   return (
-    <view className="placeholder">
+    <view className="placeholder flex flex-col items-center justify-center">
       <text className="placeholder__title">{TAB_LABELS[route]}</text>
-      <text className="placeholder__note">{SPRINT_NOTE}</text>
+      <text className="placeholder__note text-sm">{SPRINT_NOTE}</text>
     </view>
   );
 }
@@ -79,14 +79,14 @@ export function RootNavigator(props: RootNavigatorProps) {
   return (
     <view className="root-nav">
       <TabPlaceholder route={activeTab} />
-      <view className="tab-bar">
+      <view className="tab-bar bg-surface">
         {TAB_ORDER.map((tab) => (
           <text
             key={tab}
             className={
               tab === activeTab
-                ? 'tab-bar__item tab-bar__item--active'
-                : 'tab-bar__item'
+                ? 'tab-bar__item tab-bar__item--active flex-1 min-h-touch'
+                : 'tab-bar__item flex-1 min-h-touch'
             }
             bindtap={() => onSwitchTab(tab)}
           >

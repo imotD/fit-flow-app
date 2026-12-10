@@ -41,7 +41,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 
 **Sprint Goal:** Mengimplementasikan sistem desain Light & Dark Mode beraksen ungu gelap (DESIGN v1.0) menggunakan komponen lynx-ui + Tailwind CSS, serta melakukan UI slicing seluruh 7 layar dengan data mock hingga nyaman dilihat di Redmi Note 11.
 
-### [ ] PBI-1.1 – Konfigurasi lynx-ui & Tailwind CSS (Verifikasi Token)
+### [x] PBI-1.1 – Konfigurasi lynx-ui & Tailwind CSS (Verifikasi Token)
 - Pasang `lynx-ui` dan konfigurasi Tailwind CSS di Rspeedy.
 - Verifikasi & lengkapi token semantik yang sudah dibuat di PBI-0.1 (`src/styles/tokens.css`): Light Mode (#F8F9FC), Dark Mode (#0D0E14, `.dark`), aksen ungu gelap (#5B3CC4 / #7C5DFA). Dilarang membuat ulang/menimpa token dari nol.
 - Petakan token ke utility Tailwind CSS (warna, spacing, touch target).

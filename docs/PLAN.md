@@ -22,7 +22,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Definisikan konstanta terpusat (batas repetisi 1–20, tempo default [2, 0, 2], key SharedPreferences).
 - Konfigurasi identitas aplikasi Android: `app_name = "Fit Flow"` dan `applicationId = "com.tomlabs.fitflow"`.
 
-### [ ] PBI-0.2 – Kontrak Model Data & Typed Result (`src/models/`)
+### [x] PBI-0.2 – Kontrak Model Data & Typed Result (`src/models/`)
 - Implementasikan `workout.ts`, `progress.ts` (termasuk themeMode, audioLanguage, defaultMuted), `bridge.ts`, tipe diskriminan `Result<T, AppError>`, dan konstanta soundId.
 
 ### [ ] PBI-0.3 – Native Bridge Wrapper & Android SAF (`src/native/` & Kotlin)

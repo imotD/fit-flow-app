@@ -14,3 +14,12 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Scaffold Rspeedy/ReactLynx via pnpm (`@lynx-js/react` 0.116.5, `@lynx-js/rspeedy` 0.13.6). Build script tanpa `--copy` (Android-only).
 - Perbaikan: import `tokens.css` di `App.tsx`, hapus `src/App.css` template (165 baris/26 hex), hapus aset template tak terpakai, hapus `run:ios`, hapus `@ts-nocheck` di `app.config.ts`.
 - Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 1 passed.
+
+#### PBI-0.2 – Kontrak Model Data & Typed Result ✅
+- `src/models/workout.ts`: `Equipment`, `MuscleGroup`, `Tempo` mutable tuple, `Exercise`, `WorkoutItem`, `Workout`, `SOUND_IDS` (29 id sesuai SPEC §5) + `SoundId`.
+- `src/models/progress.ts`: `SetLog`, `WorkoutSession`, `PersonalRecord`, `UserGoals` (`defaultMuted`/`audioLanguage`/`themeMode`), `ActiveSessionDraft`, `StorageData`, `BackupPayload { schemaVersion: 1 }`.
+- `src/models/bridge.ts`: kontrak wakeLock, audio (`preload`/`play`/`setAudioPhase`), storage (`get`/`set`/`remove`/`exportJsonFile`/`importJsonFile`/`getAllKeys`) + `AudioPhase`.
+- `src/models/result.ts`: `AppError` (+6 `AppErrorCode`), `Result<T, AppError>` diskriminan, helper `ok`/`err`/`isOk`.
+- Zero `any`, zero import lintas layer; `progress.ts → workout.ts` satu arah.
+- Test: `src/models/__tests__/result.test.ts` (5 test).
+- Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 5 passed.

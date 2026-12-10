@@ -37,6 +37,7 @@ export function App(props: { onMounted?: () => void }) {
           activeTab={navigation.activeTab}
           current={navigation.current}
           onSwitchTab={navigation.switchTab}
+          onPushScreen={navigation.push}
           onBack={navigation.back}
         />
       </ErrorBoundary>

@@ -1,0 +1,28 @@
+/* Fit Flow — Ring conic-gradient (PBI-1.3). Track token --ring-track-on-primary. */
+
+.progress-ring {
+  position: relative;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring__inner {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  bottom: 9%;
+  left: 9%;
+  border-radius: 50%;
+  background-color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring__value {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--brand-on-primary);
+}

@@ -49,7 +49,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-1.2 – Slicing Komponen Inti (`src/components/`)
 - Bangun `ExerciseVisual.tsx` (tumpukan 2 WebP position: absolute + opacity toggle & fallback siluet), `BlindTapOverlay.tsx` (elemen sibling z-index: 10), `WeightStepper.tsx` (tombol lynx-ui - / + 64px), dan `BottomTabBar.tsx`.
 
-### [ ] PBI-1.3 – UI Slicing 3 Tab Utama (HomeView, ProgressView, SettingsView)
+### [x] PBI-1.3 – UI Slicing 3 Tab Utama (HomeView, ProgressView, SettingsView)
 - Slice tata letak dan styling seluruh kartu, kalender aktivitas, grafik SVG/CSS tipis, dan kontrol lynx-ui sesuai DESIGN v1.0 memakai data mock pada kedua tema (Light & Dark).
 
 ### [ ] PBI-1.4 – UI Slicing 4 Layar Fullscreen (WorkoutDetail, WorkoutEditor, ActiveWorkout, SessionSummary)

@@ -74,3 +74,13 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test: 4 file komponen; total suite **65 test / 13 file**.
 - Verifikasi: `tsc` 0 · `test` 65 passed · `build` 112.6 kB · `assembleDebug` 0.
 - Risiko dicatat: APK release baseline 71,6 MB (> budget 20 MB) — tuas arm64-only/exclude debug libs dipindah eksplisit ke PBI-4.3.
+
+#### PBI-1.3 – UI Slicing 3 Tab Utama ✅
+- **HomeView** (dipecah `home/`): header tanggal + sapaan + avatar, hero target mingguan + `ProgressRing` CSS, banner draft kondisional (Buang/Lanjutkan), 3 kartu workout bawaan + play, grid custom + CTA dashed.
+- **ProgressView** (dipecah `progress/`): kartu streak dark + 4 indikator, kalender bulanan dengan navigasi dan titik status, tren berat + `LineChart` (segmen CSS rotasi, SVG tidak didukung Lynx) + tombol lynx-ui "+ Timbang", progres beban `BarChart` + pemilih gerakan + daftar PR.
+- **SettingsView** (dipecah `settings/`): stepper target, goal berat + progress bar, `SegmentedToggle` tema/bahasa (lynx-ui Button; tab-group tak terkontrol), Switch Mute lynx-ui, row Export/Import.
+- `MainTabs.tsx` mengelola state mock + callback; `RootNavigator` merender 3 tab nyata (fullscreen tetap placeholder PBI-1.4); `App` meneruskan `push`.
+- `tokens.css` +5 token pendukung DESIGN §4 (streak inverse, flame, ring track) Light+Dark.
+- Test: 4 file baru; total **88 test / 17 file**.
+- Verifikasi: `tsc` 0 · `test` 88 passed · `build` 218.1 kB · `assembleDebug` 0.
+- Catatan: APK debug/release masih ~68–70 MB (bobot native Lynx, bukan aset aplikasi); lever tetap di PBI-4.3.

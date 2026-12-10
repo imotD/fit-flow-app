@@ -1,0 +1,134 @@
+/* Fit Flow — Tab Progres (DESIGN v1.0 §4 ProgressView). Semua warna token. */
+
+.progress {
+  flex: 1;
+  width: 100%;
+  background-color: var(--bg-app);
+  padding: 20px 16px 24px;
+}
+
+.progress__eyebrow {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.progress__title {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.progress__card {
+  width: 100%;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.progress__card-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+/* Tren berat & progres beban. */
+.trend__top {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.trend__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.trend__avg {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 6px;
+}
+
+.trend__diff {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--status-done);
+  margin-top: 4px;
+}
+
+.trend__weigh-btn {
+  min-height: var(--touch-min);
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend__weigh-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--brand-on-primary);
+}
+
+.trend__spacer {
+  height: 12px;
+}
+
+.load__picker {
+  margin-bottom: 14px;
+}
+
+.pr__heading {
+  margin-top: 14px;
+}
+
+.pr__row {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.pr__badge {
+  min-width: 40px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.pr__badge-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.pr__name {
+  flex: 1;
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+}
+
+.pr__value {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--brand-primary);
+}

@@ -1,0 +1,33 @@
+/* Fit Flow — Segmented toggle pill (token semantik, Light & Dark). */
+
+.seg-toggle {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.seg-toggle__opt {
+  flex: 1;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+}
+
+.seg-toggle__opt--active {
+  background-color: var(--bg-surface);
+}
+
+.seg-toggle__label {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.seg-toggle__label--active {
+  color: var(--brand-primary);
+  font-weight: 700;
+}

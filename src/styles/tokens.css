@@ -31,6 +31,12 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
+  /* Pelengkap token PBI-1.3: kartu inverse, ring di atas brand, api streak */
+  --bg-inverse: #15161E;
+  --text-on-inverse: #F4F5FA;
+  --text-on-inverse-muted: rgba(255, 255, 255, 0.62);
+  --ring-track-on-primary: rgba(255, 255, 255, 0.28);
+  --flame: #F59E0B;
 }
 
 .dark {
@@ -52,4 +58,9 @@
   --status-partial-bg: #2C1D13;
   --tint-blue-bg: #152536;
   --tint-amber-bg: #2B2312;
+  --bg-inverse: #15161E;
+  --text-on-inverse: #F4F5FA;
+  --text-on-inverse-muted: rgba(255, 255, 255, 0.62);
+  --ring-track-on-primary: rgba(255, 255, 255, 0.28);
+  --flame: #F59E0B;
 }

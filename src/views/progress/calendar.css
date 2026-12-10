@@ -1,0 +1,98 @@
+/* Kalender aktivitas. */
+.cal__nav {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal__arrow {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal__arrow-text {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.cal__month {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cal__weekdays {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 4px;
+}
+
+.cal__weekday {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.cal__grid {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.cal__cell {
+  width: 14.28%;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal__cell--blank {
+  opacity: 0;
+}
+
+.cal__day {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal__day--today {
+  border: 2px solid var(--brand-primary);
+}
+
+.cal__day-text {
+  font-size: var(--font-xs);
+  color: var(--text-primary);
+}
+
+.cal__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+
+.cal__dot--completed {
+  background-color: var(--status-done);
+}
+
+.cal__dot--partial {
+  background-color: var(--status-partial);
+}
+

@@ -1,0 +1,57 @@
+/* Fit Flow — Tab Beranda (DESIGN v1.0 §4 HomeView). Semua warna token. */
+
+.home {
+  flex: 1;
+  width: 100%;
+  background-color: var(--bg-app);
+  padding: 20px 16px 24px;
+}
+
+.home__header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home__header-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.home__date {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.home__greeting {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.home__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--brand-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home__avatar-initial {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.home__section-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 22px 0 12px;
+}
+

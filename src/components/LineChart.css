@@ -1,0 +1,20 @@
+/* Fit Flow — Grafik garis CSS murni: segmen absolut dirotasi + titik ujung. */
+
+.line-chart {
+  position: relative;
+  width: 100%;
+}
+
+.line-chart__seg {
+  position: absolute;
+  background-color: var(--brand-primary);
+  border-radius: 2px;
+}
+
+.line-chart__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-primary);
+}

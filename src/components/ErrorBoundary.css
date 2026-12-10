@@ -1,0 +1,50 @@
+/* Fit Flow — ErrorBoundary fallback (token semantik, Light & Dark). */
+
+.error-boundary {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--bg-app);
+}
+
+.error-boundary__title {
+  font-size: var(--font-xl);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.error-boundary__message {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.error-boundary__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.error-boundary__button {
+  min-width: 220px;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  color: var(--brand-primary);
+  font-size: var(--font-md);
+}
+
+.error-boundary__button--primary {
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}

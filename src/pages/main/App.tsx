@@ -1,17 +1,44 @@
-import { useEffect } from '@lynx-js/react'
+// Fit Flow — Root shell (SPEC v1.0 §2/§8/§9, PBI-0.5).
+// ErrorBoundary > RootNavigator; tema .dark pada root view.
 
-import './App.css'
-import '../../styles/tokens.css'
+import { useCallback, useEffect, useState } from '@lynx-js/react';
+
+import { ErrorBoundary } from '../../components/ErrorBoundary.js';
+import { useNavigationVM } from '../../viewmodels/useNavigationVM.js';
+import { useThemeModeVM } from '../../viewmodels/useThemeModeVM.js';
+import { RootNavigator } from '../../views/RootNavigator.js';
+
+import './App.css';
+import '../../styles/tokens.css';
 
 export function App(props: { onMounted?: () => void }) {
+  const { onMounted } = props;
+  const navigation = useNavigationVM();
+  const theme = useThemeModeVM();
+  // Key bump: remount penuh subtree setelah ErrorBoundary reset.
+  const [resetEpoch, setResetEpoch] = useState(0);
+
   useEffect(() => {
-    props.onMounted?.()
-  }, [props])
+    onMounted?.();
+  }, [onMounted]);
+
+  const handleReset = useCallback(() => setResetEpoch((epoch) => epoch + 1), []);
+  const handleGoHome = useCallback(
+    () => navigation.switchTab('home'),
+    [navigation.switchTab],
+  );
 
   return (
-    <view className="app">
-      <text className="app__title">Fit Flow</text>
-      <text className="app__subtitle">Fondasi MVVM — Sprint 0</text>
+    <view className={theme.resolved === 'dark' ? 'app-root dark' : 'app-root'}>
+      <ErrorBoundary onReset={handleReset} onGoHome={handleGoHome}>
+        <RootNavigator
+          key={resetEpoch}
+          activeTab={navigation.activeTab}
+          current={navigation.current}
+          onSwitchTab={navigation.switchTab}
+          onBack={navigation.back}
+        />
+      </ErrorBoundary>
     </view>
-  )
+  );
 }

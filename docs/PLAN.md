@@ -34,7 +34,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Implementasikan `audioCuePlanner.ts` (dukungan Mute Total), dan `workoutMachine.ts` (FSM lengkap termasuk Selesaikan Set Ini).
 - Tulis unit test untuk skenario pause/resume, selesai set parsial, dan mode Mute Total.
 
-### [ ] PBI-0.5 – Global Error Boundary & Root Navigation (`src/pages/main/App.tsx`)
+### [x] PBI-0.5 – Global Error Boundary & Root Navigation (`src/pages/main/App.tsx`)
 - Buat `src/components/ErrorBoundary.tsx` (layar pemulihan dengan tombol "Muat Ulang Layar") serta state-based navigation stack ringan (3 Tab Utama + 4 Layar Fullscreen) beserta manajemen tema `.dark` / light / system di `src/pages/main/App.tsx`.
 
 ## Sprint 1: Design System (lynx-ui + Tailwind CSS) & UI Slicing 7 Layar

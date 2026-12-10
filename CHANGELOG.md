@@ -39,3 +39,16 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - `src/engine/workoutMachine.ts` (+ `machineTypes`/`machineTransitions`/`machineTicks`): FSM `IDLE→COUNTDOWN→ACTIVE_SET→PAUSED/REST→SUMMARY→COMPLETED`, TICK idempoten via kursor jendela (tanpa loop 60fps), `FINISH_SET` mid-rep mencatat rep penuh, `SKIP_EXERCISE`, status sesi completed/partial, efek deklaratif (`play_sound`, `set_audio_phase`) tanpa eksekusi.
 - Test: total **39 test / 7 file** (driftTimer, audioCuePlanner, workoutMachine, workoutMachinePause).
 - Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (91.9 kB) · `test` 39 passed.
+
+#### PBI-0.5 – Global Error Boundary & Root Navigation ✅
+- `src/components/ErrorBoundary.tsx`: class boundary (`getDerivedStateFromError` + `componentDidCatch`), fallback "Muat Ulang Layar" (reset state + key bump remount) dan "Kembali ke Home" (clear state lalu switch tab). Tanpa blank screen.
+- `src/viewmodels/navigationReducer.ts` + `useNavigationVM.ts`: navigasi state-based 3 tab + stack 4 fullscreen (`push`/`back`/`switchTab`, back kosong no-op, switchTab reset stack).
+- `src/viewmodels/useThemeModeVM.ts`: `system|light|dark` → `resolved`; `system` sementara light (ponytail, sistem+persist di PBI-3.3).
+- `src/views/RootNavigator.tsx`: placeholder 7 layar (slicing nyata di Sprint 1), tab bar sementara, fullscreen menyembunyikan tab bar.
+- `src/pages/main/App.tsx`: `ErrorBoundary > RootNavigator`, class `app-root dark` pada root, `onMounted` dipertahankan.
+- Test: `navigationReducer` (5), `ErrorBoundary` (3, termasuk pemulihan setelah crash transient). Total suite **48 test / 9 file**.
+- Verifikasi: `tsc --noEmit` exit 0 · `build` exit 0 (108.9 kB) · `test` 48 passed · `assembleDebug` exit 0.
+
+### Sprint 0 — SELESAI ✅
+- Seluruh PBI-0.1 s.d. PBI-0.5 selesai; `tsc`/build/test hijau; APK debug terbangun.
+- Gap terverifikasi saat penutupan: smoke test perangkat Redmi Note 11 (ADB belum terhubung); ukuran APK target < 20 MB baru relevan di build release (APK debug 70 MB universal ABI — wajar).

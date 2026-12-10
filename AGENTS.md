@@ -1,0 +1,28 @@
+# Fit Flow — Global Engineering Rules (`com.tomlabs.fitflow`)
+
+## 1. Hierarki Dokumen (Single Source of Truth)
+Sebelum menulis atau mengubah kode, wajib merujuk secara berurutan ke:
+1. `docs/PLAN.md` — Cek Sprint & PBI aktif; dilarang melompati Sprint.
+2. `docs/SPEC.md` — Kontrak MVVM, State Machine, Kotlin Native Bridge, Error Handling.
+3. `docs/DESIGN.md` — Token warna Light/Dark ungu gelap `#5B3CC4`/`#7C5DFA`, komponen `lynx-ui` + Tailwind CSS, tata letak 7 layar.
+4. `docs/PRD.md` — Aturan bisnis & cakupan fitur MVP.
+
+## 2. Larangan Keras Tooling & Platform
+- **WAJIB `pnpm`:** Gunakan `pnpm add`, `pnpm install`, `pnpm run build`, dan `pnpm exec tsc --noEmit`. **DILARANG** menjalankan `npm install` (bug `edgesOut` di Sparkling).
+- **Android-Only:** Jangan menambahkan kode iOS, web fallback, atau dependensi berat (Redux, Moment.js, Chart.js, React Router).
+
+## 3. Larangan Keras Spesifik ReactLynx & Sparkling
+- **Blind-Tap Sibling Rule:** Di ReactLynx, `catchtap` tidak memblokir event bubbling ke `bindtap` parent. `<BlindTapOverlay/>` wajib berupa elemen **sibling** (`z-index: 10`), **dilarang keras** membungkus tombol aksi `Pause` atau `WeightStepper` (kontainer tombol di `z-index: 20`).
+- **Stacked WebP Rule:** `<ExerciseVisual/>` wajib merender `<id>-start.webp` dan `<id>-end.webp` bertumpuk (`position: absolute; inset: 0`) dan hanya mengubah `opacity` (`1` ↔ `0`). Dilarang mengganti `src` secara dinamis saat set berjalan.
+- **Zero 60fps State Loop:** Dilarang menjalankan timer 60fps yang memicu `setState` di `useActiveWorkoutVM`. Re-render hanya saat fase tempo berubah (UP, HOLD, DOWN, REP_DONE) atau tiap 1 detik di fase REST. Simpan state internal timer (`sessionStartOffset`, `pausedAt`) di `useRef` atau di dalam `workoutMachine.ts`.
+
+## 4. Standar UI & Styling (Anti-Slop + Dual-Theme)
+- **Komponen `lynx-ui`:** Wajib utamakan komponen siap pakai dari `lynx-ui` (Button, Switch, Segmented Toggle, Stepper, Modal/Dialog, Bottom Sheet) sebelum membuat komponen custom.
+- **Tailwind CSS + Semantic Tokens:** Dilarang hardcode warna hex di komponen TSX/CSS. Gunakan token semantik dari `src/styles/tokens.css` agar Light Mode (`#F8F9FC`) dan Dark Mode (`.dark`, `#0D0E14`) dengan aksen ungu gelap ikonik berjalan konsisten.
+- **Wajib Rujuk Skill Lynx:** Sebelum menulis komponen UI, layout CSS, atau mengimpor komponen `lynx-ui`, agent wajib load skill `lynx-ui` dan `reactlynx-best-practices` via tool `skill` agar sesuai aturan layout, styling, dan event handling ReactLynx.
+
+## 5. Clean Code, Modularitas & Error Guardrails
+- **Batas Ukuran Modul:** Maksimal 150 baris per file komponen/modul dan < 40 baris per fungsi murni. Pecah layar/form kompleks menjadi sub-komponen kecil.
+- **Zero `any` & Strict Layering:** Dilarang menggunakan tipe `any`. Views tidak boleh memanggil `repositories/` atau `nativeBridge.ts` secara langsung (wajib lewat ViewModel).
+- **Typed Result Only:** Semua fungsi di `nativeBridge.ts` dan `repositories/` wajib mengembalikan `Result<T, AppError>`. Dilarang menghapus data `SharedPreferences` otomatis saat JSON korup.
+- **Lifecycle Cleanup:** Wajib bersihkan semua timer, listener, dan `wakeLock` saat komponen unmount.

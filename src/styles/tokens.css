@@ -1,0 +1,55 @@
+:root {
+  /* Light Mode (Default Clean Off-White) */
+  --bg-app: #F8F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2EFFD;
+  --border-subtle: #ECEEF4;
+  --text-primary: #11131A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  /* Iconic Deep Purple */
+  --brand-primary: #5B3CC4;
+  --brand-primary-hover: #4A2FB8;
+  --brand-surface: #EDE9FE;
+  --brand-on-primary: #FFFFFF;
+  /* Semantic Status & Pastel Tints */
+  --status-done: #16A34A;
+  --status-done-bg: #E6F6EE;
+  --status-partial: #EA580C;
+  --status-partial-bg: #FBF0E4;
+  --tint-blue-bg: #E8F3FA;
+  --tint-amber-bg: #FEF3C7;
+  /* Typography & Touch Targets */
+  --font-hero: 56px;
+  --font-xl: 26px;
+  --font-lg: 20px;
+  --font-md: 16px;
+  --font-sm: 14px;
+  --font-xs: 12px;
+  --touch-min: 48px;
+  --touch-workout: 64px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+.dark {
+  /* Dark Mode (Midnight Obsidian + High-Contrast Deep Purple) */
+  --bg-app: #0D0E14;
+  --bg-surface: #161822;
+  --bg-elevated: #212332;
+  --border-subtle: #282B3D;
+  --text-primary: #F4F5FA;
+  --text-secondary: #9499B3;
+  --text-muted: #646982;
+  --brand-primary: #7C5DFA;
+  --brand-primary-hover: #6A4CE6;
+  --brand-surface: #2A224A;
+  --brand-on-primary: #FFFFFF;
+  --status-done: #22C55E;
+  --status-done-bg: #132A1E;
+  --status-partial: #FB923C;
+  --status-partial-bg: #2C1D13;
+  --tint-blue-bg: #152536;
+  --tint-amber-bg: #2B2312;
+}

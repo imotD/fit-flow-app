@@ -26,9 +26,11 @@
 - Load `lynx-ui` dan/atau `reactlynx-best-practices` **hanya untuk PBI UI**, **sekali** per sesi/agent, lalu jangan reload.
 - PBI non-UI: jangan load skill Lynx.
 
-## Verifikasi (jalankan sekali; lapor exit code + 1 baris)
-- `pnpm exec tsc --noEmit` · `pnpm test` · `pnpm run build` · `cd android && JAVA_HOME=$(/usr/libexec/java_home -v 11) ./gradlew assembleDebug`
-- Saat gagal: kirim `tail` error saja, bukan log penuh.
+## Verifikasi (hemat token)
+- Executor: `pnpm exec tsc --noEmit` · `pnpm test` · `pnpm run build` **sekali di akhir PBI**; lapor exit code + 1 baris.
+- Gerbang Sprint saja: `cd android && JAVA_HOME=$(/usr/libexec/java_home -v 11) ./gradlew assembleDebug`.
+- Orchestrator tidak mengulang verifikasi yang sudah hijau. Gagal → kirim `tail` error saja.
+- Budget: stop bila > ~1M input/PBI (target < 1,5M).
 
 ## Definisi selesai
 - 4 layar sesuai DESIGN §3.4–3.7, mock data, Light/Dark, touch ≥48px, tsc/test/build/gradle hijau, lalu update PLAN+CHANGELOG + commit+push oleh orchestrator.

@@ -1,10 +1,13 @@
 # Fit Flow — Global Engineering Rules (`com.tomlabs.fitflow`)
 
-## 0. Anti Baca-Ulang (Hemat Token)
-- **Baca `docs/CONTEXT_PACK.md` dulu** — ini sumber aktif (PBI, file target, seksi dokumen yang relevan). Jangan baca `PLAN/SPEC/DESIGN/PRD` penuh; buka hanya seksi yang dirujuk CONTEXT_PACK.
-- Jangan baca ulang file yang sudah ada di konteks. Prompt/delegasi berisi delta (PBI + file target), bukan ringkasan ulang dokumen.
-- Load skill `lynx-ui` / `reactlynx-best-practices` **hanya untuk PBI yang menyentuh UI**, **sekali** per sesi/agent, lalu jangan reload. PBI non-UI: jangan load skill Lynx.
-- Verifikasi jalankan sekali (orchestrator): laporkan exit code + 1 baris; saat gagal kirim `tail` error saja.
+## 0. Anti Baca-Ulang & Budget Token (WAJIB)
+- **Baca `docs/CONTEXT_PACK.md` dulu** — sumber aktif (PBI, file target, seksi relevan). **DILARANG** baca `PLAN/SPEC/DESIGN/PRD` penuh; buka hanya seksi yang dirujuk CONTEXT_PACK. Jangan baca ulang file yang sudah ada di konteks.
+- Prompt/delegasi berisi **delta saja** (PBI + file target + guardrail relevan), bukan ringkasan dokumen.
+- **Batch tool call**: baca/grep beberapa file terkait dalam 1 pesan paralel; hindari baca satu-per-satu berurutan. Jangan `todowrite` untuk PBI kecil/rutin.
+- Load skill `lynx-ui` / `reactlynx-best-practices` **hanya PBI UI**, **sekali** per sesi/agent, lalu jangan reload. PBI non-UI: jangan load skill Lynx.
+- **Verifikasi sekali** (jalankan `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm run build`; gradle hanya saat diminta/gerbang sprint): laporkan **exit code + 1 baris**; saat gagal kirim `tail` error saja.
+- **Laporan subagent <= 10 baris** (file diubah + exit code + 1 risiko). Jangan tempel log/output panjang.
+- **Budget**: target < 1,5M token input/PBI; bila melewati ~1M tanpa selesai, stop, ringkas blocker, minta arah.
 
 ## 1. Hierarki Dokumen (Single Source of Truth, on-demand)
 Rujuk hanya saat dibutuhkan, sesuai pointer `docs/CONTEXT_PACK.md`:

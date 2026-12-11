@@ -1,14 +1,15 @@
 # Fit Flow — Context Pack (baca ini saja)
 
 ## PBI aktif (Sprint 2)
-- **PBI-2.3 — Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel** (belum selesai). PBI-2.1–2.2 selesai `[x]`.
-- Goal: `useHomeVM`, `useWorkoutDetailVM`, `useWorkoutEditorVM` memakai `exerciseRepo`/`workoutRepo` (bawaan+custom), salin/ubah/hapus, tambah gerakan custom; ganti mock di `MainTabs`/`FullscreenRouter` bertahap. View tetap presentational (tanpa repo/native).
+- **PBI-2.4 — Wiring `ActiveWorkoutView` ke `useActiveWorkoutVM`** (belum selesai). PBI-2.1–2.3 selesai `[x]`.
+- Goal: integrasikan `workoutMachine.ts` dengan `nativeBridge.ts` (wakeLock, SoundPool, phase-based audio ducking, Mute Total) + autosave `active_session_draft` tiap 1 set tuntas.
 
 ## File target
-- `src/viewmodels/useHomeVM.ts`, `useWorkoutDetailVM.ts`, `useWorkoutEditorVM.ts` (baru/isi)
-- `src/views/MainTabs.tsx`, `src/views/FullscreenRouter.tsx` (sambung VM, buang mock state)
-- Test: `src/viewmodels/__tests__/*` (VM murni + adapter injected)
-- Boleh baca: `src/repositories/*.ts`, `src/models/*`, `src/data/mockViews.ts` (bentuk props view)
+- `src/viewmodels/useActiveWorkoutVM.ts`, `src/engine/workoutMachine.ts` (baru/isi)
+- `src/views/ActiveWorkoutView.tsx` (+ sub-komponen kecil sesuai DESIGN §3.5)
+- `src/native/nativeBridge.ts` (wakeLock/audio; tetap `Result<T,AppError>`)
+- Test: `src/engine/__tests__/*`, `src/viewmodels/__tests__/useActiveWorkoutVM.test.ts`
+- Boleh baca: `src/repositories/*.ts`, `src/models/*`, `src/data/mockViews.ts`
 - **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json` kecuali diminta
 
 ## Aturan keras (ringkas)

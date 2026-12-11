@@ -112,3 +112,11 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Aset WebP di-resolve via static import (Rspack inline base64; bundle +~130 KB saat tertaut).
 - Test: `exerciseRepo.test.ts`, `workoutRepo.test.ts`, `fakeAdapter.ts` (total suite 114 test / 21 file).
 - Verifikasi: `tsc` 0 · `test` 0 · `build` 0.
+
+#### PBI-2.3 – Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel ✅
+- VM baru: `useHomeVM` (list workout via `workoutRepo`), `useWorkoutDetailVM` (detail + salin/hapus), `useWorkoutEditorVM` (create/edit/copy, simpan, tambah gerakan custom via `exerciseRepo.saveCustomExercise`); adapter injectable + `Result<T,AppError>`.
+- Helper: `homeMappers.ts`, `workoutMappers.ts` (satukan `formatKgMultiplier`), `editorLoaders.ts`, `selectionStore.ts` (in-memory), `data/editorConfig.ts` (pisah konstanta editor agar file <150 baris).
+- `MainTabs.tsx` & `FullscreenRouter.tsx` disambung ke VM; mock Home/detail/editor lokal dibuang (Active/Summary/Progress/Settings tetap mock, sesuai rencana bertahap).
+- Test adapter injected (fake storage/repo): `editorLoaders`, `useHomeVM`, `useWorkoutDetailVM`, `useWorkoutEditorVM`, mapper — suite 140 test / 27 file.
+- Verifikasi: `tsc` 0 · `test` 0 · `build` 0 (471,3 kB).
+- Catatan: `selectionStore` in-memory global; deep-link/remount sebelum `selectDetail` → detail kosong sampai PBI persistensi state.

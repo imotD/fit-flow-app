@@ -67,7 +67,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-2.2 – Repository Gerakan & Workout (`exerciseRepo.ts` & `workoutRepo.ts`)
 - Implementasikan pembacaan gabungan data bawaan + custom storage (dengan fallback aman jika JSON korup), fungsi Salin & Ubah workout bawaan, validasi repetisi 1–20, dan CRUD workout custom.
 
-### [ ] PBI-2.3 – Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel
+### [x] PBI-2.3 – Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel
 - Hubungkan `useHomeVM`, `useWorkoutDetailVM`, dan `useWorkoutEditorVM` ke repository nyata (termasuk tambah gerakan custom baru).
 
 ### [ ] PBI-2.4 – Wiring ActiveWorkoutView (`useActiveWorkoutVM`)

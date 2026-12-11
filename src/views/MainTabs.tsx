@@ -1,18 +1,13 @@
-// Fit Flow — Konten 3 tab utama + wiring mock sementara (PBI-1.3).
-// Data mock & state lokal dibuang saat PBI-2.3 / PBI-3.3 wiring ViewModel.
+// Fit Flow — Konten 3 tab utama + wiring Home VM (PBI-2.3).
+// Progress/Settings masih mock lokal (wiring VM di PBI-3.x).
 
 import { useState } from '@lynx-js/react';
 
 import type { FullscreenRoute, TabRoute } from '../viewmodels/navigationReducer.js';
+import { selectDetail, selectEditor } from '../viewmodels/selectionStore.js';
+import { useHomeVM } from '../viewmodels/useHomeVM.js';
 import { MOCK_MONTHS } from '../data/mockCalendar.js';
 import { MOCK_PROGRESS, MOCK_SETTINGS_WEIGHT } from '../data/mockProgress.js';
-import {
-  MOCK_BUILTIN_WORKOUTS,
-  MOCK_CUSTOM_WORKOUTS,
-  MOCK_DRAFT,
-  MOCK_GREETING_NAME,
-  MOCK_TODAY_LABEL,
-} from '../data/mockViews.js';
 
 import { HomeView } from './home/HomeView.js';
 import { ProgressView } from './progress/ProgressView.js';
@@ -28,7 +23,7 @@ const NOOP = (): void => undefined;
 
 export function MainTabs(props: MainTabsProps) {
   const { activeTab, onPushScreen } = props;
-  const [draft, setDraft] = useState<typeof MOCK_DRAFT | null>(MOCK_DRAFT);
+  const home = useHomeVM();
   const [monthIndex, setMonthIndex] = useState(MOCK_MONTHS.length - 1);
   const [selectedExercise, setSelectedExercise] = useState(0);
   const [weeklyTarget, setWeeklyTarget] = useState(3);
@@ -39,20 +34,23 @@ export function MainTabs(props: MainTabsProps) {
   if (activeTab === 'home') {
     return (
       <HomeView
-        todayLabel={MOCK_TODAY_LABEL}
-        greetingName={MOCK_GREETING_NAME}
-        weeklyDone={2}
+        todayLabel={home.todayLabel}
+        greetingName={home.greetingName}
+        weeklyDone={home.weeklyDone}
         weeklyTarget={weeklyTarget}
-        draft={draft}
-        builtInWorkouts={MOCK_BUILTIN_WORKOUTS}
-        customWorkouts={MOCK_CUSTOM_WORKOUTS}
+        draft={null}
+        builtInWorkouts={home.builtInWorkouts}
+        customWorkouts={home.customWorkouts}
         onOpenWorkout={(id) => {
-          void id;
+          selectDetail(id);
           onPushScreen('workoutDetail');
         }}
-        onCreateWorkout={() => onPushScreen('workoutEditor')}
+        onCreateWorkout={() => {
+          selectEditor({ mode: 'create', workoutId: null });
+          onPushScreen('workoutEditor');
+        }}
         onResumeDraft={() => onPushScreen('activeWorkout')}
-        onDiscardDraft={() => setDraft(null)}
+        onDiscardDraft={NOOP}
       />
     );
   }

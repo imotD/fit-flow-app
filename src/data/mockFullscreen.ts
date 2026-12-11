@@ -42,6 +42,7 @@ export interface MockEditorWorkout {
   name: string;
   exercises: EditorExercise[];
 }
+
 export interface MockActive {
   workoutName: string;
   exerciseName: string;

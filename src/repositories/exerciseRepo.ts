@@ -12,6 +12,7 @@ import {
   asArray,
   defaultStorageAdapter,
   readJson,
+  writeJson,
   type StorageAdapter,
 } from './storageJson.js';
 
@@ -85,4 +86,40 @@ export async function getExercise(
     return err({ code: 'not_found', message: `Gerakan "${id}" tidak ditemukan` });
   }
   return ok(found);
+}
+
+/** Validasi minimal gerakan custom sebelum simpan. */
+function validateCustomExercise(exercise: Exercise): Result<Exercise> {
+  if (typeof exercise.name !== 'string' || exercise.name.trim().length === 0) {
+    return err({ code: 'validation_error', message: 'Nama gerakan tidak boleh kosong' });
+  }
+  if (typeof exercise.id !== 'string' || exercise.id.length === 0) {
+    return err({ code: 'validation_error', message: 'Id gerakan kosong' });
+  }
+  return ok(exercise);
+}
+
+/** Simpan gerakan custom (tambah/ubah) ke exercises_custom. */
+export async function saveCustomExercise(
+  exercise: Exercise,
+  adapter: StorageAdapter = defaultStorageAdapter,
+): Promise<Result<Exercise>> {
+  const valid = validateCustomExercise(exercise);
+  if (!isOk(valid)) return valid;
+  const custom = await loadCustom(adapter);
+  if (!isOk(custom)) return custom;
+  const persisted: Exercise = {
+    ...exercise,
+    name: exercise.name.trim(),
+    isBuiltIn: false,
+    images: null,
+  };
+  const others = custom.data.filter((entry) => entry.id !== persisted.id);
+  const write = await writeJson(
+    adapter,
+    STORAGE_KEYS.exercisesCustom,
+    [...others, persisted],
+  );
+  if (!isOk(write)) return write;
+  return ok(persisted);
 }

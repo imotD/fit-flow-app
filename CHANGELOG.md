@@ -128,3 +128,10 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test: `useActiveWorkoutVM`, mapper FSM→UI, update slicing.
 - Verifikasi: `tsc` 0 · `test` 145 passed/28 file · `build` 0 (492,7 kB).
 - Catatan: edit beban di VM lokal (belum persist ke repo); Summary masih mock — dijadwalkan Sprint 3.
+
+### Sprint 3 – Pencatatan Otomatis, Progres, Goal & Backup SAF
+
+#### PBI-3.1 – Engine Kalkulasi Progres & Rekor Pribadi ✅
+- `src/engine/progressCalc.ts` (136 baris): `countCompletedSets`, `resolveSessionStatus` (completed vs partial), `computePersonalRecords` (dumbbell beban→reps tie-break; bodyweight reps 1 set), `computeWeeklyStreak` (deterministik via `reference: Date`, minggu Senin–Minggu), `computeWeeklyAverageWeights`.
+- Test `progressCalc.test.ts` — 11 kasus (status, PR, streak, rata-rata mingguan).
+- Verifikasi: `tsc` 0 · `test` 156 passed · `build` 0 (492,7 kB).

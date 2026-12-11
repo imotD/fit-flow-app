@@ -78,7 +78,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 
 **Sprint Goal:** Melengkapi siklus latihan dengan penyimpanan riwayat otomatis (termasuk sesi parsial & pemulihan force-close), kalkulasi PR, grafik progres nyata, dan Export/Import JSON aman.
 
-### [ ] PBI-3.1 – Engine Kalkulasi Progres & Rekor Pribadi (`src/engine/progressCalc.ts`)
+### [x] PBI-3.1 – Engine Kalkulasi Progres & Rekor Pribadi (`src/engine/progressCalc.ts`)
 - Implementasikan fungsi murni (< 40 baris) untuk status sesi (completed vs partial), perhitungan PR per alat (dumbbell beban tertinggi dengan tie-break repetisi; bodyweight repetisi tertinggi 1 set), streak mingguan, dan rata-rata mingguan berat badan.
 
 ### [ ] PBI-3.2 – Repository Riwayat, Goals & Backup Atomik (`historyRepo.ts` & `backupRepo.ts`)

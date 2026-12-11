@@ -1,14 +1,14 @@
 # Fit Flow — Context Pack (baca ini saja)
 
 ## PBI aktif (Sprint 3)
-- Sprint 2 SELESAI (gerbang gradle hijau). Sekarang Sprint 3.
-- **PBI-3.1 — Engine Kalkulasi Progres & PR (`src/engine/progressCalc.ts`)** (belum selesai).
-- Goal: fungsi murni (<40 baris) status sesi (completed vs partial), PR per alat (dumbbell beban tertinggi tie-break repetisi; bodyweight repetisi tertinggi 1 set), streak mingguan, rata-rata mingguan berat badan.
+- PBI-3.1 SELESAI (progressCalc + 11 test hijau).
+- **PBI-3.2 — Repository Riwayat, Goals & Backup Atomik (`historyRepo.ts` & `backupRepo.ts`)** (belum selesai).
+- Goal: lazy-load `history_YYYY_MM`, update `last_weights`, `personal_records`, `user_goals`, pemulihan `active_session_draft`, Export/Import JSON via SAF dengan atomic snapshot rollback.
 
 ## File target
-- `src/engine/progressCalc.ts` (baru) + test `src/engine/__tests__/progressCalc.test.ts`
-- Boleh baca: `src/models/progress.ts`, `src/models/workout.ts`, `src/config/constants.ts`
-- **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json`, viewmodels/views/repos kecuali diminta
+- `src/repositories/historyRepo.ts` + `src/repositories/backupRepo.ts` (baru) + test
+- Boleh baca: `src/models/progress.ts`, `src/models/bridge.ts`, `src/models/result.ts`, `src/config/constants.ts`, `src/engine/progressCalc.ts`, `src/native/nativeBridge.ts`, `src/repositories/` (pola repo existing)
+- **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json`, viewmodels/views kecuali diminta
 
 ## Aturan keras (ringkas)
 - pnpm only (`pnpm exec tsc --noEmit`, `pnpm test`, `pnpm run build`). Android-only, zero `any`, file <150 baris/fungsi <40.

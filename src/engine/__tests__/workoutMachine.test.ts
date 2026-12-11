@@ -123,6 +123,35 @@ describe('workoutMachine', () => {
     expect(skippedLast.state.phase).toBe('SUMMARY');
   });
 
+  it('SKIP_REST di tengah REST -> ACTIVE_SET set berikutnya dengan startOffset nowMs nyata', () => {
+    const s0 = activeState([item({ sets: 2 })]);
+    const rested = reduceMachine(s0, ev('FINISH_SET', 7500));
+    expect(rested.state.phase).toBe('REST');
+    const skipped = reduceMachine(rested.state, ev('SKIP_REST', 8000));
+    expect(skipped.state.phase).toBe('ACTIVE_SET');
+    expect(skipped.state.setIndex).toBe(1);
+    expect(skipped.state.completedReps).toBe(0);
+    expect(skipped.state.timer.startOffset).toBe(8000);
+    expect(skipped.effects).toEqual([]);
+  });
+
+  it('SKIP_REST pada set terakhir gerakan terakhir -> SUMMARY', () => {
+    const s0 = activeState(SINGLE);
+    const rested = reduceMachine(s0, ev('FINISH_SET', 7500));
+    expect(rested.state.phase).toBe('REST');
+    const skipped = reduceMachine(rested.state, ev('SKIP_REST', 8000));
+    expect(skipped.state.phase).toBe('SUMMARY');
+    expect(skipped.effects).toEqual([{ kind: 'play_sound', soundId: 'sfx_workout_done' }]);
+  });
+
+  it('SKIP_REST saat bukan REST -> no-op', () => {
+    const s0 = activeState([item()]);
+    expect(s0.phase).toBe('ACTIVE_SET');
+    const skipped = reduceMachine(s0, ev('SKIP_REST', 5000));
+    expect(skipped.state).toBe(s0);
+    expect(skipped.effects).toEqual([]);
+  });
+
   it('Mute Total: tanpa efek play_sound di COUNTDOWN/ACTIVE_SET/REST, rep tetap bertambah', () => {
     const s0 = activeState(SINGLE, true);
     const seq = run(s0, ev('TICK', 3000), ev('TICK', 7000), ev('FINISH_SET', 7500));

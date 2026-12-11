@@ -1,5 +1,5 @@
 // Fit Flow — Kondisi PAUSED: pill DIJEDA + bottom sheet 4 tombol 2×2 (64px).
-import { Button } from '@lynx-js/lynx-ui';
+import { AppButton } from '../../components/AppButton.js';
 import type { ActiveWorkoutUi } from '../../viewmodels/activeWorkoutMappers.js';
 import './activeWorkoutControls.css';
 
@@ -21,21 +21,21 @@ export function PausedControls(props: PausedControlsProps) {
       <view className="active__sheet" data-testid="active-sheet">
         <text className="active__sheet-title">Latihan dijeda</text>
         <view className="active__sheet-row">
-          <Button className="active__sheet-btn active__sheet-btn--primary" onClick={onResume}>
+          <AppButton className="active__sheet-btn active__sheet-btn--primary" onClick={onResume}>
             <text className="active__sheet-btn-text active__sheet-btn-text--on">Lanjut</text>
-          </Button>
-          <Button className="active__sheet-btn" onClick={onFinishSet}>
+          </AppButton>
+          <AppButton className="active__sheet-btn" onClick={onFinishSet}>
             <text className="active__sheet-btn-text">Selesaikan Set</text>
             <text className="active__sheet-btn-sub">{`${ui.currentRep} rep tuntas`}</text>
-          </Button>
+          </AppButton>
         </view>
         <view className="active__sheet-row">
-          <Button className="active__sheet-btn" onClick={onSkipExercise}>
+          <AppButton className="active__sheet-btn" onClick={onSkipExercise}>
             <text className="active__sheet-btn-text">Lewati Gerakan</text>
-          </Button>
-          <Button className="active__sheet-btn" onClick={onToggleMute}>
+          </AppButton>
+          <AppButton className="active__sheet-btn" onClick={onToggleMute}>
             <text className="active__sheet-btn-text">{`Suara: ${ui.muted ? 'Mute' : 'Aktif'}`}</text>
-          </Button>
+          </AppButton>
         </view>
       </view>
     </>

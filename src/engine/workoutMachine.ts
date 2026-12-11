@@ -5,6 +5,7 @@ import type { Workout } from '../models/workout.js';
 import { pauseTimer, resumeTimer } from './driftTimer.js';
 import { tickActiveSet, tickCountdown, tickRest } from './machineTicks.js';
 import {
+  advanceAfterRest,
   advanceExercise,
   buildSession,
   enterCountdown,
@@ -87,8 +88,15 @@ function reducePaused(state: WorkoutState, event: MachineEvent): MachineResult {
 function reduceRest(state: WorkoutState, event: MachineEvent): MachineResult {
   if (event.type === 'TICK') return tickRest(state, event.nowMs);
   if (event.type === 'PAUSE') return pauseFrom(state, event.nowMs);
+  if (event.type === 'SKIP_REST') return skipRest(state, event.nowMs);
   if (event.type === 'SKIP_EXERCISE') return skipExercise(state, event.nowMs);
   return noChange(state);
+}
+
+/** Lewati sisa istirahat: lanjut set/gerakan pakai nowMs nyata (bukan tick masa depan). */
+function skipRest(state: WorkoutState, nowMs: number): MachineResult {
+  const next = advanceAfterRest(state, nowMs);
+  return { state: next, effects: entryEffects(next.phase, state.isMuted) };
 }
 
 function reduceSummary(state: WorkoutState, event: MachineEvent): MachineResult {

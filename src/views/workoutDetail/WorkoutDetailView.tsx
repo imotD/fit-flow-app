@@ -1,7 +1,7 @@
 // Fit Flow — WorkoutDetailView fullscreen presentasional (PBI-1.4, DESIGN §4.4).
-// Header, hero, daftar gerakan bernomor, banner audio, footer 2 tombol.
+// Header, hero, daftar gerakan bernomor, banner audio, footer 1 tombol utama.
 
-import { Button } from '@lynx-js/lynx-ui';
+import { AppButton } from '../../components/AppButton.js';
 
 import type { MockWorkoutDetail } from '../../data/mockFullscreen.js';
 
@@ -22,10 +22,15 @@ export interface WorkoutDetailViewProps {
 
 export function WorkoutDetailView(props: WorkoutDetailViewProps) {
   const { data, onBack, onEdit, onDuplicate, onDelete, onStart } = props;
-  const secondaryLabel = data.isCustom ? 'Ubah' : 'Salin & Ubah';
   return (
     <view className="wdetail">
-      <WorkoutDetailHeader isCustom={data.isCustom} onBack={onBack} onDelete={onDelete} />
+      <WorkoutDetailHeader
+        isCustom={data.isCustom}
+        onBack={onBack}
+        onEdit={onEdit}
+        onDuplicate={onDuplicate}
+        onDelete={onDelete}
+      />
       <scroll-view className="wdetail__content" scroll-orientation="vertical">
         <view className="wdetail__content-inner">
           <WorkoutDetailHero data={data} />
@@ -40,15 +45,9 @@ export function WorkoutDetailView(props: WorkoutDetailViewProps) {
         </view>
       </scroll-view>
       <view className="wdetail__footer">
-        <Button
-          className="wdetail__btn wdetail__btn--secondary"
-          onClick={data.isCustom ? onEdit : onDuplicate}
-        >
-          <text className="wdetail__btn-text wdetail__btn-text--secondary">{secondaryLabel}</text>
-        </Button>
-        <Button className="wdetail__btn wdetail__btn--primary" onClick={onStart}>
+        <AppButton className="wdetail__btn wdetail__btn--primary" onClick={onStart}>
           <text className="wdetail__btn-text wdetail__btn-text--primary">Mulai Latihan</text>
-        </Button>
+        </AppButton>
       </view>
     </view>
   );

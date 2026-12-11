@@ -33,6 +33,12 @@
   margin-top: 10px;
 }
 
+.hero__label--cta {
+  font-size: var(--font-md);
+  font-weight: 700;
+  opacity: 1;
+}
+
 .hero__value {
   font-size: var(--font-lg);
   font-weight: 700;

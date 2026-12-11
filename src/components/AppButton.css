@@ -1,0 +1,8 @@
+/* Fit Flow — Base tombol (token semantik, target sentuh minimal). */
+
+.app-btn {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

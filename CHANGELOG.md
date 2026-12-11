@@ -4,6 +4,15 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 
 ## [Unreleased]
 
+### Happy Flow E1 – Interaksi, Navigasi & FSM ✅
+- **AppButton/AppSwitch** berbasis `bindtap` menggantikan lynx-ui `Button`/`Switch` di 9 file (kontrol library tak merespons tap di device; view buatan sendiri terbukti jalan).
+- Editor: input nama terkontrol (`bindinput`), simpan memakai draft lokal (nama + gerakan) — sebelumnya `vm.data` snapshot awal; tombol Simpan header dihapus (cukup tombol bawah); error validasi kini tampil.
+- Detail workout: aksi **Salin** (bawaan) / **Ubah** (custom) pindah ke ikon pojok kanan atas; footer hanya "Mulai Latihan".
+- Akhiri: `saveDraft` di-`await` sebelum pindah ke Summary (race draft null); layar Summary merender loading/error — tidak pernah blank.
+- FSM: event **`SKIP_REST`** waktu nyata — memperbaiki repetisi & pergantian gambar setelah lewati istirahat (sebelumnya timer set baru start di masa depan → elapsed negatif).
+- Home hero: CTA "Pilih workout untuk mulai" + subteks `x dari y sesi minggu ini · atur di Pengaturan`.
+- Verifikasi: `tsc` 0 · `test` 207 passed · `build` 0 · `gradle assembleDebug` 0 · APK ter-install.
+
 ### Hotfix – Keselarasan Kontrak Bridge Sparkling 2.0.1 ✅
 - `callAsync` Sparkling 2.0.1 me-resolve `data` hanya bila `code === 0` dan reject `Pipe call failed: <msg>`; `BaseBridgeMethod` diselaraskan (sukses `0`, gagal `-1`).
 - `SafProxyActivity` diperbaiki (sebelumnya terbalik: sukses `1`/gagal `0`) → Export/Import backup kini resolve/reject benar.

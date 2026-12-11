@@ -1,8 +1,7 @@
 // Fit Flow — Tab Pengaturan presentasional (PBI-1.3, DESIGN v1.0 §4).
 // Stepper target, goal berat, tema/bahasa/mute, Export/Import data.
 
-import { Switch, SwitchThumb, SwitchTrack } from '@lynx-js/lynx-ui';
-
+import { AppSwitch } from '../../components/AppSwitch.js';
 import { SegmentedToggle } from '../../components/SegmentedToggle.js';
 
 import { SettingsRow } from './SettingsRow.js';
@@ -111,10 +110,7 @@ export function SettingsView(props: SettingsViewProps) {
             sublabel="Bisukan seluruh suara latihan"
             testId="row-muted"
             trailing={
-              <Switch checked={defaultMuted} onChange={onMutedChange}>
-                <SwitchTrack className="settings-switch-track" />
-                <SwitchThumb />
-              </Switch>
+              <AppSwitch checked={defaultMuted} onChange={onMutedChange} />
             }
           />
         </view>

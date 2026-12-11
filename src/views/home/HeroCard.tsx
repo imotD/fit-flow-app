@@ -1,4 +1,4 @@
-// Fit Flow — Hero Card ungu "Target minggu ini" (DESIGN v1.0 §4 HomeView).
+// Fit Flow — Hero Card ungu: CTA pilih workout + hitungan sesi minggu ini.
 // Brand "Fit Flow" dipertahankan agar App.test tetap lulus.
 
 import { ProgressRing } from '../../components/ProgressRing.js';
@@ -28,9 +28,9 @@ export function HeroCard(props: HeroCardProps) {
     >
       <view className="hero__col">
         <text className="hero__brand">Fit Flow</text>
-        <text className="hero__label">Target minggu ini</text>
+        <text className="hero__label hero__label--cta">Pilih workout untuk mulai</text>
         <text className="hero__value" data-testid="home-hero-count">
-          {`${weeklyDone} dari ${weeklyTarget} sesi`}
+          {`${weeklyDone} dari ${weeklyTarget} sesi minggu ini · atur di Pengaturan`}
         </text>
         <text className="hero__sub">{motivation(weeklyDone, weeklyTarget)}</text>
       </view>

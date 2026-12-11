@@ -3,8 +3,7 @@
 // (mis. 12,5). null (bodyweight / belum diisi) -> tampil "—", + mulai dari
 // step, - no-op; nilai tidak pernah turun di bawah 0.
 
-import { Button } from '@lynx-js/lynx-ui';
-
+import { AppButton } from './AppButton.js';
 import './WeightStepper.css';
 
 export type StepKg = 0.5 | 1;
@@ -61,26 +60,26 @@ export function WeightStepper(props: WeightStepperProps) {
 
   return (
     <view className="weight-stepper" data-testid="weight-stepper">
-      <Button
+      <AppButton
         className="weight-stepper__btn"
         disabled={disabled}
         onClick={handleMinus}
       >
         <text className="weight-stepper__sign">−</text>
-      </Button>
+      </AppButton>
       <view className="weight-stepper__value-box">
         <text className="weight-stepper__value" data-testid="weight-stepper__value">
           {valueKg === null ? '—' : formatKg(valueKg)}
         </text>
         <text className="weight-stepper__label">{label}</text>
       </view>
-      <Button
+      <AppButton
         className="weight-stepper__btn"
         disabled={disabled}
         onClick={handlePlus}
       >
         <text className="weight-stepper__sign">+</text>
-      </Button>
+      </AppButton>
     </view>
   );
 }

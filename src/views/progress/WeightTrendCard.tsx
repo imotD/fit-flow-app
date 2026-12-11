@@ -1,7 +1,7 @@
 // Fit Flow — Kartu Tren Berat Badan (DESIGN v1.0 §4 Progres).
-// Grafik garis CSS murni (SVG tak didukung Lynx) + tombol lynx-ui + Timbang.
+// Grafik garis CSS murni (SVG tak didukung Lynx) + AppButton + Timbang.
 
-import { Button } from '@lynx-js/lynx-ui';
+import { AppButton } from '../../components/AppButton.js';
 
 import type { WeightPoint } from '../../data/mockProgress.js';
 
@@ -28,9 +28,9 @@ export function WeightTrendCard(props: WeightTrendCardProps) {
           </text>
           <text className="trend__diff">{diffLabel}</text>
         </view>
-        <Button className="trend__weigh-btn" onClick={onWeighIn}>
+        <AppButton className="trend__weigh-btn" onClick={onWeighIn}>
           <text className="trend__weigh-text">+ Timbang</text>
-        </Button>
+        </AppButton>
       </view>
       <view className="trend__spacer" />
       <LineChart values={points.map((point) => point.kg)} testId="weight-line-chart" />

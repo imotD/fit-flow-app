@@ -1,6 +1,6 @@
 // Fit Flow — SessionSummaryView fullscreen presentasional (PBI-1.4, DESIGN §4.7).
 
-import { Button } from '@lynx-js/lynx-ui';
+import { AppButton } from '../../components/AppButton.js';
 
 import type { MockSummary } from '../../data/mockFullscreen.js';
 
@@ -36,9 +36,9 @@ export function SessionSummaryView(props: SessionSummaryViewProps) {
         </view>
       </scroll-view>
       <view className="summary__footer">
-        <Button className="summary__save" onClick={onSave}>
+        <AppButton className="summary__save" onClick={onSave}>
           <text className="summary__save-text">Simpan Sesi</text>
-        </Button>
+        </AppButton>
       </view>
     </view>
   );

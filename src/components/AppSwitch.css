@@ -1,0 +1,32 @@
+/* Fit Flow — Switch (track + thumb), token semantik, area sentuh 48px. */
+
+.app-switch {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-switch__track {
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: var(--border-subtle);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 3px;
+}
+
+.app-switch__track--on {
+  background-color: var(--brand-primary);
+  flex-direction: row-reverse;
+}
+
+.app-switch__thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background-color: var(--bg-elevated);
+}

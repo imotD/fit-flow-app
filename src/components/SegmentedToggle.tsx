@@ -1,8 +1,7 @@
 // Fit Flow — Segmented toggle generik (DESIGN v1.0 §1 kontrol standar).
-// lynx-ui tab-group butuh main-thread motion (tak jalan di env uji);
-// varian presentasional ini memakai lynx-ui Button + token semantik.
+// Varian presentasional memakai AppButton (view bindtap) + token semantik.
 
-import { Button } from '@lynx-js/lynx-ui';
+import { AppButton } from './AppButton.js';
 
 import './SegmentedToggle.css';
 
@@ -25,7 +24,7 @@ export function SegmentedToggle<T extends string>(props: SegmentedToggleProps<T>
       {options.map((option) => {
         const active = option.value === value;
         return (
-          <Button
+          <AppButton
             key={option.value}
             className={active ? 'seg-toggle__opt seg-toggle__opt--active' : 'seg-toggle__opt'}
             onClick={() => onChange(option.value)}
@@ -35,7 +34,7 @@ export function SegmentedToggle<T extends string>(props: SegmentedToggleProps<T>
             >
               {option.label}
             </text>
-          </Button>
+          </AppButton>
         );
       })}
     </view>

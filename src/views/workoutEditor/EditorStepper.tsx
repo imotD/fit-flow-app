@@ -1,7 +1,6 @@
 // Fit Flow — Stepper ± kecil untuk editor (SET / REP / BEBAN), token semantik.
 
-import { Button } from '@lynx-js/lynx-ui';
-
+import { AppButton } from '../../components/AppButton.js';
 import './workoutEditorCard.css';
 
 export interface EditorStepperProps {
@@ -51,13 +50,13 @@ export function EditorStepper(props: EditorStepperProps) {
     <view className="estepper" data-testid={testId}>
       <text className="estepper__label">{label}</text>
       <view className="estepper__row">
-        <Button className="estepper__btn" onClick={handleMinus}>
+        <AppButton className="estepper__btn" onClick={handleMinus}>
           <text className="estepper__sign">−</text>
-        </Button>
+        </AppButton>
         <text className="estepper__value">{formatValue(value, display)}</text>
-        <Button className="estepper__btn" onClick={handlePlus}>
+        <AppButton className="estepper__btn" onClick={handlePlus}>
           <text className="estepper__sign">+</text>
-        </Button>
+        </AppButton>
       </view>
     </view>
   );

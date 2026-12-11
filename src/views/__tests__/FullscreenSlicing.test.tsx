@@ -51,7 +51,7 @@ describe('Fullscreen slicing — interaksi wajib', () => {
     cleanup();
   });
 
-  test('editor: Simpan memanggil onSave', () => {
+  test('editor: Simpan Workout memanggil onSave dengan draft', () => {
     const onSave = vi.fn();
     render(
       <WorkoutEditorView
@@ -61,8 +61,11 @@ describe('Fullscreen slicing — interaksi wajib', () => {
         onSave={onSave}
       />,
     );
-    tap('Simpan');
+    tap('Simpan Workout');
     expect(onSave).toBeCalledTimes(1);
+    const draft = onSave.mock.calls[0][0] as { name: string; exercises: unknown[] };
+    expect(draft.name).toBe(MOCK_EDITOR_WORKOUT.name);
+    expect(draft.exercises).toEqual(MOCK_EDITOR_WORKOUT.exercises);
     cleanup();
   });
 

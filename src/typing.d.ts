@@ -15,6 +15,15 @@ declare module '@lynx-js/types' {
   }
 }
 
+// Lynx bawaan (IntrinsicElements.input) memakai InputProps dari modul element;
+// tambahkan `value`/`className` via module augmentation agar kontrol penuh typed.
+declare module '@lynx-js/types/element' {
+  interface InputProps {
+    className?: string;
+    value?: string;
+  }
+}
+
 export interface InputProps extends StandardProps {
   /**
    * CSS class name for the input element

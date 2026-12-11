@@ -94,7 +94,7 @@ describe('SettingsView — interaksi', () => {
     renderSettings({ onMutedChange });
 
     const root = elementTree.root!;
-    const track = root.querySelector('.settings-switch-track');
+    const track = root.querySelector('.app-switch__track');
     expect(track).not.toBeNull();
     fireBubbleTap(track!);
     expect(onMutedChange).toBeCalledTimes(1);

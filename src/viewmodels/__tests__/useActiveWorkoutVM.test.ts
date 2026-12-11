@@ -88,7 +88,7 @@ describe('useActiveWorkoutVM', () => {
     const adapter = makeAdapter();
     const { result, unmount } = renderHook(() => useActiveWorkoutVM('w1', adapter));
     await flush(); await flush();
-    await act(async () => { result.current.onFinish(); });
+    await act(async () => { await result.current.onFinish(); });
     expect(result.current.ui?.showSummary).toBe(true);
     unmount();
     expect(adapter.setKeepScreenOn).toHaveBeenCalledWith(false);

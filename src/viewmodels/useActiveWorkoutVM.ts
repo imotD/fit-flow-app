@@ -21,7 +21,7 @@ export interface ActiveWorkoutVM {
   errorMessage: string | null;
   onPause: () => void; onResume: () => void; onFinishSet: () => void;
   onSkipExercise: () => void; onSkipRest: () => void; onToggleMute: () => void;
-  onFinish: () => void; onWeightChange: (next: number) => void;
+  onFinish: () => Promise<void>; onWeightChange: (next: number) => void;
 }
 
 const EMPTY_NAMES = new Map<string, string>();
@@ -125,16 +125,16 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
   const onSkipExercise = useCallback(() => apply({ type: 'SKIP_EXERCISE', nowMs: adapter.now() }), [apply, adapter]);
   const onSkipRest = useCallback(() => {
     const cur = stateRef.current; if (!cur || cur.phase !== 'REST') return;
-    const item = currentItem(cur);
-    const targetNow = cur.timer.startOffset + item.restSeconds * 1000 + 1;
-    apply(mkTick(targetNow));
-  }, [apply]);
+    apply({ type: 'SKIP_REST', nowMs: adapter.now() });
+  }, [apply, adapter]);
   const onToggleMute = useCallback(() => { const cur = stateRef.current; if (!cur) return; const next: WorkoutState = { ...cur, isMuted: !cur.isMuted }; void adapter.setAudioPhase(bridgePhase(next)); syncState(next); }, [adapter, syncState]);
-  const onFinish = useCallback(() => {
+  const onFinish = useCallback(async () => {
     const cur = stateRef.current; if (!cur || cur.phase === 'SUMMARY' || cur.phase === 'COMPLETED') return;
     let s = cur; let guard = 0; const now = adapter.now();
     while (s.phase !== 'SUMMARY' && s.phase !== 'COMPLETED' && guard < 20) { s = reduceMachine(s, { type: 'SKIP_EXERCISE', nowMs: now }).state; guard += 1; }
-    void adapter.saveDraft(toDraft(s, now)); void adapter.setKeepScreenOn(false); void adapter.setAudioPhase(bridgePhase(s)); syncState(s);
+    // Simpan draft DULU agar simulator membaca SUMMARY sebelum re-render & cleanup unmount.
+    await adapter.saveDraft(toDraft(s, now));
+    void adapter.setKeepScreenOn(false); void adapter.setAudioPhase(bridgePhase(s)); syncState(s);
   }, [adapter, syncState]);
   const onWeightChange = useCallback((nextKg: number) => {
     const cur = stateRef.current; if (!cur) return;

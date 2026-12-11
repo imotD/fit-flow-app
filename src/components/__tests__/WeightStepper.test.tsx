@@ -10,9 +10,9 @@ import {
 
 import { formatKg, WeightStepper } from '../WeightStepper.js';
 
-// Tap pada teks anak tombol lynx-ui: event harus bubble ke view `bindtap`
-// tombol. fireEvent.tap() tidak menerima init bubbles (Object.assign ke
-// Event getter-only gagal), jadi dispatch Event via createEvent.
+// Tap pada teks anak AppButton: event bubble ke view `bindtap` tombol.
+// fireEvent.tap() tidak menerima init bubbles (Object.assign ke Event
+// getter-only gagal), jadi dispatch Event via createEvent.
 function fireBubbleTap(element: Element): void {
   fireEvent(
     element as HTMLElement,

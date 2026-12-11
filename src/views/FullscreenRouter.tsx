@@ -2,6 +2,7 @@
 
 import { useEffect } from '@lynx-js/react';
 
+import type { EditorDraftInit } from '../data/editorConfig.js';
 import type { FullscreenRoute } from '../viewmodels/navigationReducer.js';
 import { readSelection, selectEditor } from '../viewmodels/selectionStore.js';
 import { useWorkoutDetailVM } from '../viewmodels/useWorkoutDetailVM.js';
@@ -31,7 +32,12 @@ function WorkoutDetailRoute(props: { onEdit: () => void; onDuplicate: () => void
 function WorkoutEditorRoute(props: { onBack: () => void; onSaved: () => void }) {
   const { onBack, onSaved } = props;
   const vm = useWorkoutEditorVM(readSelection().editorTarget);
-  return <WorkoutEditorView data={vm.data} exerciseOptions={vm.exerciseOptions} onBack={onBack} onSave={() => { void vm.save(vm.data).then((id) => { if (id !== null) onSaved(); }); }} />;
+  const handleSave = (draft: EditorDraftInit) => {
+    void vm.save(draft).then((id) => {
+      if (id !== null) onSaved();
+    });
+  };
+  return <WorkoutEditorView data={vm.data} exerciseOptions={vm.exerciseOptions} errorMessage={vm.errorMessage} onBack={onBack} onSave={handleSave} />;
 }
 
 function ActiveWorkoutRoute(props: { onSummary: () => void }) {
@@ -55,7 +61,14 @@ function ActiveWorkoutRoute(props: { onSummary: () => void }) {
 function SessionSummaryRoute(props: { onDone: () => void }) {
   const { onDone } = props;
   const vm = useSessionSummaryVM();
-  if (vm.data === null) return <view className="summary" />;
+  if (vm.data === null) {
+    const label = vm.loading ? 'Memuat…' : `Gagal memuat: ${vm.errorMessage ?? ''}`;
+    return (
+      <view className="summary">
+        <text className="summary__error">{label}</text>
+      </view>
+    );
+  }
   return (
     <SessionSummaryView
       data={vm.data}

@@ -21,6 +21,7 @@ export type MachineEvent =
   | { type: 'RESUME'; nowMs: number }
   | { type: 'FINISH_SET'; nowMs: number }
   | { type: 'SKIP_EXERCISE'; nowMs: number }
+  | { type: 'SKIP_REST'; nowMs: number }
   | { type: 'SAVE_COMPLETE'; nowMs: number };
 
 /** State penuh FSM; timer internal disimpan di sini (SPEC §4, bukan loop 60fps). */

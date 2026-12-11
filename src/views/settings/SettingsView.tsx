@@ -49,92 +49,94 @@ export function SettingsView(props: SettingsViewProps) {
     statusTone = 'info',
   } = props;
   return (
-    <view className="settings">
-      <text className="settings__title">Pengaturan</text>
+    <scroll-view className="settings" scroll-orientation="vertical">
+      <view className="settings__content">
+        <text className="settings__title">Pengaturan</text>
 
-      {statusMessage !== null && (
-        <text className={`settings__status settings__status--${statusTone}`}>
-          {statusMessage}
-        </text>
-      )}
+        {statusMessage !== null && (
+          <text className={`settings__status settings__status--${statusTone}`}>
+            {statusMessage}
+          </text>
+        )}
 
-      <text className="settings__section">TARGET LATIHAN</text>
-      <view className="settings__card">
-        <TargetStepper value={weeklyTarget} onChange={onWeeklyTargetChange} />
+        <text className="settings__section">TARGET LATIHAN</text>
+        <view className="settings__card">
+          <TargetStepper value={weeklyTarget} onChange={onWeeklyTargetChange} />
+        </view>
+
+        <text className="settings__section">GOAL BERAT BADAN</text>
+        <view className="settings__card">
+          <WeightGoalCard
+            startWeightKg={startWeightKg}
+            targetWeightKg={targetWeightKg}
+            currentWeightKg={currentWeightKg}
+          />
+        </view>
+
+        <text className="settings__section">TAMPILAN & AUDIO</text>
+        <view className="settings__card">
+          <SettingsRow
+            icon="◐"
+            label="Tema Tampilan"
+            testId="row-theme"
+            trailing={
+              <view className="row__toggle row__toggle--wide">
+                <SegmentedToggle
+                  options={THEME_OPTIONS}
+                  value={themeMode}
+                  onChange={onThemeModeChange}
+                  testId="theme-toggle"
+                />
+              </view>
+            }
+          />
+          <SettingsRow
+            icon="🔊"
+            label="Bahasa Hitungan"
+            testId="row-language"
+            trailing={
+              <view className="row__toggle">
+                <SegmentedToggle
+                  options={LANG_OPTIONS}
+                  value={audioLanguage}
+                  onChange={onAudioLanguageChange}
+                  testId="language-toggle"
+                />
+              </view>
+            }
+          />
+          <SettingsRow
+            icon="🔇"
+            label="Mute Total"
+            sublabel="Bisukan seluruh suara latihan"
+            testId="row-muted"
+            trailing={
+              <Switch checked={defaultMuted} onChange={onMutedChange}>
+                <SwitchTrack className="settings-switch-track" />
+                <SwitchThumb />
+              </Switch>
+            }
+          />
+        </view>
+
+        <text className="settings__section">DATA & CADANGAN</text>
+        <view className="settings__card">
+          <SettingsRow
+            icon="📤"
+            label="Export data"
+            sublabel="Simpan cadangan JSON via SAF"
+            onTap={onExport}
+            testId="row-export"
+          />
+          <SettingsRow
+            icon="📥"
+            label="Import data"
+            sublabel="Pulihkan dari file JSON"
+            onTap={onImport}
+            testId="row-import"
+          />
+        </view>
       </view>
-
-      <text className="settings__section">GOAL BERAT BADAN</text>
-      <view className="settings__card">
-        <WeightGoalCard
-          startWeightKg={startWeightKg}
-          targetWeightKg={targetWeightKg}
-          currentWeightKg={currentWeightKg}
-        />
-      </view>
-
-      <text className="settings__section">TAMPILAN & AUDIO</text>
-      <view className="settings__card">
-        <SettingsRow
-          icon="◐"
-          label="Tema Tampilan"
-          testId="row-theme"
-          trailing={
-            <view className="row__toggle row__toggle--wide">
-              <SegmentedToggle
-                options={THEME_OPTIONS}
-                value={themeMode}
-                onChange={onThemeModeChange}
-                testId="theme-toggle"
-              />
-            </view>
-          }
-        />
-        <SettingsRow
-          icon="🔊"
-          label="Bahasa Hitungan"
-          testId="row-language"
-          trailing={
-            <view className="row__toggle">
-              <SegmentedToggle
-                options={LANG_OPTIONS}
-                value={audioLanguage}
-                onChange={onAudioLanguageChange}
-                testId="language-toggle"
-              />
-            </view>
-          }
-        />
-        <SettingsRow
-          icon="🔇"
-          label="Mute Total"
-          sublabel="Bisukan seluruh suara latihan"
-          testId="row-muted"
-          trailing={
-            <Switch checked={defaultMuted} onChange={onMutedChange}>
-              <SwitchTrack className="settings-switch-track" />
-              <SwitchThumb />
-            </Switch>
-          }
-        />
-      </view>
-
-      <text className="settings__section">DATA & CADANGAN</text>
-      <view className="settings__card">
-        <SettingsRow
-          icon="📤"
-          label="Export data"
-          sublabel="Simpan cadangan JSON via SAF"
-          onTap={onExport}
-          testId="row-export"
-        />
-        <SettingsRow
-          icon="📥"
-          label="Import data"
-          sublabel="Pulihkan dari file JSON"
-          onTap={onImport}
-          testId="row-import"
-        />
-      </view>
-    </view>
+    </scroll-view>
   );
 }

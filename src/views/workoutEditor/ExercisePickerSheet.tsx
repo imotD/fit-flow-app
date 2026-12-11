@@ -21,26 +21,28 @@ export function ExercisePickerSheet(props: ExercisePickerSheetProps) {
           <text className="editor__sheet-close-text">Tutup</text>
         </view>
       </view>
-      <view className="editor__sheet-list">
-        {options.map((option) => (
+      <scroll-view className="editor__sheet-list" scroll-orientation="vertical">
+        <view className="editor__sheet-list-inner">
+          {options.map((option) => (
+            <view
+              key={option.id}
+              className="editor__sheet-row"
+              data-testid={`editor-option-${option.id}`}
+              bindtap={() => onSelect(option)}
+            >
+              <text className="editor__sheet-row-name">{option.name}</text>
+              <text className="editor__sheet-row-add">+</text>
+            </view>
+          ))}
           <view
-            key={option.id}
-            className="editor__sheet-row"
-            data-testid={`editor-option-${option.id}`}
-            bindtap={() => onSelect(option)}
+            className="editor__sheet-row editor__sheet-row--custom"
+            data-testid="editor-option-custom"
+            bindtap={() => onCreateCustom?.()}
           >
-            <text className="editor__sheet-row-name">{option.name}</text>
-            <text className="editor__sheet-row-add">+</text>
+            <text className="editor__sheet-row-name">+ Buat Gerakan Custom</text>
           </view>
-        ))}
-        <view
-          className="editor__sheet-row editor__sheet-row--custom"
-          data-testid="editor-option-custom"
-          bindtap={() => onCreateCustom?.()}
-        >
-          <text className="editor__sheet-row-name">+ Buat Gerakan Custom</text>
         </view>
-      </view>
+      </scroll-view>
     </view>
   );
 }

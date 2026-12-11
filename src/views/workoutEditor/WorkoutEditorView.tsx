@@ -72,36 +72,38 @@ export function WorkoutEditorView(props: WorkoutEditorViewProps) {
   return (
     <view className="editor">
       <EditorHeader onBack={onBack} onSave={onSave} />
-      <view className="editor__content">
-        <view className="editor__name-card">
-          <text className="editor__name-icon">✎</text>
-          <input
-            className="editor__name-input"
-            placeholder={data.name}
-          />
-        </view>
+      <scroll-view className="editor__content" scroll-orientation="vertical">
+        <view className="editor__content-inner">
+          <view className="editor__name-card">
+            <text className="editor__name-icon">✎</text>
+            <input
+              className="editor__name-input"
+              placeholder={data.name}
+            />
+          </view>
 
-        {items.map((exercise, index) => (
-          <EditorExerciseCard
-            key={exercise.id}
-            exercise={exercise}
-            isFirst={index === 0}
-            isLast={index === items.length - 1}
-            onUpdate={(patch) => updateAt(index, patch)}
-            onMoveUp={() => moveAt(index, -1)}
-            onMoveDown={() => moveAt(index, 1)}
-            onRemove={() => removeAt(index)}
-          />
-        ))}
+          {items.map((exercise, index) => (
+            <EditorExerciseCard
+              key={exercise.id}
+              exercise={exercise}
+              isFirst={index === 0}
+              isLast={index === items.length - 1}
+              onUpdate={(patch) => updateAt(index, patch)}
+              onMoveUp={() => moveAt(index, -1)}
+              onMoveDown={() => moveAt(index, 1)}
+              onRemove={() => removeAt(index)}
+            />
+          ))}
 
-        <view
-          className="editor__add"
-          data-testid="editor-add"
-          bindtap={() => setSheetOpen(true)}
-        >
-          <text className="editor__add-text">+ Tambah Gerakan</text>
+          <view
+            className="editor__add"
+            data-testid="editor-add"
+            bindtap={() => setSheetOpen(true)}
+          >
+            <text className="editor__add-text">+ Tambah Gerakan</text>
+          </view>
         </view>
-      </view>
+      </scroll-view>
 
       <view className="editor__footer">
         <Button className="editor__save-full" onClick={onSave}>

@@ -59,10 +59,13 @@
 .editor__content {
   flex: 1;
   width: 100%;
+}
+
+.editor__content-inner {
   display: flex;
   flex-direction: column;
+  width: 100%;
   padding: 4px 16px 16px;
-  overflow-y: auto;
 }
 
 .editor__name-card {

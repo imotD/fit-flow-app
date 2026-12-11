@@ -43,28 +43,30 @@ export function HomeView(props: HomeViewProps) {
     errorMessage = null,
   } = props;
   return (
-    <view className="home">
-      <HomeHeader todayLabel={todayLabel} greetingName={greetingName} initials="TA" />
-      {loading && <text className="home__status">Memuat…</text>}
-      {errorMessage !== null && (
-        <text className="home__status">{`Gagal memuat: ${errorMessage}`}</text>
-      )}
-      <HeroCard weeklyDone={weeklyDone} weeklyTarget={weeklyTarget} />
-      {draft !== null && (
-        <DraftBanner
-          draft={draft}
-          onResumeDraft={onResumeDraft}
-          onDiscardDraft={onDiscardDraft}
+    <scroll-view className="home" scroll-orientation="vertical">
+      <view className="home__content">
+        <HomeHeader todayLabel={todayLabel} greetingName={greetingName} initials="TA" />
+        {loading && <text className="home__status">Memuat…</text>}
+        {errorMessage !== null && (
+          <text className="home__status">{`Gagal memuat: ${errorMessage}`}</text>
+        )}
+        <HeroCard weeklyDone={weeklyDone} weeklyTarget={weeklyTarget} />
+        {draft !== null && (
+          <DraftBanner
+            draft={draft}
+            onResumeDraft={onResumeDraft}
+            onDiscardDraft={onDiscardDraft}
+          />
+        )}
+        <text className="home__section-title">Workout untukmu</text>
+        <BuiltInWorkoutList workouts={builtInWorkouts} onOpenWorkout={onOpenWorkout} />
+        <text className="home__section-title">Workout kamu</text>
+        <CustomWorkoutGrid
+          workouts={customWorkouts}
+          onOpenWorkout={onOpenWorkout}
+          onCreateWorkout={onCreateWorkout}
         />
-      )}
-      <text className="home__section-title">Workout untukmu</text>
-      <BuiltInWorkoutList workouts={builtInWorkouts} onOpenWorkout={onOpenWorkout} />
-      <text className="home__section-title">Workout kamu</text>
-      <CustomWorkoutGrid
-        workouts={customWorkouts}
-        onOpenWorkout={onOpenWorkout}
-        onCreateWorkout={onCreateWorkout}
-      />
-    </view>
+      </view>
+    </scroll-view>
   );
 }

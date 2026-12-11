@@ -1,0 +1,25 @@
+{
+  "_note": "Placeholder 180x180 frames from hasaneyldrm/exercises-dataset (PBI-2.1). Replace with final 512px assets in PBI-4.2. Media © Gym visual; see dataset LICENSE/NOTICE.",
+  "map": {
+    "push-up": { "dataset_id": "0662", "dataset_name": "push-up", "source": "videos/0662-I4hDWkc.gif" },
+    "incline-push-up": { "dataset_id": "0493", "dataset_name": "incline push-up", "source": "videos/0493-B1EVP9F.gif" },
+    "knee-push-up": { "dataset_id": "3211", "dataset_name": "kneeling push-up (male)", "source": "videos/3211-ZOuKWir.gif" },
+    "dumbbell-floor-press": { "dataset_id": "0289", "dataset_name": "dumbbell bench press", "source": "videos/0289-SpYC0Kp.gif" },
+    "dumbbell-fly": { "dataset_id": "0308", "dataset_name": "dumbbell fly", "source": "videos/0308-yz9nUhF.gif" },
+    "dumbbell-pullover": { "dataset_id": "0375", "dataset_name": "dumbbell pullover", "source": "videos/0375-9XjtHvS.gif" },
+    "chair-dips": { "dataset_id": "0129", "dataset_name": "bench dip (knees bent)", "source": "videos/0129-RrLske5.gif" },
+    "bodyweight-squat": { "dataset_id": "1685", "dataset_name": "squat to overhead reach", "source": "videos/1685-QChZi3x.gif" },
+    "goblet-squat": { "dataset_id": "1760", "dataset_name": "dumbbell goblet squat", "source": "videos/1760-yn8yg1r.gif" },
+    "reverse-lunge": { "dataset_id": "3470", "dataset_name": "forward lunge (male)", "source": "videos/3470-kMzUs9Y.gif" },
+    "bulgarian-split-squat": { "dataset_id": "2368", "dataset_name": "split squats", "source": "videos/2368-9E25EOx.gif" },
+    "glute-bridge": { "dataset_id": "3013", "dataset_name": "low glute bridge on floor", "source": "videos/3013-u0cNiij.gif" },
+    "romanian-deadlift": { "dataset_id": "1459", "dataset_name": "dumbbell romanian deadlift", "source": "videos/1459-rR0LJzx.gif" },
+    "calf-raise": { "dataset_id": "1373", "dataset_name": "bodyweight standing calf raise", "source": "videos/1373-bJYHBIN.gif" },
+    "one-arm-dumbbell-row": { "dataset_id": "0292", "dataset_name": "dumbbell one arm bent-over row", "source": "videos/0292-C0MA9bC.gif" },
+    "bent-over-row": { "dataset_id": "0293", "dataset_name": "dumbbell bent over row", "source": "videos/0293-BJ0Hz5L.gif" },
+    "prone-y-raise": { "dataset_id": "1017", "dataset_name": "band y-raise", "source": "videos/1017-aHDy5O5.gif" },
+    "superman": { "dataset_id": "0489", "dataset_name": "hyperextension", "source": "videos/0489-zhMwOwE.gif" },
+    "dumbbell-reverse-fly": { "dataset_id": "0383", "dataset_name": "dumbbell reverse fly", "source": "videos/0383-EAs3xL9.gif" },
+    "bird-dog": { "dataset_id": "3239", "dataset_name": "kneeling plank tap shoulder (male)", "source": "videos/3239-h1ezqSu.gif" }
+  }
+}

@@ -26,17 +26,19 @@ export function WorkoutDetailView(props: WorkoutDetailViewProps) {
   return (
     <view className="wdetail">
       <WorkoutDetailHeader isCustom={data.isCustom} onBack={onBack} onDelete={onDelete} />
-      <view className="wdetail__content">
-        <WorkoutDetailHero data={data} />
-        <ExerciseList exercises={data.exercises} />
-        <view className="wdetail__banner">
-          <text className="wdetail__banner-icon">♪</text>
-          <view className="wdetail__banner-col">
-            <text className="wdetail__banner-title">Dipandu audio</text>
-            <text className="wdetail__banner-sub">Hitungan tempo & aba-aba istirahat otomatis</text>
+      <scroll-view className="wdetail__content" scroll-orientation="vertical">
+        <view className="wdetail__content-inner">
+          <WorkoutDetailHero data={data} />
+          <ExerciseList exercises={data.exercises} />
+          <view className="wdetail__banner">
+            <text className="wdetail__banner-icon">♪</text>
+            <view className="wdetail__banner-col">
+              <text className="wdetail__banner-title">Dipandu audio</text>
+              <text className="wdetail__banner-sub">Hitungan tempo & aba-aba istirahat otomatis</text>
+            </view>
           </view>
         </view>
-      </view>
+      </scroll-view>
       <view className="wdetail__footer">
         <Button
           className="wdetail__btn wdetail__btn--secondary"

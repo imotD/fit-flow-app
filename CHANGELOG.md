@@ -13,6 +13,12 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Verifikasi: `tsc` 0 · `test` 186 passed · `build` 0 · `gradlew assembleDebug` BUILD SUCCESSFUL.
 - Catatan uji device: layar device sempat `Asleep`/keyguard & `adb input` diblok MIUI (aktifkan "USB debugging (Security settings)"), sehingga smoke test manual belum dijalankan.
 
+### Happy Flow – Scroll & Aset Dataset ✅
+- Scroll: seluruh tab (Home/Progres/Pengaturan) dan 3 layar fullscreen (Detail/Editor/Summary) kini memakai `<scroll-view scroll-orientation="vertical">` dengan konten inner flex; picker "Pilih Gerakan" juga scrollable (`height:72%`).
+- Aset placeholder 180×180 diganti dari **hasaneyldrm/exercises-dataset**: 40 WebP (`<id>-start`/`<id>-end`) diekstrak dari frame GIF (start = frame 0, end = frame paling berbeda). Mapping + generator ada di `scripts/dataset-map.json` & `scripts/fetch-dataset-frames.py`.
+- Tombol aksi tidak lagi tertutup konten yang overflow; Home sudah terverifikasi menampilkan 3 kartu. Uji tap/scroll device menunggu unlock + "USB debugging (Security settings)" (MIUI memblok `adb input`).
+- Verifikasi: `tsc` 0 · test 204 passed · build 0 · gradle 0.
+
 ### Hotfix Kritis – Konten Kosong di Device ✅
 - Akar masalah: `BaseBridgeMethod` tidak override `getCompatibility()` → default `InCompatible`; Sparkling memakai typed processor `transformPlatformDataToMap` yang butuh anotasi IDL, menghasilkan `-2000` untuk method sederhana. Semua storage/audio/wakeLock gagal.
 - Perbaikan: override `compatibility = Compatible` (jalur `realHandle` langsung).

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Fit Flow PBI-2.1 — generate 2 placeholder WebP per exercise (180×180).
-// ponytail: offline host has cwebp but no ffmpeg/ImageMagick/canvas/sharp and
-// the third-party GIF dataset is unavailable, so poses are rasterized by hand
-// to PPM P6 then encoded by cwebp. Upgrade path in PBI-4.2: replace drawFigure()
-// with real GIF frame extraction / 512px illustrations, keep the cwebp step.
+// Fit Flow PBI-2.1 — fallback silhouette generator (180×180 WebP).
+// Aset placeholder resmi kini diekstrak dari hasaneyldrm/exercises-dataset via
+// scripts/fetch-dataset-frames.py + scripts/dataset-map.json. Script ini hanya
+// fallback offline; tanpa --force ia melewati file yang sudah ada (tidak menimpa
+// aset dataset). Upgrade final 512px tetap di PBI-4.2: ganti drawFigure()/aset.
 // Palette mirrors DESIGN light tokens; hex is allowed in asset tooling, not in UI.
 import { spawnSync } from 'node:child_process'
 import {

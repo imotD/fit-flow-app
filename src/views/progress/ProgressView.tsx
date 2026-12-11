@@ -41,32 +41,34 @@ export function ProgressView(props: ProgressViewProps) {
     return null; // Guard: daftar bulan kosong (VM selalu menyediakan 12 bulan).
   }
   return (
-    <view className="progress">
-      <text className="progress__eyebrow">PERJALANANMU</text>
-      <text className="progress__title">Progres</text>
-      {loading && <text className="progress__status">Memuat progres…</text>}
-      {errorMessage !== null && (
-        <text className="progress__status">{`Gagal memuat: ${errorMessage}`}</text>
-      )}
-      <StreakCard streak={data.streak} />
-      <ActivityCalendar
-        month={month}
-        onPrevMonth={onPrevMonth}
-        onNextMonth={onNextMonth}
-      />
-      <WeightTrendCard
-        points={data.weeklyWeightKg}
-        weeklyAvgLabel={data.weeklyAvgLabel}
-        diffLabel={data.diffLabel}
-        onWeighIn={onWeighIn}
-      />
-      <LoadProgressCard
-        exercises={data.loadExercises}
-        selectedExercise={selectedExercise}
-        months={data.loadMonths}
-        records={data.records}
-        onSelectExercise={onSelectExercise}
-      />
-    </view>
+    <scroll-view className="progress" scroll-orientation="vertical">
+      <view className="progress__content">
+        <text className="progress__eyebrow">PERJALANANMU</text>
+        <text className="progress__title">Progres</text>
+        {loading && <text className="progress__status">Memuat progres…</text>}
+        {errorMessage !== null && (
+          <text className="progress__status">{`Gagal memuat: ${errorMessage}`}</text>
+        )}
+        <StreakCard streak={data.streak} />
+        <ActivityCalendar
+          month={month}
+          onPrevMonth={onPrevMonth}
+          onNextMonth={onNextMonth}
+        />
+        <WeightTrendCard
+          points={data.weeklyWeightKg}
+          weeklyAvgLabel={data.weeklyAvgLabel}
+          diffLabel={data.diffLabel}
+          onWeighIn={onWeighIn}
+        />
+        <LoadProgressCard
+          exercises={data.loadExercises}
+          selectedExercise={selectedExercise}
+          months={data.loadMonths}
+          records={data.records}
+          onSelectExercise={onSelectExercise}
+        />
+      </view>
+    </scroll-view>
   );
 }

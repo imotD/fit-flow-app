@@ -81,7 +81,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-3.1 – Engine Kalkulasi Progres & Rekor Pribadi (`src/engine/progressCalc.ts`)
 - Implementasikan fungsi murni (< 40 baris) untuk status sesi (completed vs partial), perhitungan PR per alat (dumbbell beban tertinggi dengan tie-break repetisi; bodyweight repetisi tertinggi 1 set), streak mingguan, dan rata-rata mingguan berat badan.
 
-### [ ] PBI-3.2 – Repository Riwayat, Goals & Backup Atomik (`historyRepo.ts` & `backupRepo.ts`)
+### [x] PBI-3.2 – Repository Riwayat, Goals & Backup Atomik (`historyRepo.ts` & `backupRepo.ts`)
 - Implementasikan lazy-load `history_YYYY_MM`, pembaruan `last_weights`, `personal_records`, `user_goals`, pemulihan `active_session_draft`, serta Export/Import JSON via SAF dengan atomic snapshot rollback.
 
 ### [ ] PBI-3.3 – Wiring SessionSummary, Progress & Settings ke Data Nyata

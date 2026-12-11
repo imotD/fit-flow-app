@@ -135,3 +135,9 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - `src/engine/progressCalc.ts` (136 baris): `countCompletedSets`, `resolveSessionStatus` (completed vs partial), `computePersonalRecords` (dumbbell beban→reps tie-break; bodyweight reps 1 set), `computeWeeklyStreak` (deterministik via `reference: Date`, minggu Senin–Minggu), `computeWeeklyAverageWeights`.
 - Test `progressCalc.test.ts` — 11 kasus (status, PR, streak, rata-rata mingguan).
 - Verifikasi: `tsc` 0 · `test` 156 passed · `build` 0 (492,7 kB).
+
+#### PBI-3.2 – Repository Riwayat, Goals & Backup Atomik ✅
+- `historyRepo.ts` (+`historyHelpers.ts`): lazy-load `history_YYYY_MM` via `historyKey()`, append sesi selesai (dedupe id) + update `last_weights`/`personal_records` (merge `progressCalc`), CRUD `user_goals`, load/clear `active_session_draft`.
+- `backupRepo.ts` (+`backupPayload.ts`): export payload `{schemaVersion:1}` via SAF; import parse+validasi sub-bentuk → snapshot sebelum tulis → rollback (restore + hapus key baru) bila gagal tulis/hapus stale; JSON korup/schema/depth salah → `err` tanpa sentuh data lama.
+- Audit reviewer: 2 bug diperbaiki (rollback asimetris jalur gagal-hapus stale; validasi `data` dangkal → guard sub-bentuk + `isObject`).
+- Semua `Promise<Result<T,AppError>>`, zero `any`. Verifikasi: `tsc` 0 · `test` 174 passed/32 file · `build` 0 (492,7 kB).

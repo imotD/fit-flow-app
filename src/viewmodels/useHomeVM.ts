@@ -4,10 +4,12 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
 
 import type { DraftSummary, WorkoutCardData } from '../data/mockViews.js';
+import { countSessionsInWeek } from '../engine/progressCalc.js';
 import { isOk } from '../models/result.js';
 import {
   clearActiveDraft,
   loadActiveDraft,
+  loadMonthHistory,
 } from '../repositories/historyRepo.js';
 import { listWorkouts } from '../repositories/workoutRepo.js';
 
@@ -25,12 +27,12 @@ export interface HomeVM {
 }
 
 const GREETING_NAME = 'Tommy';
-const WEEKLY_TARGET = 3;
 
 export interface HomeVMAdapter {
   listWorkouts: () => ReturnType<typeof listWorkouts>;
   loadDraft: () => ReturnType<typeof loadActiveDraft>;
   clearDraft: () => ReturnType<typeof clearActiveDraft>;
+  loadMonthHistory: (month: string) => ReturnType<typeof loadMonthHistory>;
   now: () => Date;
 }
 
@@ -38,6 +40,7 @@ const defaultAdapter: HomeVMAdapter = {
   listWorkouts: () => listWorkouts(),
   loadDraft: () => loadActiveDraft(),
   clearDraft: () => clearActiveDraft(),
+  loadMonthHistory: (month) => loadMonthHistory(month),
   now: () => new Date(),
 };
 
@@ -45,13 +48,13 @@ const defaultAdapter: HomeVMAdapter = {
 export function useHomeVM(adapter: HomeVMAdapter = defaultAdapter): HomeVM & {
   greetingName: string;
   weeklyDone: number;
-  weeklyTarget: number;
 } {
   const [cards, setCards] = useState<{ builtIn: WorkoutCardData[]; custom: WorkoutCardData[] }>({
     builtIn: [],
     custom: [],
   });
   const [draft, setDraft] = useState<DraftSummary | null>(null);
+  const [weeklyDone, setWeeklyDone] = useState(0);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -60,9 +63,12 @@ export function useHomeVM(adapter: HomeVMAdapter = defaultAdapter): HomeVM & {
   useEffect(() => {
     let active = true;
     void (async () => {
-      const [result, draftResult] = await Promise.all([
+      const now = adapter.now();
+      const month = now.toISOString().slice(0, 7);
+      const [result, draftResult, historyResult] = await Promise.all([
         adapter.listWorkouts(),
         adapter.loadDraft(),
+        adapter.loadMonthHistory(month),
       ]);
       if (!active) return;
       const workouts = isOk(result) ? result.data : [];
@@ -74,6 +80,7 @@ export function useHomeVM(adapter: HomeVMAdapter = defaultAdapter): HomeVM & {
         setErrorMessage(result.error.message);
       }
       setDraft(isOk(draftResult) ? toDraftSummary(draftResult.data, workouts) : null);
+      setWeeklyDone(isOk(historyResult) ? countSessionsInWeek(historyResult.data, now) : 0);
       setLoading(false);
     })();
     return () => {
@@ -104,7 +111,6 @@ export function useHomeVM(adapter: HomeVMAdapter = defaultAdapter): HomeVM & {
     reload,
     discardDraft,
     greetingName: GREETING_NAME,
-    weeklyDone: cards.builtIn.length,
-    weeklyTarget: WEEKLY_TARGET,
+    weeklyDone,
   };
 }

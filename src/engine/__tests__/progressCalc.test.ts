@@ -6,6 +6,7 @@ import {
   computeWeeklyAverageWeights,
   computeWeeklyStreak,
   countCompletedSets,
+  countSessionsInWeek,
   resolveSessionStatus,
 } from '../progressCalc.js';
 
@@ -152,6 +153,21 @@ describe('computeWeeklyStreak', () => {
   it('nol bila minggu referensi tanpa sesi selesai', () => {
     const sessions = [week('2026-01-05')];
     expect(computeWeeklyStreak(sessions, new Date('2026-02-02T12:00:00Z'))).toBe(0);
+  });
+});
+
+describe('countSessionsInWeek', () => {
+  const week = (date: string) =>
+    session(date, `${date}T10:00:00Z`, [setLog({ exerciseId: 'sq', completedReps: 10, weightKg: null })]);
+
+  it('menghitung 2 sesi completed di minggu referensi, abaikan partial & minggu lain', () => {
+    const sessions = [
+      week('2026-01-05'),
+      week('2026-01-07'),
+      session('p', '2026-01-06T10:00:00Z', [], 'partial'),
+      week('2026-01-12'),
+    ];
+    expect(countSessionsInWeek(sessions, new Date('2026-01-08T12:00:00Z'))).toBe(2);
   });
 });
 

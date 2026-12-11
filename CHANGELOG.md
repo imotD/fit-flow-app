@@ -18,7 +18,8 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Dataset default diselaraskan dengan PLAN/PRD: Chest 15 set/30,3 mnt, Leg 15 set/30,4 mnt, Back 16 set/30,2 mnt; seluruh `restSeconds` hanya 30/60/90/120 dan tempo item ada di opsi editor.
 - Tempo `2-1-2` (dipakai data) ditambahkan ke union/label/opsi editor agar detail & salin-edit tidak berubah diam-diam.
 - Guard dataset diperkuat: 20 gerakan wajib punya instruksi, otot target, dan images; durasi workout bawaan 28–32 menit.
-- Verifikasi: `tsc` 0 · `test` 193 passed · `build` 0.
+- Hero Home: `weeklyDone` kini menghitung sesi `completed` minggu berjalan dari riwayat (sebelumnya salah memakai jumlah workout bawaan → "3 dari 3 sesi" tanpa sesi).
+- Verifikasi: `tsc` 0 · `test` 195 passed · `build` 0.
 
 ### Sprint 0 – Fondasi Arsitektur
 

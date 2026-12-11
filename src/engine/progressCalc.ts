@@ -108,6 +108,19 @@ export function computeWeeklyStreak(
   return streak;
 }
 
+/** Jumlah sesi 'completed' pada minggu yang sama dengan referensi (Senin–Minggu, UTC). */
+export function countSessionsInWeek(
+  sessions: ReadonlyArray<WorkoutSession>,
+  reference: Date,
+): number {
+  const referenceWeek = weekStartMs(reference.toISOString());
+  if (referenceWeek === null) return 0;
+  return sessions.filter(
+    (session) =>
+      session.status === 'completed' && weekStartMs(session.finishedAt) === referenceWeek,
+  ).length;
+}
+
 /** Rata-rata berat badan per minggu, urut naik berdasarkan awal minggu. */
 export function computeWeeklyAverageWeights(
   logs: ReadonlyArray<WeightLog>,

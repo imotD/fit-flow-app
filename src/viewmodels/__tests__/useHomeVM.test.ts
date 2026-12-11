@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from '@lynx-js/react/testing-library';
 import { describe, expect, it } from 'vitest';
 
 import { err, ok, type Result } from '../../models/result.js';
-import type { ActiveSessionDraft } from '../../models/progress.js';
+import type { ActiveSessionDraft, WorkoutSession } from '../../models/progress.js';
 import type { Workout } from '../../models/workout.js';
 
 import type { HomeVMAdapter } from '../useHomeVM.js';
@@ -39,11 +39,13 @@ function draft(): ActiveSessionDraft {
 function adapter(
   list: () => Promise<Result<Workout[]>>,
   draftRes: () => Promise<Result<ActiveSessionDraft | null>> = async () => ok(null),
+  historyRes: (month: string) => Promise<Result<WorkoutSession[]>> = async () => ok([]),
 ): HomeVMAdapter {
   return {
     listWorkouts: list,
     loadDraft: draftRes,
     clearDraft: async () => ok(undefined),
+    loadMonthHistory: historyRes,
     now: () => new Date('2026-12-11T00:00:00.000Z'),
   };
 }
@@ -56,6 +58,27 @@ describe('useHomeVM', () => {
     expect(result.current.builtInWorkouts).toHaveLength(1);
     expect(result.current.customWorkouts).toHaveLength(1);
     expect(result.current.errorMessage).toBeNull();
+    expect(result.current.weeklyDone).toBe(0);
+  });
+
+  it('weeklyDone menghitung 1 sesi completed di minggu now', async () => {
+    const completed: WorkoutSession = {
+      id: 's1',
+      workoutId: 'chest-day',
+      workoutName: 'Chest Day',
+      startedAt: '2026-12-10T00:00:00.000Z',
+      finishedAt: '2026-12-10T00:20:00.000Z',
+      status: 'completed',
+      sets: [],
+    };
+    const injected = adapter(
+      async () => ok([workout('chest-day', true)]),
+      async () => ok(null),
+      async () => ok([completed]),
+    );
+    const { result } = renderHook(() => useHomeVM(injected));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.weeklyDone).toBe(1);
   });
 
   it('error: daftar kosong + pesan dari Result', async () => {

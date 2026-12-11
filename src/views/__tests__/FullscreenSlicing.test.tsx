@@ -68,10 +68,27 @@ describe('Fullscreen slicing — interaksi wajib', () => {
 
   test('active paused: Lanjut memanggil onResume', () => {
     const onResume = vi.fn();
+    const ui = {
+      workoutName: MOCK_ACTIVE.workoutName,
+      exerciseName: MOCK_ACTIVE.exerciseName,
+      setIndex: MOCK_ACTIVE.setIndex,
+      setTotal: MOCK_ACTIVE.setTotal,
+      repsTarget: MOCK_ACTIVE.repsTarget,
+      currentRep: MOCK_ACTIVE.currentRep,
+      tempoLabel: MOCK_ACTIVE.tempoLabel,
+      muted: MOCK_ACTIVE.muted,
+      restSecondsLabel: MOCK_ACTIVE.restSecondsLabel,
+      next: MOCK_ACTIVE.next,
+      weightKg: MOCK_ACTIVE.weightKg,
+      weightLabel: MOCK_ACTIVE.weightLabel,
+      frame: 'start' as const,
+      showSummary: false,
+    };
     render(
       <ActiveWorkoutView
         phase="paused"
-        data={MOCK_ACTIVE}
+        ui={ui}
+        images={null}
         onPause={NOOP}
         onResume={onResume}
         onFinishSet={NOOP}

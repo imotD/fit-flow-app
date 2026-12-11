@@ -120,3 +120,11 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test adapter injected (fake storage/repo): `editorLoaders`, `useHomeVM`, `useWorkoutDetailVM`, `useWorkoutEditorVM`, mapper — suite 140 test / 27 file.
 - Verifikasi: `tsc` 0 · `test` 0 · `build` 0 (471,3 kB).
 - Catatan: `selectionStore` in-memory global; deep-link/remount sebelum `selectDetail` → detail kosong sampai PBI persistensi state.
+
+#### PBI-2.4 – Wiring ActiveWorkoutView (`useActiveWorkoutVM`) ✅
+- VM: `useActiveWorkoutVM` mengintegrasikan `workoutMachine` (FSM tempo/rest/selesaikan set) + `nativeBridge` (wakeLock acquire/release, SoundPool cue, phase-based ducking, Mute Total); timer internal di `useRef`, zero 60fps setState (re-render hanya saat fase berubah / REST 1 detik).
+- Autosave `active_session_draft` via `sessionDraftRepo` setiap 1 set tuntas (`Result<T,AppError>`). Cleanup timer/listener + release wakeLock saat unmount.
+- View presentational dipecah `activeWorkout/` (ActiveStage, PausedControls, RestPhase); blind-tap overlay tetap sibling z-10. `FullscreenRouter` navigasi summary via `useEffect` (StrictMode-safe).
+- Test: `useActiveWorkoutVM`, mapper FSM→UI, update slicing.
+- Verifikasi: `tsc` 0 · `test` 145 passed/28 file · `build` 0 (492,7 kB).
+- Catatan: edit beban di VM lokal (belum persist ke repo); Summary masih mock — dijadwalkan Sprint 3.

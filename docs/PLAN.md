@@ -70,7 +70,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-2.3 – Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel
 - Hubungkan `useHomeVM`, `useWorkoutDetailVM`, dan `useWorkoutEditorVM` ke repository nyata (termasuk tambah gerakan custom baru).
 
-### [ ] PBI-2.4 – Wiring ActiveWorkoutView (`useActiveWorkoutVM`)
+### [x] PBI-2.4 – Wiring ActiveWorkoutView (`useActiveWorkoutVM`)
 - Integrasikan `workoutMachine.ts` dengan `nativeBridge.ts` (wakeLock, SoundPool, phase-based audio ducking, dan Mute Total).
 - Terapkan penyimpanan otomatis `active_session_draft` setiap kali 1 set tuntas.
 

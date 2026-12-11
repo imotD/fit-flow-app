@@ -14,6 +14,11 @@ abstract class BaseBridgeMethod(override val name: String) : IDLBridgeMethod {
 
     protected var currentBridgeContext: IBridgeContext? = null
 
+    // Method sederhana tanpa anotasi IDL: paksa jalur realHandle langsung agar
+    // params/result tidak ditransform typed processor (default InCompatible gagal).
+    override val compatibility: IDLBridgeMethod.Compatibility =
+        IDLBridgeMethod.Compatibility.Compatible
+
     final override fun realHandle(
         params: Map<String, Any?>,
         callback: IDLBridgeMethod.Callback,

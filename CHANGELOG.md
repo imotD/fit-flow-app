@@ -13,6 +13,14 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Verifikasi: `tsc` 0 · `test` 186 passed · `build` 0 · `gradlew assembleDebug` BUILD SUCCESSFUL.
 - Catatan uji device: layar device sempat `Asleep`/keyguard & `adb input` diblok MIUI (aktifkan "USB debugging (Security settings)"), sehingga smoke test manual belum dijalankan.
 
+### Hotfix Kritis – Konten Kosong di Device ✅
+- Akar masalah: `BaseBridgeMethod` tidak override `getCompatibility()` → default `InCompatible`; Sparkling memakai typed processor `transformPlatformDataToMap` yang butuh anotasi IDL, menghasilkan `-2000` untuk method sederhana. Semua storage/audio/wakeLock gagal.
+- Perbaikan: override `compatibility = Compatible` (jalur `realHandle` langsung).
+- JS `storageBridge` dibuat defensif: payload native bisa `null`/tanpa `data` → `data?.value ?? null`, `data?.keys`, `data?.contentJson` (sebelumnya `.value` melempar TypeError dan membuat Home stuck loading).
+- Home kini menampilkan `Memuat…`/`Gagal memuat: …` (kegagalan tidak lagi silent).
+- Test regresi `storageBridge.test.ts` (8 kasus payload null/kosong).
+- Verifikasi device: Home menampilkan **Chest Day / Leg Day / Back Day · ~30 menit · 5 gerakan · 15/15/16 set** (screenshot 11:56). `tsc` 0 · test 204 passed · build 0 · gradle 0.
+
 ### Konten & Workout Default (Pra-Sprint 4) ✅
 - Estimasi durasi kini dihitung nyata: `Σ set × (reps × tempo + rest)` (`src/engine/workoutDuration.ts`) → kartu Home & Detail menampilkan **~30 menit** (sebelumnya salah ~8 menit).
 - Dataset default diselaraskan dengan PLAN/PRD: Chest 15 set/30,3 mnt, Leg 15 set/30,4 mnt, Back 16 set/30,2 mnt; seluruh `restSeconds` hanya 30/60/90/120 dan tempo item ada di opsi editor.

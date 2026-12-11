@@ -3,9 +3,9 @@ import { err, isOk, ok, type Result } from '../models/result.js'
 import { callNative } from './bridgeCore.js'
 
 export async function getStorage(key: string): Promise<Result<string | null>> {
-  const res = await callNative<{ value?: string | null }>('workout.storage.get', { key })
+  const res = await callNative<{ value?: string | null } | null>('workout.storage.get', { key })
   if (!isOk(res)) return res
-  return ok(res.data.value ?? null)
+  return ok(res.data?.value ?? null)
 }
 
 export function setStorage(key: string, value: string): Promise<Result<void>> {
@@ -17,10 +17,11 @@ export function removeStorage(key: string): Promise<Result<void>> {
 }
 
 export async function getAllStorageKeys(): Promise<Result<string[]>> {
-  const res = await callNative<{ keys?: unknown }>('workout.storage.getAllKeys', {})
+  const res = await callNative<{ keys?: unknown } | null>('workout.storage.getAllKeys', {})
   if (!isOk(res)) return res
-  const keys = Array.isArray(res.data.keys)
-    ? res.data.keys.filter((key): key is string => typeof key === 'string')
+  const data = res.data
+  const keys = Array.isArray(data?.keys)
+    ? data.keys.filter((key): key is string => typeof key === 'string')
     : []
   return ok(keys)
 }
@@ -30,9 +31,12 @@ export function exportJsonFile(filename: string, contentJson: string): Promise<R
 }
 
 export async function importJsonFile(): Promise<Result<string>> {
-  const res = await callNative<{ contentJson?: string }>('workout.storage.importJsonFile', {})
+  const res = await callNative<{ contentJson?: string } | null>(
+    'workout.storage.importJsonFile',
+    {},
+  )
   if (!isOk(res)) return res
-  if (typeof res.data.contentJson !== 'string') {
+  if (typeof res.data?.contentJson !== 'string') {
     return err({ code: 'native_bridge_error', message: 'Missing contentJson in response' })
   }
   return ok(res.data.contentJson)

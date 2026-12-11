@@ -1,7 +1,8 @@
 # Fit Flow — Context Pack (baca ini saja)
 
 ## PBI aktif (Sprint 4)
-- Sprint 3 SELESAI (gerbang gradle hijau: PBI-3.1/3.2/3.3) + hotfix kontrak bridge Sparkling (sukses `code 0`, SAF konsisten, error mapper) — commit terakhir.
+- Sprint 3 SELESAI (gerbang gradle hijau: PBI-3.1/3.2/3.3) + hotfix bridge Sparkling (`code 0`, SAF konsisten, **`compatibility = Compatible`** agar `realHandle` dipanggil langsung, payload storage defensif `data?.value ?? null`).
+- Verifikasi device terakhir: Home menampilkan 3 kartu bawaan (~30 menit, 15/15/16 set); editor picker memakai `listExercises` yang sama. **Sprint 4 tetap belum boleh mulai** sampai user menyetujui cek manual.
 - Uji manual device terblokir: layar `Asleep`/keyguard, `adb input` diblok MIUI. Aktifkan "USB debugging (Security settings)" + unlock sebelum PBI-4.1.
 - Konten & 3 workout default sudah diselaraskan PLAN/PRD (durasi nyata ~30 mnt, tempo/rest valid editor). **Sprint 4 belum boleh mulai** sampai user menyetujui hasil cek manual.
 - **PBI-4.1 — Uji Ketahanan Sesi Penuh 30 Menit & Performance Profiling** (Butuh device Xiaomi Redmi Note 11 via Wireless ADB; orchestrator/protokol manual).

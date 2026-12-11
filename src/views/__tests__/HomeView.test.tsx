@@ -37,7 +37,11 @@ interface HomeCallbacks {
   onDiscardDraft?: () => void;
 }
 
-function renderHome(draft: typeof MOCK_DRAFT | null, cb: HomeCallbacks = {}) {
+function renderHome(
+  draft: typeof MOCK_DRAFT | null,
+  cb: HomeCallbacks = {},
+  status: { loading?: boolean; errorMessage?: string | null } = {},
+) {
   render(
     <HomeView
       todayLabel={MOCK_TODAY_LABEL}
@@ -51,6 +55,8 @@ function renderHome(draft: typeof MOCK_DRAFT | null, cb: HomeCallbacks = {}) {
       onCreateWorkout={cb.onCreateWorkout ?? (() => {})}
       onResumeDraft={cb.onResumeDraft ?? (() => {})}
       onDiscardDraft={cb.onDiscardDraft ?? (() => {})}
+      loading={status.loading ?? false}
+      errorMessage={status.errorMessage ?? null}
     />,
   );
 }
@@ -88,6 +94,18 @@ describe('HomeView — tampilan', () => {
     renderHome(null);
     queries = getQueriesForElement(elementTree.root!);
     expect(queries.queryByTestId('home-draft-banner')).toBeNull();
+    cleanup();
+  });
+
+  test('teks status: Memuat… saat loading, pesan gagal saat error', () => {
+    renderHome(null, {}, { loading: true });
+    let queries = getQueriesForElement(elementTree.root!);
+    expect(queries.getByText('Memuat…')).toBeInTheDocument();
+    cleanup();
+
+    renderHome(null, {}, { errorMessage: 'boom' });
+    queries = getQueriesForElement(elementTree.root!);
+    expect(queries.getByText('Gagal memuat: boom')).toBeInTheDocument();
     cleanup();
   });
 });

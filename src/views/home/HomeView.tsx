@@ -22,6 +22,8 @@ export interface HomeViewProps {
   onCreateWorkout: () => void;
   onResumeDraft: () => void;
   onDiscardDraft: () => void;
+  loading?: boolean;
+  errorMessage?: string | null;
 }
 
 export function HomeView(props: HomeViewProps) {
@@ -37,10 +39,16 @@ export function HomeView(props: HomeViewProps) {
     onCreateWorkout,
     onResumeDraft,
     onDiscardDraft,
+    loading = false,
+    errorMessage = null,
   } = props;
   return (
     <view className="home">
       <HomeHeader todayLabel={todayLabel} greetingName={greetingName} initials="TA" />
+      {loading && <text className="home__status">Memuat…</text>}
+      {errorMessage !== null && (
+        <text className="home__status">{`Gagal memuat: ${errorMessage}`}</text>
+      )}
       <HeroCard weeklyDone={weeklyDone} weeklyTarget={weeklyTarget} />
       {draft !== null && (
         <DraftBanner

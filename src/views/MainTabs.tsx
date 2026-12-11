@@ -48,6 +48,8 @@ export function MainTabs(props: MainTabsProps) {
           onPushScreen('activeWorkout');
         }}
         onDiscardDraft={home.discardDraft}
+        loading={home.loading}
+        errorMessage={home.errorMessage}
       />
     );
   }

@@ -28,6 +28,13 @@ export interface HomeVM {
 
 const GREETING_NAME = 'Tommy';
 
+/** Pesan ringkas dari cause tak terduga agar loading tidak menggantung tanpa info. */
+function messageFromCause(cause: unknown): string {
+  if (cause instanceof Error && cause.message.length > 0) return cause.message;
+  if (typeof cause === 'string' && cause.length > 0) return cause;
+  return 'unknown error';
+}
+
 export interface HomeVMAdapter {
   listWorkouts: () => ReturnType<typeof listWorkouts>;
   loadDraft: () => ReturnType<typeof loadActiveDraft>;
@@ -62,27 +69,37 @@ export function useHomeVM(adapter: HomeVMAdapter = defaultAdapter): HomeVM & {
 
   useEffect(() => {
     let active = true;
-    void (async () => {
-      const now = adapter.now();
-      const month = now.toISOString().slice(0, 7);
-      const [result, draftResult, historyResult] = await Promise.all([
-        adapter.listWorkouts(),
-        adapter.loadDraft(),
-        adapter.loadMonthHistory(month),
-      ]);
-      if (!active) return;
-      const workouts = isOk(result) ? result.data : [];
-      if (isOk(result)) {
-        setCards(splitWorkoutCards(result.data));
-        setErrorMessage(null);
-      } else {
+    const load = async (): Promise<void> => {
+      try {
+        const now = adapter.now();
+        const month = now.toISOString().slice(0, 7);
+        const [result, draftResult, historyResult] = await Promise.all([
+          adapter.listWorkouts(),
+          adapter.loadDraft(),
+          adapter.loadMonthHistory(month),
+        ]);
+        if (!active) return;
+        const workouts = isOk(result) ? result.data : [];
+        if (isOk(result)) {
+          setCards(splitWorkoutCards(result.data));
+          setErrorMessage(null);
+        } else {
+          setCards({ builtIn: [], custom: [] });
+          setErrorMessage(result.error.message);
+        }
+        setDraft(isOk(draftResult) ? toDraftSummary(draftResult.data, workouts) : null);
+        setWeeklyDone(isOk(historyResult) ? countSessionsInWeek(historyResult.data, now) : 0);
+        setLoading(false);
+      } catch (cause) {
+        if (!active) return;
         setCards({ builtIn: [], custom: [] });
-        setErrorMessage(result.error.message);
+        setDraft(null);
+        setWeeklyDone(0);
+        setErrorMessage(messageFromCause(cause));
+        setLoading(false);
       }
-      setDraft(isOk(draftResult) ? toDraftSummary(draftResult.data, workouts) : null);
-      setWeeklyDone(isOk(historyResult) ? countSessionsInWeek(historyResult.data, now) : 0);
-      setLoading(false);
-    })();
+    };
+    void load();
     return () => {
       active = false;
     };

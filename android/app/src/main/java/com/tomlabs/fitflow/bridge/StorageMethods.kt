@@ -23,7 +23,7 @@ class StorageGetMethod : BaseBridgeMethod("workout.storage.get") {
         val key = params["key"] as? String ?: return fail(callback, "invalid_params")
         val value = prefs(context).getString(key, null)
         // Jangan kirim nilai null: Sparkling transformPlatformDataToMap gagal pada map
-        // yang berisi null. Key absen -> TS resolve ke null via `?? null`.
+        // yang berisi null. Key absen -> data map kosong; JS resolve ke null via `data?.value ?? null`.
         if (value == null) {
             reply(callback, emptyMap())
         } else {

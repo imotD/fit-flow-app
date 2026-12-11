@@ -42,13 +42,13 @@ abstract class BaseBridgeMethod(override val name: String) : IDLBridgeMethod {
 
     protected fun ownerActivity(): Activity? = currentBridgeContext?.ownerActivity
 
-    /** Balasan sukses: code 1, msg "ok", data berisi payload opsional. */
+    /** Balasan sukses: code 0, msg "ok", data berisi payload opsional. */
     protected fun reply(callback: IDLBridgeMethod.Callback, data: Map<String, Any?>) {
-        callback.invoke(mapOf("code" to 1, "msg" to "ok", "data" to data))
+        callback.invoke(mapOf("code" to 0, "msg" to "ok", "data" to data))
     }
 
-    /** Balasan gagal: code 0 + msg kanonik untuk dipetakan ke AppError di JS. */
+    /** Balasan gagal: code non-zero (-1) + msg kanonik untuk dipetakan ke AppError di JS. */
     protected fun fail(callback: IDLBridgeMethod.Callback, msg: String) {
-        callback.invoke(mapOf("code" to 0, "msg" to msg))
+        callback.invoke(mapOf("code" to -1, "msg" to msg))
     }
 }

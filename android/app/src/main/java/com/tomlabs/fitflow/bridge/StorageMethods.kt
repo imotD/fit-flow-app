@@ -11,7 +11,7 @@ private const val PREFS_NAME = "fit_flow_prefs"
 private fun prefs(context: Context) =
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-/** { key } -> data { value: String? } */
+/** { key } -> data { value?: String } */
 class StorageGetMethod : BaseBridgeMethod("workout.storage.get") {
 
     override fun doHandle(
@@ -22,7 +22,13 @@ class StorageGetMethod : BaseBridgeMethod("workout.storage.get") {
         val context = appContext() ?: return fail(callback, "no_context")
         val key = params["key"] as? String ?: return fail(callback, "invalid_params")
         val value = prefs(context).getString(key, null)
-        reply(callback, mapOf("value" to value))
+        // Jangan kirim nilai null: Sparkling transformPlatformDataToMap gagal pada map
+        // yang berisi null. Key absen -> TS resolve ke null via `?? null`.
+        if (value == null) {
+            reply(callback, emptyMap())
+        } else {
+            reply(callback, mapOf("value" to value))
+        }
     }
 }
 

@@ -29,7 +29,7 @@ class AudioPreloadMethod : BaseBridgeMethod("workout.audio.preload") {
             fail(callback, "soundpool_init_failed")
             return
         }
-        // Code 1 walau ada item gagal: latihan tetap berjalan tanpa klip tersebut.
+        // Sukses (code 0) walau ada item gagal: latihan tetap berjalan tanpa klip tersebut.
         reply(callback, mapOf("failed" to failed))
     }
 }

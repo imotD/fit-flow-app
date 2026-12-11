@@ -4,6 +4,15 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 
 ## [Unreleased]
 
+### Hotfix – Keselarasan Kontrak Bridge Sparkling 2.0.1 ✅
+- `callAsync` Sparkling 2.0.1 me-resolve `data` hanya bila `code === 0` dan reject `Pipe call failed: <msg>`; `BaseBridgeMethod` diselaraskan (sukses `0`, gagal `-1`).
+- `SafProxyActivity` diperbaiki (sebelumnya terbalik: sukses `1`/gagal `0`) → Export/Import backup kini resolve/reject benar.
+- `bridgeCore.ts`: prefix `Pipe call failed: ` dibersihkan; `cancelled` dipetakan ke `AppError.code='cancelled'`, sisanya `native_bridge_error`.
+- `StorageGetMethod` tidak lagi mengirim `null` di map (Sparkling gagal marshalling) → key absen = data kosong, TS resolve `null`.
+- Hapus dead code `bridgeResponse.ts` + test lama; tambah test regresi `bridgeCore.test.ts` (resolve/cancelled/error).
+- Verifikasi: `tsc` 0 · `test` 186 passed · `build` 0 · `gradlew assembleDebug` BUILD SUCCESSFUL.
+- Catatan uji device: layar device sempat `Asleep`/keyguard & `adb input` diblok MIUI (aktifkan "USB debugging (Security settings)"), sehingga smoke test manual belum dijalankan.
+
 ### Sprint 0 – Fondasi Arsitektur
 
 #### PBI-0.1 – Setup Struktur Folder MVVM, Konstanta & Identitas Aplikasi ✅

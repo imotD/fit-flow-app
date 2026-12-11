@@ -80,9 +80,9 @@ class SafProxyActivity : ComponentActivity() {
         val callback = id?.let { SafCallbacks.take(it) }
         if (callback != null) {
             if (replyData != null && failureMsg == null) {
-                callback.invoke(mapOf("code" to 1, "msg" to "ok", "data" to replyData))
+                callback.invoke(mapOf("code" to 0, "msg" to "ok", "data" to replyData))
             } else {
-                callback.invoke(mapOf("code" to 0, "msg" to (failureMsg ?: "cancelled")))
+                callback.invoke(mapOf("code" to -1, "msg" to (failureMsg ?: "cancelled")))
             }
         }
         finish()

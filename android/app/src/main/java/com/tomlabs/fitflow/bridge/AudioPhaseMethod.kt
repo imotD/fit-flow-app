@@ -7,7 +7,7 @@ import com.tiktok.sparkling.method.registry.core.IDLBridgeMethod
 /**
  * { phase: 'active' | 'transition' | 'idle' }.
  * 'transition' = fokus MAY_DUCK singkat lalu lepas; 'active'/'idle' = tanpa fokus.
- * Kegagalan fokus diabaikan (code 1 tetap) agar latihan tidak terhenti.
+ * Kegagalan fokus diabaikan (tetap sukses) agar latihan tidak terhenti.
  */
 class AudioPhaseMethod : BaseBridgeMethod("workout.audio.setAudioPhase") {
 

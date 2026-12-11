@@ -1,7 +1,9 @@
 // Fit Flow — Mapper murni tab Home (PBI-2.3). Workout -> WorkoutCardData.
 // Tanpa import view/native; trim & fallback aman.
 
-import type { CardTint, WorkoutCardData } from '../data/mockViews.js';
+import type { CardTint, DraftSummary, WorkoutCardData } from '../data/mockViews.js';
+import { countCompletedSets } from '../engine/progressCalc.js';
+import type { ActiveSessionDraft } from '../models/progress.js';
 import type { Workout } from '../models/workout.js';
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -72,4 +74,23 @@ export function formatTodayLabel(now: Date): string {
   const day = DAY_NAMES[now.getDay()] ?? '';
   const month = MONTH_NAMES[now.getMonth()] ?? '';
   return `${day}, ${now.getDate()} ${month} ${now.getFullYear()}`;
+}
+
+/** Ringkasan banner pemulihan draft; total set dari workout terkait bila ada. */
+export function toDraftSummary(
+  draft: ActiveSessionDraft | null,
+  workouts: ReadonlyArray<Workout>,
+): DraftSummary | null {
+  if (draft === null) return null;
+  const setsDone = countCompletedSets(draft.session.sets);
+  const workout = workouts.find((item) => item.id === draft.session.workoutId);
+  const setsTotal =
+    workout?.items.reduce((total, item) => total + item.sets, 0) ??
+    Math.max(setsDone, draft.session.sets.length);
+  return {
+    workoutId: draft.session.workoutId,
+    workoutName: draft.session.workoutName,
+    setsDone,
+    setsTotal,
+  };
 }

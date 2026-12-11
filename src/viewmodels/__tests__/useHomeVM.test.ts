@@ -1,9 +1,10 @@
 // Fit Flow — Test hook Home dengan adapter injected (PBI-2.3). Fake, tanpa repo asli.
 
-import { renderHook, waitFor } from '@lynx-js/react/testing-library';
+import { act, renderHook, waitFor } from '@lynx-js/react/testing-library';
 import { describe, expect, it } from 'vitest';
 
 import { err, ok, type Result } from '../../models/result.js';
+import type { ActiveSessionDraft } from '../../models/progress.js';
 import type { Workout } from '../../models/workout.js';
 
 import type { HomeVMAdapter } from '../useHomeVM.js';
@@ -19,8 +20,32 @@ function workout(id: string, isBuiltIn: boolean): Workout {
   };
 }
 
-function adapter(list: () => Promise<Result<Workout[]>>): HomeVMAdapter {
-  return { listWorkouts: list, now: () => new Date('2026-12-11T00:00:00.000Z') };
+function draft(): ActiveSessionDraft {
+  return {
+    session: {
+      id: 's1',
+      workoutId: 'chest-day',
+      workoutName: 'Chest Day',
+      startedAt: '2026-12-11T00:00:00.000Z',
+      finishedAt: '2026-12-11T00:10:00.000Z',
+      status: 'partial',
+      sets: [{ exerciseId: 'push-up', setIndex: 0, targetReps: 12, completedReps: 12, weightKg: null }],
+    },
+    currentExerciseIndex: 0,
+    currentSetIndex: 1,
+  };
+}
+
+function adapter(
+  list: () => Promise<Result<Workout[]>>,
+  draftRes: () => Promise<Result<ActiveSessionDraft | null>> = async () => ok(null),
+): HomeVMAdapter {
+  return {
+    listWorkouts: list,
+    loadDraft: draftRes,
+    clearDraft: async () => ok(undefined),
+    now: () => new Date('2026-12-11T00:00:00.000Z'),
+  };
 }
 
 describe('useHomeVM', () => {
@@ -39,5 +64,23 @@ describe('useHomeVM', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.builtInWorkouts).toHaveLength(0);
     expect(result.current.errorMessage).toBe('rusak');
+  });
+
+  it('draft tertunda: ringkasan set + discard membersihkan banner', async () => {
+    const injected = adapter(
+      async () => ok([workout('chest-day', true)]),
+      async () => ok(draft()),
+    );
+    const { result } = renderHook(() => useHomeVM(injected));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.draft).toEqual({
+      workoutId: 'chest-day',
+      workoutName: 'Chest Day',
+      setsDone: 1,
+      setsTotal: 3,
+    });
+
+    act(() => result.current.discardDraft());
+    await waitFor(() => expect(result.current.draft).toBeNull());
   });
 });

@@ -1,14 +1,15 @@
 # Fit Flow — Context Pack (baca ini saja)
 
-## PBI aktif (Sprint 3)
-- PBI-3.1 & PBI-3.2 SELESAI (progressCalc, historyRepo/backupRepo audit-lolos).
-- **PBI-3.3 — Wiring SessionSummary, Progress & Settings ke Data Nyata** (belum selesai).
-- Goal: `useSessionSummaryVM` (koreksi cepat beban -/+ & batch write), banner pemulihan sesi tertunda di HomeView, `useProgressVM` (kalender, grafik rata-rata berat badan, grafik beban, daftar PR), `useSettingsVM` (goal, tema, bahasa audio, Mute Total, Export/Import JSON).
+## PBI aktif (Sprint 4)
+- Sprint 3 SELESAI (gerbang gradle hijau: PBI-3.1/3.2/3.3).
+- **PBI-4.1 — Uji Ketahanan Sesi Penuh 30 Menit & Performance Profiling** (Butuh device Xiaomi Redmi Note 11 via Wireless ADB; orchestrator/protokol manual).
+- Goal: sesi ~30 menit + Spotify/YouTube Music: layar tetap nyala, tempo akurat hingga menit ke-30, cold start < 1,5 detik, ukuran APK < 20 MB.
 
 ## File target
-- `src/viewmodels/useSessionSummaryVM.ts`, `useProgressVM.ts`, `useSettingsVM.ts` (baru/wiring) + wiring di views terkait (`SessionSummaryView`, `ProgressView`, `SettingsView`, Home banner) + test VM
-- Boleh baca: repo baru (`historyRepo.ts`,`backupRepo.ts`), `progressCalc.ts`, `models/*`, VM existing pattern, view terkait
-- **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json`; jangan ubah API repo/nativeBridge kecuali perlu call existing
+- PBI-4.1: Uji manual/device + catat hasil di `docs/` (laporan uji). Tidak ada file kode target kecuali perbaikan bug temuan.
+- PBI-4.2: penggantian 40 aset WebP 512×512 di `src/data/`/aset + audio final.
+- PBI-4.3: `android/app/build.gradle` (arm64-only, drop armeabi-v7a, keluarkan liblynx_debug/devtool dari release, ABI split/AAB) + verifikasi release.
+- **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator)
 
 ## Aturan keras (ringkas)
 - pnpm only (`pnpm exec tsc --noEmit`, `pnpm test`, `pnpm run build`). Android-only, zero `any`, file <150 baris/fungsi <40.

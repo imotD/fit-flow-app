@@ -84,7 +84,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 ### [x] PBI-3.2 – Repository Riwayat, Goals & Backup Atomik (`historyRepo.ts` & `backupRepo.ts`)
 - Implementasikan lazy-load `history_YYYY_MM`, pembaruan `last_weights`, `personal_records`, `user_goals`, pemulihan `active_session_draft`, serta Export/Import JSON via SAF dengan atomic snapshot rollback.
 
-### [ ] PBI-3.3 – Wiring SessionSummary, Progress & Settings ke Data Nyata
+### [x] PBI-3.3 – Wiring SessionSummary, Progress & Settings ke Data Nyata
 - Hubungkan `useSessionSummaryVM` (koreksi cepat beban - / + & batch write), banner pemulihan sesi tertunda di HomeView, `useProgressVM` (kalender, grafik rata-rata berat badan, grafik beban, daftar PR), dan `useSettingsVM` (goal, tema, bahasa audio, Mute Total, Export/Import JSON).
 
 ## Sprint 4: Uji Ketahanan 30 Menit & Penggantian Aset Final (Pra-Rilis)

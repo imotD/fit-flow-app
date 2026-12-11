@@ -129,3 +129,10 @@
   font-weight: 700;
   color: var(--text-secondary);
 }
+
+.summary__error {
+  margin-top: 12px;
+  font-size: var(--font-xs);
+  color: var(--status-partial);
+  text-align: center;
+}

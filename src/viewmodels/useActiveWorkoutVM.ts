@@ -111,7 +111,13 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
     return () => { if (timerRef.current !== null) { clearInterval(timerRef.current); timerRef.current = null; } };
   }, [state?.phase, apply, adapter]);
 
-  useEffect(() => () => { if (timerRef.current !== null) { clearInterval(timerRef.current); timerRef.current = null; } void adapter.setKeepScreenOn(false); void adapter.clearDraft(); }, [adapter]);
+  useEffect(() => () => {
+    if (timerRef.current !== null) { clearInterval(timerRef.current); timerRef.current = null; }
+    void adapter.setKeepScreenOn(false);
+    // Draft SUMMARY dipertahankan agar SessionSummaryView bisa membacanya.
+    const phase = stateRef.current?.phase;
+    if (phase !== 'SUMMARY' && phase !== 'COMPLETED') void adapter.clearDraft();
+  }, [adapter]);
 
   const onPause = useCallback(() => apply({ type: 'PAUSE', nowMs: adapter.now() }), [apply, adapter]);
   const onResume = useCallback(() => apply({ type: 'RESUME', nowMs: adapter.now() }), [apply, adapter]);

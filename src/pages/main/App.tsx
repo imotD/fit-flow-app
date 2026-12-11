@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from '@lynx-js/react';
 
 import { ErrorBoundary } from '../../components/ErrorBoundary.js';
 import { useNavigationVM } from '../../viewmodels/useNavigationVM.js';
-import { useThemeModeVM } from '../../viewmodels/useThemeModeVM.js';
+import { useSettingsVM } from '../../viewmodels/useSettingsVM.js';
 import { RootNavigator } from '../../views/RootNavigator.js';
 
 import './App.css';
@@ -15,7 +15,7 @@ import '../../styles/tailwind.css';
 export function App(props: { onMounted?: () => void }) {
   const { onMounted } = props;
   const navigation = useNavigationVM();
-  const theme = useThemeModeVM();
+  const settings = useSettingsVM();
   // Key bump: remount penuh subtree setelah ErrorBoundary reset.
   const [resetEpoch, setResetEpoch] = useState(0);
 
@@ -30,12 +30,13 @@ export function App(props: { onMounted?: () => void }) {
   );
 
   return (
-    <view className={theme.resolved === 'dark' ? 'app-root dark' : 'app-root'}>
+    <view className={settings.resolvedTheme === 'dark' ? 'app-root dark' : 'app-root'}>
       <ErrorBoundary onReset={handleReset} onGoHome={handleGoHome}>
         <RootNavigator
           key={resetEpoch}
           activeTab={navigation.activeTab}
           current={navigation.current}
+          settings={settings}
           onSwitchTab={navigation.switchTab}
           onPushScreen={navigation.push}
           onBack={navigation.back}

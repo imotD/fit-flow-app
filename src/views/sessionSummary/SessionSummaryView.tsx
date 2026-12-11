@@ -14,10 +14,11 @@ export interface SessionSummaryViewProps {
   data: MockSummary;
   onWeightChange: (id: string, kg: number) => void;
   onSave: () => void;
+  errorMessage?: string | null;
 }
 
 export function SessionSummaryView(props: SessionSummaryViewProps) {
-  const { data, onWeightChange, onSave } = props;
+  const { data, onWeightChange, onSave, errorMessage = null } = props;
   return (
     <view className="summary">
       <view className="summary__content">
@@ -30,6 +31,7 @@ export function SessionSummaryView(props: SessionSummaryViewProps) {
             {data.allSetsDone ? 'Semua set tuntas' : 'Sebagian set tuntas'}
           </text>
         </view>
+        {errorMessage !== null && <text className="summary__error">{errorMessage}</text>}
       </view>
       <view className="summary__footer">
         <Button className="summary__save" onClick={onSave}>

@@ -1,35 +1,28 @@
-// Fit Flow — Konten 3 tab utama + wiring Home VM (PBI-2.3).
-// Progress/Settings masih mock lokal (wiring VM di PBI-3.x).
-
-import { useState } from '@lynx-js/react';
+// Fit Flow — Konten 3 tab utama + wiring Home/Progress/Settings (PBI-3.3).
+// Tab presentational; seluruh data via ViewModel (repo/native hanya di VM).
 
 import type { FullscreenRoute, TabRoute } from '../viewmodels/navigationReducer.js';
 import { selectDetail, selectEditor } from '../viewmodels/selectionStore.js';
 import { useHomeVM } from '../viewmodels/useHomeVM.js';
-import { MOCK_MONTHS } from '../data/mockCalendar.js';
-import { MOCK_PROGRESS, MOCK_SETTINGS_WEIGHT } from '../data/mockProgress.js';
+import { useProgressVM } from '../viewmodels/useProgressVM.js';
+import type { SettingsVM } from '../viewmodels/useSettingsVM.js';
 
 import { HomeView } from './home/HomeView.js';
 import { ProgressView } from './progress/ProgressView.js';
 import { SettingsView } from './settings/SettingsView.js';
-import type { AudioLanguage, ThemeMode } from './settings/SettingsView.js';
 
 export interface MainTabsProps {
   activeTab: TabRoute;
   onPushScreen: (screen: FullscreenRoute) => void;
+  settings: SettingsVM;
 }
 
 const NOOP = (): void => undefined;
 
 export function MainTabs(props: MainTabsProps) {
-  const { activeTab, onPushScreen } = props;
+  const { activeTab, onPushScreen, settings } = props;
   const home = useHomeVM();
-  const [monthIndex, setMonthIndex] = useState(MOCK_MONTHS.length - 1);
-  const [selectedExercise, setSelectedExercise] = useState(0);
-  const [weeklyTarget, setWeeklyTarget] = useState(3);
-  const [themeMode, setThemeMode] = useState<ThemeMode>('system');
-  const [audioLanguage, setAudioLanguage] = useState<AudioLanguage>('en');
-  const [defaultMuted, setDefaultMuted] = useState(false);
+  const progress = useProgressVM();
 
   if (activeTab === 'home') {
     return (
@@ -37,8 +30,8 @@ export function MainTabs(props: MainTabsProps) {
         todayLabel={home.todayLabel}
         greetingName={home.greetingName}
         weeklyDone={home.weeklyDone}
-        weeklyTarget={weeklyTarget}
-        draft={null}
+        weeklyTarget={settings.goals.weeklySessionTarget}
+        draft={home.draft}
         builtInWorkouts={home.builtInWorkouts}
         customWorkouts={home.customWorkouts}
         onOpenWorkout={(id) => {
@@ -49,40 +42,48 @@ export function MainTabs(props: MainTabsProps) {
           selectEditor({ mode: 'create', workoutId: null });
           onPushScreen('workoutEditor');
         }}
-        onResumeDraft={() => onPushScreen('activeWorkout')}
-        onDiscardDraft={NOOP}
+        onResumeDraft={() => {
+          const workoutId = home.draft?.workoutId;
+          if (workoutId !== undefined) selectDetail(workoutId);
+          onPushScreen('activeWorkout');
+        }}
+        onDiscardDraft={home.discardDraft}
       />
     );
   }
   if (activeTab === 'progress') {
     return (
       <ProgressView
-        months={MOCK_MONTHS}
-        monthIndex={monthIndex}
-        data={MOCK_PROGRESS}
-        selectedExercise={selectedExercise}
-        onPrevMonth={() => setMonthIndex((i) => Math.max(0, i - 1))}
-        onNextMonth={() => setMonthIndex((i) => Math.min(MOCK_MONTHS.length - 1, i + 1))}
-        onSelectExercise={setSelectedExercise}
+        months={progress.months}
+        monthIndex={progress.monthIndex}
+        data={progress.data}
+        selectedExercise={progress.selectedExercise}
+        onPrevMonth={progress.onPrevMonth}
+        onNextMonth={progress.onNextMonth}
+        onSelectExercise={progress.onSelectExercise}
         onWeighIn={NOOP}
+        loading={progress.loading}
+        errorMessage={progress.errorMessage}
       />
     );
   }
   return (
     <SettingsView
-      weeklyTarget={weeklyTarget}
-      startWeightKg={MOCK_SETTINGS_WEIGHT.startWeightKg}
-      targetWeightKg={MOCK_SETTINGS_WEIGHT.targetWeightKg}
-      currentWeightKg={MOCK_SETTINGS_WEIGHT.currentWeightKg}
-      themeMode={themeMode}
-      audioLanguage={audioLanguage}
-      defaultMuted={defaultMuted}
-      onWeeklyTargetChange={setWeeklyTarget}
-      onThemeModeChange={setThemeMode}
-      onAudioLanguageChange={setAudioLanguage}
-      onMutedChange={setDefaultMuted}
-      onExport={NOOP}
-      onImport={NOOP}
+      weeklyTarget={settings.goals.weeklySessionTarget}
+      startWeightKg={settings.goals.startWeightKg}
+      targetWeightKg={settings.goals.targetWeightKg}
+      currentWeightKg={settings.currentWeightKg}
+      themeMode={settings.goals.themeMode}
+      audioLanguage={settings.goals.audioLanguage}
+      defaultMuted={settings.goals.defaultMuted}
+      onWeeklyTargetChange={settings.setWeeklyTarget}
+      onThemeModeChange={settings.setThemeMode}
+      onAudioLanguageChange={settings.setAudioLanguage}
+      onMutedChange={settings.setDefaultMuted}
+      onExport={settings.exportData}
+      onImport={settings.importData}
+      statusMessage={settings.status?.message ?? null}
+      statusTone={settings.status?.tone}
     />
   );
 }

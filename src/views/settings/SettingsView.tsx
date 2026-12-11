@@ -4,21 +4,19 @@
 import { Switch, SwitchThumb, SwitchTrack } from '@lynx-js/lynx-ui';
 
 import { SegmentedToggle } from '../../components/SegmentedToggle.js';
-import type { SegmentedOption } from '../../components/SegmentedToggle.js';
 
 import { SettingsRow } from './SettingsRow.js';
+import { LANG_OPTIONS, THEME_OPTIONS } from './settingsOptions.js';
+import type { AudioLanguage, ThemeMode } from './settingsOptions.js';
 import { TargetStepper } from './TargetStepper.js';
 import { WeightGoalCard } from './WeightGoalCard.js';
 import './settings.css';
 
-export type ThemeMode = 'system' | 'light' | 'dark';
-export type AudioLanguage = 'en' | 'id';
-
 export interface SettingsViewProps {
   weeklyTarget: number;
-  startWeightKg: number;
-  targetWeightKg: number;
-  currentWeightKg: number;
+  startWeightKg: number | null;
+  targetWeightKg: number | null;
+  currentWeightKg: number | null;
   themeMode: ThemeMode;
   audioLanguage: AudioLanguage;
   defaultMuted: boolean;
@@ -28,18 +26,9 @@ export interface SettingsViewProps {
   onMutedChange: (next: boolean) => void;
   onExport: () => void;
   onImport: () => void;
+  statusMessage?: string | null;
+  statusTone?: 'info' | 'success' | 'error';
 }
-
-const THEME_OPTIONS: SegmentedOption<ThemeMode>[] = [
-  { value: 'system', label: 'Sistem' },
-  { value: 'light', label: 'Terang' },
-  { value: 'dark', label: 'Gelap' },
-];
-
-const LANG_OPTIONS: SegmentedOption<AudioLanguage>[] = [
-  { value: 'en', label: 'EN' },
-  { value: 'id', label: 'ID' },
-];
 
 export function SettingsView(props: SettingsViewProps) {
   const {
@@ -56,10 +45,18 @@ export function SettingsView(props: SettingsViewProps) {
     onMutedChange,
     onExport,
     onImport,
+    statusMessage = null,
+    statusTone = 'info',
   } = props;
   return (
     <view className="settings">
       <text className="settings__title">Pengaturan</text>
+
+      {statusMessage !== null && (
+        <text className={`settings__status settings__status--${statusTone}`}>
+          {statusMessage}
+        </text>
+      )}
 
       <text className="settings__section">TARGET LATIHAN</text>
       <view className="settings__card">

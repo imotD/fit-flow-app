@@ -15,6 +15,7 @@ export interface WorkoutCardData {
 }
 
 export interface DraftSummary {
+  workoutId?: string;
   workoutName: string;
   setsDone: number;
   setsTotal: number;

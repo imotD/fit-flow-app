@@ -7,7 +7,7 @@ import { readSelection, selectEditor } from '../viewmodels/selectionStore.js';
 import { useWorkoutDetailVM } from '../viewmodels/useWorkoutDetailVM.js';
 import { useWorkoutEditorVM } from '../viewmodels/useWorkoutEditorVM.js';
 import { useActiveWorkoutVM } from '../viewmodels/useActiveWorkoutVM.js';
-import { MOCK_SUMMARY } from '../data/mockFullscreen.js';
+import { useSessionSummaryVM } from '../viewmodels/useSessionSummaryVM.js';
 
 import { ActiveWorkoutView } from './activeWorkout/ActiveWorkoutView.js';
 import { SessionSummaryView } from './sessionSummary/SessionSummaryView.js';
@@ -19,8 +19,6 @@ export interface FullscreenRouterProps {
   onPushScreen: (screen: FullscreenRoute) => void;
   onBack: () => void;
 }
-
-const NOOP = (): void => undefined;
 
 function WorkoutDetailRoute(props: { onEdit: () => void; onDuplicate: () => void; onStart: () => void; onBack: () => void; onDeleted: () => void }) {
   const { onEdit, onDuplicate, onStart, onBack, onDeleted } = props;
@@ -54,6 +52,24 @@ function ActiveWorkoutRoute(props: { onSummary: () => void }) {
   );
 }
 
+function SessionSummaryRoute(props: { onDone: () => void }) {
+  const { onDone } = props;
+  const vm = useSessionSummaryVM();
+  if (vm.data === null) return <view className="summary" />;
+  return (
+    <SessionSummaryView
+      data={vm.data}
+      errorMessage={vm.errorMessage}
+      onWeightChange={vm.onWeightChange}
+      onSave={() => {
+        void vm.onSave().then((saved) => {
+          if (saved) onDone();
+        });
+      }}
+    />
+  );
+}
+
 export function FullscreenRouter(props: FullscreenRouterProps) {
   const { current, onPushScreen, onBack } = props;
   const selection = readSelection();
@@ -62,5 +78,5 @@ export function FullscreenRouter(props: FullscreenRouterProps) {
   }
   if (current === 'workoutEditor') return <WorkoutEditorRoute onBack={onBack} onSaved={onBack} />;
   if (current === 'activeWorkout') return <ActiveWorkoutRoute onSummary={() => onPushScreen('sessionSummary')} />;
-  return <SessionSummaryView data={MOCK_SUMMARY} onWeightChange={NOOP} onSave={onBack} />;
+  return <SessionSummaryRoute onDone={onBack} />;
 }

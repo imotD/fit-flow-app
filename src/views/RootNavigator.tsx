@@ -1,7 +1,8 @@
 // Fit Flow — Navigator root presentasional (SPEC v1.0 §8, PBI-1.4).
-// 3 tab utama + 4 layar fullscreen nyata (data mock).
+// 3 tab utama + 4 layar fullscreen; settings VM di-hoist dari App (tema global).
 
 import type { FullscreenRoute, TabRoute } from '../viewmodels/navigationReducer.js';
+import type { SettingsVM } from '../viewmodels/useSettingsVM.js';
 
 import { BottomTabBar } from '../components/BottomTabBar.js';
 import { FullscreenRouter } from './FullscreenRouter.js';
@@ -13,6 +14,7 @@ export interface RootNavigatorProps {
   activeTab: TabRoute;
   /** Fullscreen teratas; null = tampilkan tab aktif + tab bar. */
   current: FullscreenRoute | null;
+  settings: SettingsVM;
   onSwitchTab: (tab: TabRoute) => void;
   /** Tumpuk layar fullscreen (dipakai tab Home). */
   onPushScreen: (screen: FullscreenRoute) => void;
@@ -20,7 +22,7 @@ export interface RootNavigatorProps {
 }
 
 export function RootNavigator(props: RootNavigatorProps) {
-  const { activeTab, current, onSwitchTab, onPushScreen, onBack } = props;
+  const { activeTab, current, settings, onSwitchTab, onPushScreen, onBack } = props;
 
   // Fullscreen menumpuk di atas tab dan menyembunyikan tab bar (DESIGN §navigasi).
   if (current !== null) {
@@ -33,7 +35,7 @@ export function RootNavigator(props: RootNavigatorProps) {
 
   return (
     <view className="root-nav">
-      <MainTabs activeTab={activeTab} onPushScreen={onPushScreen} />
+      <MainTabs activeTab={activeTab} settings={settings} onPushScreen={onPushScreen} />
       <BottomTabBar activeTab={activeTab} onSelect={onSwitchTab} />
     </view>
   );

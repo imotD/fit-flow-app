@@ -141,3 +141,10 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - `backupRepo.ts` (+`backupPayload.ts`): export payload `{schemaVersion:1}` via SAF; import parse+validasi sub-bentuk → snapshot sebelum tulis → rollback (restore + hapus key baru) bila gagal tulis/hapus stale; JSON korup/schema/depth salah → `err` tanpa sentuh data lama.
 - Audit reviewer: 2 bug diperbaiki (rollback asimetris jalur gagal-hapus stale; validasi `data` dangkal → guard sub-bentuk + `isObject`).
 - Semua `Promise<Result<T,AppError>>`, zero `any`. Verifikasi: `tsc` 0 · `test` 174 passed/32 file · `build` 0 (492,7 kB).
+
+#### PBI-3.3 – Wiring SessionSummary, Progress & Settings ke Data Nyata ✅
+- `useProgressVM` (+`progressCalendarMappers`/`progressLoadMappers`/`progressWeightMapper`): kalender aktivitas, streak, grafik rata-rata berat badan mingguan, grafik beban, daftar PR dari history bulanan (lazy-load bulan aktif + navigasi bulan).
+- `useSettingsVM` (+`settingsHelpers`/`settingsOptions`): user_goals (goal, themeMode, audioLanguage, Mute Total), apply `.dark` global (di-hoist di App), Export/Import JSON SAF + status feedback.
+- `useSessionSummaryVM` (+`sessionSummaryMappers`): ringkasan sesi selesai/parsial, koreksi cepat beban (clamp, dumbbell), batch write via `appendCompletedSession` (history+last_weights+PR) → `clearActiveDraft`; guard clear-gagal (retry tanpa append dobel).
+- Home: banner pemulihan `active_session_draft` (`DraftBanner`) — lanjut sesi / buang draft. Draft tidak di-clear prematur saat fase SUMMARY/COMPLETED.
+- Test: 3 VM + mapper + regresi draft cleanup. Verifikasi: `tsc` 0 · `test` 190 passed/35 file · `build` 0 (~529 kB) · `gradlew assembleDebug` BUILD SUCCESSFUL.

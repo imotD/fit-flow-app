@@ -19,6 +19,8 @@ export interface ProgressViewProps {
   onNextMonth: () => void;
   onSelectExercise: (index: number) => void;
   onWeighIn: () => void;
+  loading?: boolean;
+  errorMessage?: string | null;
 }
 
 export function ProgressView(props: ProgressViewProps) {
@@ -31,15 +33,21 @@ export function ProgressView(props: ProgressViewProps) {
     onNextMonth,
     onSelectExercise,
     onWeighIn,
+    loading = false,
+    errorMessage = null,
   } = props;
   const month = months[monthIndex] ?? months[0];
   if (month === undefined) {
-    return null; // Guard: mock kosong; data nyata datang di PBI-3.3.
+    return null; // Guard: daftar bulan kosong (VM selalu menyediakan 12 bulan).
   }
   return (
     <view className="progress">
       <text className="progress__eyebrow">PERJALANANMU</text>
       <text className="progress__title">Progres</text>
+      {loading && <text className="progress__status">Memuat progres…</text>}
+      {errorMessage !== null && (
+        <text className="progress__status">{`Gagal memuat: ${errorMessage}`}</text>
+      )}
       <StreakCard streak={data.streak} />
       <ActivityCalendar
         month={month}

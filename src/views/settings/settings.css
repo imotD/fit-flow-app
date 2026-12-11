@@ -111,3 +111,21 @@
   background-color: var(--brand-primary);
 }
 
+
+.settings__status {
+  margin-top: 10px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.settings__status--info {
+  color: var(--text-secondary);
+}
+
+.settings__status--success {
+  color: var(--status-done);
+}
+
+.settings__status--error {
+  color: var(--status-partial);
+}

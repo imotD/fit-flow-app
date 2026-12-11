@@ -27,15 +27,21 @@
 }
 
 .summary__stepper {
+  position: relative;
+  z-index: 20;
   display: flex;
   flex-direction: row;
   align-items: center;
+}
+
+.summary__stepper .weight-stepper {
+  padding: 4px;
   gap: 6px;
 }
 
-.summary__step-btn {
-  width: var(--touch-min);
-  height: var(--touch-min);
+.summary__bw {
+  min-height: var(--touch-min);
+  padding: 0 16px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-elevated);
   display: flex;
@@ -43,18 +49,10 @@
   justify-content: center;
 }
 
-.summary__step-sign {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--brand-primary);
-}
-
-.summary__step-value {
-  min-width: 52px;
-  text-align: center;
+.summary__bw-text {
   font-size: var(--font-sm);
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
 .summary__banner {

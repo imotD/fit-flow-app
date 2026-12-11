@@ -112,12 +112,12 @@ describe('HomeView — interaksi', () => {
     cleanup();
   });
 
-  test('banner: Buang memanggil onDiscardDraft, Lanjutkan onResumeDraft', () => {
+  test('banner: Buang draft memanggil onDiscardDraft, Lanjutkan onResumeDraft', () => {
     const onDiscardDraft = vi.fn();
     const onResumeDraft = vi.fn();
     renderHome(MOCK_DRAFT, { onDiscardDraft, onResumeDraft });
 
-    tap('Buang');
+    tap('Buang draft');
     expect(onDiscardDraft).toBeCalledTimes(1);
 
     tap('Lanjutkan');

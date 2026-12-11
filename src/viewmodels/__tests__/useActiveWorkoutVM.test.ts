@@ -75,13 +75,24 @@ describe('useActiveWorkoutVM', () => {
     expect(adapter.setAudioPhase).toHaveBeenCalledWith('idle');
   });
 
-  it('cleanup releases wakelock and clears draft on unmount', async () => {
+  it('cleanup clears draft on unmount when session not yet summarized', async () => {
     const adapter = makeAdapter();
     const { unmount } = renderHook(() => useActiveWorkoutVM('w1', adapter));
     await flush(); await flush();
     unmount();
     expect(adapter.setKeepScreenOn).toHaveBeenCalledWith(false);
     expect(adapter.clearDraft).toHaveBeenCalled();
+  });
+
+  it('cleanup keeps draft on unmount when phase is SUMMARY', async () => {
+    const adapter = makeAdapter();
+    const { result, unmount } = renderHook(() => useActiveWorkoutVM('w1', adapter));
+    await flush(); await flush();
+    await act(async () => { result.current.onFinish(); });
+    expect(result.current.ui?.showSummary).toBe(true);
+    unmount();
+    expect(adapter.setKeepScreenOn).toHaveBeenCalledWith(false);
+    expect(adapter.clearDraft).not.toHaveBeenCalled();
   });
 
   it('skip rest advances to next set', async () => {

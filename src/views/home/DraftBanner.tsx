@@ -16,7 +16,7 @@ export function DraftBanner(props: DraftBannerProps) {
   return (
     <view className="draft-banner" data-testid="home-draft-banner">
       <view className="draft-banner__col">
-        <text className="draft-banner__title">{`Lanjutkan ${draft.workoutName}`}</text>
+        <text className="draft-banner__title">Lanjutkan sesi tertunda</text>
         <text className="draft-banner__sub">
           {`${draft.setsDone} dari ${draft.setsTotal} set tuntas`}
         </text>
@@ -27,7 +27,7 @@ export function DraftBanner(props: DraftBannerProps) {
           data-testid="draft-discard"
           bindtap={onDiscardDraft}
         >
-          <text className="draft-banner__discard-text">Buang</text>
+          <text className="draft-banner__discard-text">Buang draft</text>
         </view>
         <view
           className="draft-banner__resume"

@@ -24,25 +24,35 @@ function toOptions(exercises: string[]): SegmentedOption<string>[] {
 export function LoadProgressCard(props: LoadProgressCardProps) {
   const { exercises, selectedExercise, months, records, onSelectExercise } = props;
   const selectedName = exercises[selectedExercise] ?? exercises[0] ?? '';
+  const hasExercises = exercises.length > 0;
   return (
     <view className="progress__card" data-testid="progress-load">
       <text className="progress__card-title">Progres Beban</text>
-      <view className="load__picker">
-        <SegmentedToggle
-          options={toOptions(exercises)}
-          value={selectedName}
-          onChange={(name) => onSelectExercise(exercises.indexOf(name))}
-          testId="load-exercise-picker"
+      {hasExercises ? (
+        <view className="load__picker">
+          <SegmentedToggle
+            options={toOptions(exercises)}
+            value={selectedName}
+            onChange={(name) => onSelectExercise(exercises.indexOf(name))}
+            testId="load-exercise-picker"
+          />
+        </view>
+      ) : (
+        <text className="progress__status">Belum ada data beban.</text>
+      )}
+      {hasExercises && (
+        <BarChart
+          values={months.map((month) => month.kg)}
+          labels={months.map((month) => month.label)}
+          testId="load-bar-chart"
         />
-      </view>
-      <BarChart
-        values={months.map((month) => month.kg)}
-        labels={months.map((month) => month.label)}
-        testId="load-bar-chart"
-      />
+      )}
       <text className="progress__card-title pr__heading">
         Rekor Pribadi
       </text>
+      {records.length === 0 && (
+        <text className="progress__status">Belum ada rekor pribadi.</text>
+      )}
       {records.map((record) => (
         <view className="pr__row" key={record.exerciseId} data-testid={`pr-${record.exerciseId}`}>
           <view className="pr__badge">

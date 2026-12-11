@@ -17,7 +17,7 @@
         "sets": 3,
         "reps": 10,
         "tempo": [3, 1, 2],
-        "restSeconds": 75,
+        "restSeconds": 90,
         "defaultWeightKg": 12
       },
       {
@@ -64,8 +64,8 @@
         "exerciseId": "goblet-squat",
         "sets": 3,
         "reps": 12,
-        "tempo": [3, 1, 2],
-        "restSeconds": 75,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
         "defaultWeightKg": 14
       },
       {
@@ -73,14 +73,14 @@
         "sets": 3,
         "reps": 10,
         "tempo": [2, 0, 2],
-        "restSeconds": 75,
+        "restSeconds": 60,
         "defaultWeightKg": null
       },
       {
         "exerciseId": "romanian-deadlift",
         "sets": 3,
         "reps": 10,
-        "tempo": [3, 1, 2],
+        "tempo": [2, 0, 2],
         "restSeconds": 90,
         "defaultWeightKg": 16
       },
@@ -105,7 +105,7 @@
         "sets": 4,
         "reps": 10,
         "tempo": [2, 0, 2],
-        "restSeconds": 75,
+        "restSeconds": 60,
         "defaultWeightKg": 16
       },
       {

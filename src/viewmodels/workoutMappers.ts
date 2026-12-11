@@ -4,6 +4,7 @@
 import type { EditorExercise, EditorRestSec, EditorTempo } from '../data/editorConfig.js';
 import { formatKgMultiplier, twoDigitIndex } from '../data/editorConfig.js';
 import type { DetailExercise, ExerciseOption, MockWorkoutDetail } from '../data/mockFullscreen.js';
+import { estimateWorkoutMinutes } from '../engine/workoutDuration.js';
 import type {
   Exercise,
   Tempo,
@@ -14,6 +15,7 @@ import type {
 const TEMPO_LABEL: Record<string, string> = {
   '2-0-2': '2-0-2',
   '3-1-2': '3-1-2',
+  '2-1-2': '2-1-2',
   '2-0-4': '2-0-4',
 };
 
@@ -67,7 +69,7 @@ export function toWorkoutDetail(
     badge: workout.isBuiltIn ? 'WORKOUT BAWAAN' : 'WORKOUT KAMU',
     isCustom: !workout.isBuiltIn,
     icon: workout.isBuiltIn ? '▣' : '◈',
-    durationLabel: `~${Math.max(5, Math.round((setCount * 30) / 60))} MENIT`,
+    durationLabel: `~${estimateWorkoutMinutes(workout)} MENIT`,
     movementCount: workout.items.length,
     setCount,
     exercises,

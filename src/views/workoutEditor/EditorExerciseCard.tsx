@@ -26,6 +26,7 @@ type RestValue = '30' | '60' | '90' | '120';
 const TEMPO_OPTIONS: SegmentedOption<EditorTempo>[] = [
   { value: '2-0-2', label: '2-0-2' },
   { value: '3-1-2', label: '3-1-2' },
+  { value: '2-1-2', label: '2-1-2' },
   { value: '2-0-4', label: '2-0-4' },
 ];
 

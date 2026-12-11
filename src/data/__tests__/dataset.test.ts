@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+import { estimateWorkoutMinutes } from '../../engine/workoutDuration.js';
 import type { Exercise, Workout } from '../../models/workout.js';
+import { EDITOR_TEMPO_OPTIONS } from '../editorConfig.js';
 
 // Lynx test env tidak mendefinisikan `self`, jadi import.meta.url tidak dipakai;
 // Vitest berjalan dengan cwd = root repo.
@@ -50,6 +52,14 @@ describe('dataset exercises', () => {
     expect(count('back')).toBe(6);
   });
 
+  it('setiap exercise lengkap: instruksi, otot target, images', () => {
+    for (const exercise of exercises) {
+      expect(exercise.instructions.length, exercise.id).toBeGreaterThan(0);
+      expect(exercise.targetMuscles.length, exercise.id).toBeGreaterThan(0);
+      expect(exercise.images, exercise.id).not.toBeNull();
+    }
+  });
+
   it('setiap images menunjuk file WebP valid', () => {
     for (const exercise of exercises) {
       expect(exercise.images, exercise.id).not.toBeNull();
@@ -85,6 +95,25 @@ describe('dataset workouts', () => {
         expect(item.reps).toBeGreaterThanOrEqual(1);
         expect(item.reps).toBeLessThanOrEqual(20);
         expect(item.tempo).toHaveLength(3);
+      }
+    }
+  });
+
+  it('estimasi durasi tiap workout 28–32 menit', () => {
+    for (const workout of workouts) {
+      const minutes = estimateWorkoutMinutes(workout);
+      expect(minutes, workout.id).toBeGreaterThanOrEqual(28);
+      expect(minutes, workout.id).toBeLessThanOrEqual(32);
+    }
+  });
+
+  it('restSeconds hanya 30/60/90/120 & tempo termasuk opsi editor', () => {
+    const REST = new Set([30, 60, 90, 120]);
+    for (const workout of workouts) {
+      for (const item of workout.items) {
+        expect(REST.has(item.restSeconds), `${workout.id}/${item.exerciseId} rest`).toBe(true);
+        const label = `${item.tempo[0]}-${item.tempo[1]}-${item.tempo[2]}`;
+        expect(EDITOR_TEMPO_OPTIONS, `${workout.id}/${item.exerciseId} tempo`).toContain(label);
       }
     }
   });

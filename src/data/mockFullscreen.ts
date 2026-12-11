@@ -2,7 +2,7 @@
 // Typed statis presentasional; wiring data nyata di Sprint 2/3. Tanpa logic UI.
 
 export type WorkoutBadge = 'WORKOUT BAWAAN' | 'WORKOUT KAMU';
-export type EditorTempo = '2-0-2' | '3-1-2' | '2-0-4';
+export type EditorTempo = '2-0-2' | '3-1-2' | '2-1-2' | '2-0-4';
 export type EditorRestSec = 30 | 60 | 90 | 120;
 export type SummaryStatus = 'completed' | 'partial';
 export type WeightLabel = 'BW' | 'KG';

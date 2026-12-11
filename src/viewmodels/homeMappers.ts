@@ -3,6 +3,7 @@
 
 import type { CardTint, DraftSummary, WorkoutCardData } from '../data/mockViews.js';
 import { countCompletedSets } from '../engine/progressCalc.js';
+import { estimateWorkoutMinutes } from '../engine/workoutDuration.js';
 import type { ActiveSessionDraft } from '../models/progress.js';
 import type { Workout } from '../models/workout.js';
 
@@ -27,12 +28,6 @@ const TINT: Record<string, CardTint> = {
 const CUSTOM_ICON = '⭐';
 const CUSTOM_TINT: CardTint = 'brand';
 
-/** Perkiraan durasi ringkas dari jumlah set (30 detik/set). */
-function durationLabel(setCount: number): string {
-  const minutes = Math.max(5, Math.round((setCount * 30) / 60));
-  return `~${minutes} menit`;
-}
-
 /** Peta Workout -> WorkoutCardData untuk daftar kartu Home. */
 export function toWorkoutCard(workout: Workout): WorkoutCardData {
   const setCount = workout.items.reduce((sum, item) => sum + item.sets, 0);
@@ -44,7 +39,7 @@ export function toWorkoutCard(workout: Workout): WorkoutCardData {
     categoryLabel: isBuiltIn ? CATEGORY_LABEL[workout.id] ?? 'WORKOUT' : 'WORKOUT KAMU',
     icon: isBuiltIn ? ICON[workout.id] ?? '▣' : CUSTOM_ICON,
     tint: isBuiltIn ? TINT[workout.id] ?? 'brand' : CUSTOM_TINT,
-    durationLabel: durationLabel(setCount),
+    durationLabel: `~${estimateWorkoutMinutes(workout)} menit`,
     movementCount,
     setCount,
   };

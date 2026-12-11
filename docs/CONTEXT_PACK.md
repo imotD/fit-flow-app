@@ -3,6 +3,7 @@
 ## PBI aktif (Sprint 4)
 - Sprint 3 SELESAI (gerbang gradle hijau: PBI-3.1/3.2/3.3) + hotfix kontrak bridge Sparkling (sukses `code 0`, SAF konsisten, error mapper) — commit terakhir.
 - Uji manual device terblokir: layar `Asleep`/keyguard, `adb input` diblok MIUI. Aktifkan "USB debugging (Security settings)" + unlock sebelum PBI-4.1.
+- Konten & 3 workout default sudah diselaraskan PLAN/PRD (durasi nyata ~30 mnt, tempo/rest valid editor). **Sprint 4 belum boleh mulai** sampai user menyetujui hasil cek manual.
 - **PBI-4.1 — Uji Ketahanan Sesi Penuh 30 Menit & Performance Profiling** (Butuh device Xiaomi Redmi Note 11 via Wireless ADB; orchestrator/protokol manual).
 - Goal: sesi ~30 menit + Spotify/YouTube Music: layar tetap nyala, tempo akurat hingga menit ke-30, cold start < 1,5 detik, ukuran APK < 20 MB.
 

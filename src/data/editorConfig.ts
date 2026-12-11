@@ -16,7 +16,7 @@ export interface EditorDraftInit {
 export const EMPTY_EDITOR_WORKOUT: EditorDraftInit = { name: '', exercises: [] };
 
 /** Tone allowed + default untuk editor (DESIGN §4.5). */
-export const EDITOR_TEMPO_OPTIONS: EditorTempo[] = ['2-0-2', '3-1-2', '2-0-4'];
+export const EDITOR_TEMPO_OPTIONS: EditorTempo[] = ['2-0-2', '3-1-2', '2-1-2', '2-0-4'];
 export const EDITOR_REST_OPTIONS: EditorRestSec[] = [30, 60, 90, 120];
 
 /** kebab index 0..n-1 sebagai label "01".."0n" (maks 99). */

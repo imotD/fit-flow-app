@@ -13,6 +13,13 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Verifikasi: `tsc` 0 · `test` 186 passed · `build` 0 · `gradlew assembleDebug` BUILD SUCCESSFUL.
 - Catatan uji device: layar device sempat `Asleep`/keyguard & `adb input` diblok MIUI (aktifkan "USB debugging (Security settings)"), sehingga smoke test manual belum dijalankan.
 
+### Konten & Workout Default (Pra-Sprint 4) ✅
+- Estimasi durasi kini dihitung nyata: `Σ set × (reps × tempo + rest)` (`src/engine/workoutDuration.ts`) → kartu Home & Detail menampilkan **~30 menit** (sebelumnya salah ~8 menit).
+- Dataset default diselaraskan dengan PLAN/PRD: Chest 15 set/30,3 mnt, Leg 15 set/30,4 mnt, Back 16 set/30,2 mnt; seluruh `restSeconds` hanya 30/60/90/120 dan tempo item ada di opsi editor.
+- Tempo `2-1-2` (dipakai data) ditambahkan ke union/label/opsi editor agar detail & salin-edit tidak berubah diam-diam.
+- Guard dataset diperkuat: 20 gerakan wajib punya instruksi, otot target, dan images; durasi workout bawaan 28–32 menit.
+- Verifikasi: `tsc` 0 · `test` 193 passed · `build` 0.
+
 ### Sprint 0 – Fondasi Arsitektur
 
 #### PBI-0.1 – Setup Struktur Folder MVVM, Konstanta & Identitas Aplikasi ✅

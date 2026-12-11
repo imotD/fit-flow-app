@@ -103,3 +103,12 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test `src/data/__tests__/dataset.test.ts` (komposisi, referensi, magic-byte WebP, total set) + shim `node-fs.d.ts`.
 - Verifikasi: `tsc` 0 · `test` 97 passed / 19 file · `build` 314,2 kB (identik; aset belum diimpor) · `assembleDebug` 0 · ekstraksi `--force` md5 identik.
 - Catatan: WebP baru masuk bundle saat wiring PBI-2.2; budget APK release tetap PBI-4.3.
+
+#### PBI-2.2 – Repository Gerakan & Workout ✅
+- `src/repositories/exerciseRepo.ts`: gabungan 20 gerakan bawaan + `exercises_custom` (custom override id bentrok), `listExercises`/`getExercise`.
+- `src/repositories/workoutRepo.ts`: 3 bawaan + `workouts_custom`; `copyBuiltIn`/`duplicateWorkout` (id baru, `copiedFromId`, deep-clone); `saveCustom`/`deleteCustom` hanya custom.
+- Helper terpisah: `storageJson.ts` (adapter DI storage + parse/serialize `Result`, JSON korup → `json_parse_error` tanpa wipe), `validateWorkout.ts` (nama, items 1–10, sets 1–10, reps 1–20, rest 30–120, beban null/0–500@0,5), `workoutHelpers.ts`, `exerciseImages.ts` (40 static import).
+- `tsconfig.json`: `resolveJsonModule` untuk impor dataset JSON.
+- Aset WebP di-resolve via static import (Rspack inline base64; bundle +~130 KB saat tertaut).
+- Test: `exerciseRepo.test.ts`, `workoutRepo.test.ts`, `fakeAdapter.ts` (total suite 114 test / 21 file).
+- Verifikasi: `tsc` 0 · `test` 0 · `build` 0.

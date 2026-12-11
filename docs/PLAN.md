@@ -64,7 +64,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 - Buat `scripts/extract-frames.mjs` (belum ada; prasyarat ekstraksi) lalu jalankan untuk menghasilkan 40 file placeholder (`<id>-start.webp` & `<id>-end.webp`).
 - Lengkapi `src/data/exercises.json` (20 gerakan: 7 Chest, 7 Leg, 6 Back) dan `src/data/workouts.json` (Chest Day 15 set, Leg Day 15 set, Back Day 16 set).
 
-### [ ] PBI-2.2 – Repository Gerakan & Workout (`exerciseRepo.ts` & `workoutRepo.ts`)
+### [x] PBI-2.2 – Repository Gerakan & Workout (`exerciseRepo.ts` & `workoutRepo.ts`)
 - Implementasikan pembacaan gabungan data bawaan + custom storage (dengan fallback aman jika JSON korup), fungsi Salin & Ubah workout bawaan, validasi repetisi 1–20, dan CRUD workout custom.
 
 ### [ ] PBI-2.3 – Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel

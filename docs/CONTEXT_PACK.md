@@ -1,13 +1,14 @@
 # Fit Flow — Context Pack (baca ini saja)
 
 ## PBI aktif (Sprint 2)
-- **PBI-2.2 — Repository Gerakan & Workout** (belum selesai). PBI-2.1 selesai `[x]`.
-- Goal: `src/repositories/exerciseRepo.ts` & `workoutRepo.ts` — gabung data bawaan (`src/data/exercises.json`, `workouts.json`) + custom storage, fallback aman JSON korup, Salin & Ubah workout bawaan, validasi repetisi 1–20, CRUD workout custom. Semua fungsi `Promise<Result<T, AppError>>`; resolve 40 WebP `src/assets/exercises/` ke URL aset saat mapping `images`.
+- **PBI-2.3 — Wiring Home, WorkoutDetail & WorkoutEditor ke ViewModel** (belum selesai). PBI-2.1–2.2 selesai `[x]`.
+- Goal: `useHomeVM`, `useWorkoutDetailVM`, `useWorkoutEditorVM` memakai `exerciseRepo`/`workoutRepo` (bawaan+custom), salin/ubah/hapus, tambah gerakan custom; ganti mock di `MainTabs`/`FullscreenRouter` bertahap. View tetap presentational (tanpa repo/native).
 
 ## File target
-- `src/repositories/exerciseRepo.ts`, `src/repositories/workoutRepo.ts` (+helper murni bila perlu)
-- Test: `src/repositories/__tests__/*` (inject storage/native mock, tanpa Android)
-- Boleh baca: `src/native/storage.ts` (API bridge), `src/models/result.ts`, `src/models/workout.ts`, `src/config/constants.ts`
+- `src/viewmodels/useHomeVM.ts`, `useWorkoutDetailVM.ts`, `useWorkoutEditorVM.ts` (baru/isi)
+- `src/views/MainTabs.tsx`, `src/views/FullscreenRouter.tsx` (sambung VM, buang mock state)
+- Test: `src/viewmodels/__tests__/*` (VM murni + adapter injected)
+- Boleh baca: `src/repositories/*.ts`, `src/models/*`, `src/data/mockViews.ts` (bentuk props view)
 - **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json` kecuali diminta
 
 ## Aturan keras (ringkas)

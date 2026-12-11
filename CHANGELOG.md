@@ -94,3 +94,12 @@ Format: Keep a Changelog · Semantic-ish per Sprint.
 - Test `FullscreenSlicing.test.tsx` (4 interaksi wajib); checklist manual Redmi Note 11 di `docs/QA_CHECKLIST.md` (40 baris).
 - Verifikasi: `tsc` 0 · `test` 92 passed / 18 file · `build` 314,2 kB · `assembleDebug` 0 (APK debug 86 MB; budget release tetap PBI-4.3).
 - Revisi reviewer: SET max 10→20, opsi `+ Buat Gerakan Custom` pada sheet pemilih.
+
+#### PBI-2.1 – Skrip Ekstraksi, Kurasi Dataset JSON & Placeholder WebP ✅
+- `scripts/extract-frames.mjs` (134 baris, ESM tanpa dependensi): PPM P6 in-memory → `cwebp -q 80`, precheck cwebp, idempoten + `--force`, cleanup temp, output hanya `src/assets/exercises/`. Pose start/end berbeda, latar per muscleGroup; `ponytail:` ceiling → aset final PBI-4.2.
+- 40 placeholder WebP 180×180 (`<id>-start.webp`/`<id>-end.webp`, total 160 KB, header RIFF/WEBP valid).
+- `src/data/exercises.json`: 20 gerakan (7 chest / 7 legs / 6 back), lengkap equipment, targetMuscles, isUnilateral, instructions ID.
+- `src/data/workouts.json`: chest-day 15 set, leg-day 15, back-day 16; reps 1–20, tempo 2-0-2/3-1-2, rest 60–90 s, defaultWeightKg null untuk bodyweight.
+- Test `src/data/__tests__/dataset.test.ts` (komposisi, referensi, magic-byte WebP, total set) + shim `node-fs.d.ts`.
+- Verifikasi: `tsc` 0 · `test` 97 passed / 19 file · `build` 314,2 kB (identik; aset belum diimpor) · `assembleDebug` 0 · ekstraksi `--force` md5 identik.
+- Catatan: WebP baru masuk bundle saat wiring PBI-2.2; budget APK release tetap PBI-4.3.

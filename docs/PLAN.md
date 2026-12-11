@@ -60,7 +60,7 @@ Metodologi: Agile Scrum (5 Sprint berurutan; tiap Sprint menghasilkan increment 
 
 **Sprint Goal:** Menghubungkan UI ke dataset nyata (20 gerakan dasar & 3 workout bawaan), repository workout custom, dan mesin latihan audio-first beserta auto-save draft per set.
 
-### [ ] PBI-2.1 – Skrip Ekstraksi, Kurasi Dataset JSON & Placeholder WebP
+### [x] PBI-2.1 – Skrip Ekstraksi, Kurasi Dataset JSON & Placeholder WebP
 - Buat `scripts/extract-frames.mjs` (belum ada; prasyarat ekstraksi) lalu jalankan untuk menghasilkan 40 file placeholder (`<id>-start.webp` & `<id>-end.webp`).
 - Lengkapi `src/data/exercises.json` (20 gerakan: 7 Chest, 7 Leg, 6 Back) dan `src/data/workouts.json` (Chest Day 15 set, Leg Day 15 set, Back Day 16 set).
 

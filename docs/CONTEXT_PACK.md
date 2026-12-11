@@ -1,12 +1,13 @@
 # Fit Flow — Context Pack (baca ini saja)
 
 ## PBI aktif (Sprint 2)
-- **PBI-2.1 — Skrip Ekstraksi, Kurasi Dataset JSON & Placeholder WebP** (belum selesai). Sprint 0–1 selesai `[x]`.
-- Goal: `scripts/extract-frames.mjs` → 40 placeholder (`<id>-start.webp`/`<id>-end.webp`); `src/data/exercises.json` (20: 7 Chest, 7 Leg, 6 Back) + `src/data/workouts.json` (Chest 15 set, Leg 15, Back 16).
+- **PBI-2.2 — Repository Gerakan & Workout** (belum selesai). PBI-2.1 selesai `[x]`.
+- Goal: `src/repositories/exerciseRepo.ts` & `workoutRepo.ts` — gabung data bawaan (`src/data/exercises.json`, `workouts.json`) + custom storage, fallback aman JSON korup, Salin & Ubah workout bawaan, validasi repetisi 1–20, CRUD workout custom. Semua fungsi `Promise<Result<T, AppError>>`; resolve 40 WebP `src/assets/exercises/` ke URL aset saat mapping `images`.
 
 ## File target
-- `scripts/extract-frames.mjs` (baru), aset WebP latihan, `src/data/exercises.json`, `src/data/workouts.json`
-- Test: `src/data/__tests__/*` bila skema divalidasi kode
+- `src/repositories/exerciseRepo.ts`, `src/repositories/workoutRepo.ts` (+helper murni bila perlu)
+- Test: `src/repositories/__tests__/*` (inject storage/native mock, tanpa Android)
+- Boleh baca: `src/native/storage.ts` (API bridge), `src/models/result.ts`, `src/models/workout.ts`, `src/config/constants.ts`
 - **JANGAN sentuh:** `docs/PLAN.md`, `CHANGELOG.md` (orchestrator), `android/`, `package.json` kecuali diminta
 
 ## Aturan keras (ringkas)

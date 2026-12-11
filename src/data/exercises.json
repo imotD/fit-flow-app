@@ -1,0 +1,302 @@
+[
+  {
+    "id": "push-up",
+    "name": "Push-Up",
+    "equipment": "bodyweight",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Triceps", "Core"],
+    "isUnilateral": false,
+    "instructions": [
+      "Tempatkan telapak tangan sedikit lebih lebar dari bahu, tubuh lurus dari kepala hingga tumit.",
+      "Turunkan dada hingga hampir menyentuh lantai dengan siku mengarah ke belakang.",
+      "Dorong kembali ke posisi awal tanpa mengangkat pinggul."
+    ],
+    "images": { "start": "exercises/push-up-start.webp", "end": "exercises/push-up-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "incline-push-up",
+    "name": "Incline Push-Up",
+    "equipment": "bodyweight",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Triceps"],
+    "isUnilateral": false,
+    "instructions": [
+      "Letakkan kedua tangan di permukaan setinggi bangku atau meja yang stabil.",
+      "Turunkan dada ke arah permukaan dengan siku menekuk ke belakang.",
+      "Dorong tubuh kembali ke atas dengan gerakan terkontrol."
+    ],
+    "images": { "start": "exercises/incline-push-up-start.webp", "end": "exercises/incline-push-up-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "knee-push-up",
+    "name": "Knee Push-Up",
+    "equipment": "bodyweight",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Triceps"],
+    "isUnilateral": false,
+    "instructions": [
+      "Bertumpu pada lutut dan telapak tangan, tubuh lurus dari kepala hingga lutut.",
+      "Turunkan dada secara perlahan hingga hampir menyentuh lantai.",
+      "Dorong kembali ke atas dengan otot dada dan trisep."
+    ],
+    "images": { "start": "exercises/knee-push-up-start.webp", "end": "exercises/knee-push-up-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "dumbbell-floor-press",
+    "name": "Dumbbell Floor Press",
+    "equipment": "dumbbell",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Triceps"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring telentang dengan lutut menekuk, pegang satu dumbbell di tiap tangan.",
+      "Tekuk siku sekitar 90 derajat hingga lengan atas menyentuh lantai.",
+      "Dorong dumbbell ke atas hingga lengan hampir lurus, lalu turunkan perlahan."
+    ],
+    "images": { "start": "exercises/dumbbell-floor-press-start.webp", "end": "exercises/dumbbell-floor-press-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "dumbbell-fly",
+    "name": "Dumbbell Fly",
+    "equipment": "dumbbell",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Deltoid Depan"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring telentang dengan dumbbell di atas dada dan siku sedikit menekuk.",
+      "Buka lengan ke samping hingga meregangkan dada, jaga siku tetap sama.",
+      "Rapatkan kembali lengan sambil memeras otot dada."
+    ],
+    "images": { "start": "exercises/dumbbell-fly-start.webp", "end": "exercises/dumbbell-fly-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "equipment": "dumbbell",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Pectoralis Major", "Latissimus Dorsi"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring telentang dengan kedua tangan memegang satu dumbbell di atas dada.",
+      "Turunkan dumbbell perlahan ke belakang kepala dengan siku sedikit menekuk.",
+      "Tarik kembali ke atas dada dengan otot dada dan punggung."
+    ],
+    "images": { "start": "exercises/dumbbell-pullover-start.webp", "end": "exercises/dumbbell-pullover-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "chair-dips",
+    "name": "Chair Dips",
+    "equipment": "bodyweight",
+    "muscleGroup": "chest",
+    "targetMuscles": ["Triceps", "Pectoralis Bawah"],
+    "isUnilateral": false,
+    "instructions": [
+      "Letakkan kedua tangan di tepi kursi yang stabil dengan punggung menghadap kursi.",
+      "Turunkan tubuh dengan menekuk siku hingga sekitar 90 derajat.",
+      "Dorong kembali ke atas menggunakan trisep tanpa mengangkat bahu."
+    ],
+    "images": { "start": "exercises/chair-dips-start.webp", "end": "exercises/chair-dips-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "equipment": "bodyweight",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Quadriceps", "Gluteus", "Hamstring"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berdiri dengan kaki selebar bahu dan ujung kaki sedikit keluar.",
+      "Turunkan pinggul seperti duduk hingga paha sejajar lantai.",
+      "Dorong melalui tumit untuk kembali berdiri tegak."
+    ],
+    "images": { "start": "exercises/bodyweight-squat-start.webp", "end": "exercises/bodyweight-squat-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "equipment": "dumbbell",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Quadriceps", "Gluteus"],
+    "isUnilateral": false,
+    "instructions": [
+      "Pegang satu dumbbell secara vertikal di depan dada dengan kedua tangan.",
+      "Turunkan pinggul ke bawah hingga paha sejajar lantai.",
+      "Dorong tubuh ke atas melalui tumit sambil menjaga dada tegak."
+    ],
+    "images": { "start": "exercises/goblet-squat-start.webp", "end": "exercises/goblet-squat-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Reverse Lunge",
+    "equipment": "bodyweight",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Quadriceps", "Gluteus"],
+    "isUnilateral": true,
+    "instructions": [
+      "Berdiri tegak dengan kedua kaki selebar pinggul.",
+      "Langkahkan satu kaki ke belakang hingga kedua lutut menekuk 90 derajat.",
+      "Dorong kembali ke posisi berdiri, lalu ulangi dengan kaki lainnya."
+    ],
+    "images": { "start": "exercises/reverse-lunge-start.webp", "end": "exercises/reverse-lunge-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "equipment": "dumbbell",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Quadriceps", "Gluteus"],
+    "isUnilateral": true,
+    "instructions": [
+      "Letakkan kaki belakang di atas kursi dan kaki depan di lantai, pegang dumbbell di kedua tangan.",
+      "Turunkan pinggul hingga lutut depan menekuk sekitar 90 derajat.",
+      "Dorong kembali ke atas dengan kaki depan, ulangi sesuai repetisi lalu ganti sisi."
+    ],
+    "images": { "start": "exercises/bulgarian-split-squat-start.webp", "end": "exercises/bulgarian-split-squat-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute Bridge",
+    "equipment": "bodyweight",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Gluteus", "Hamstring"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring telentang dengan lutut menekuk dan telapak kaki di lantai.",
+      "Angkat pinggul hingga tubuh membentuk garis lurus dari bahu ke lutut.",
+      "Tahan sejenak di atas lalu turunkan perlahan."
+    ],
+    "images": { "start": "exercises/glute-bridge-start.webp", "end": "exercises/glute-bridge-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "equipment": "dumbbell",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Hamstring", "Gluteus"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berdiri memegang dumbbell di depan paha dengan lutut sedikit menekuk.",
+      "Dorong pinggul ke belakang dan turunkan dumbbell sepanjang kaki.",
+      "Kembali berdiri dengan mendorong pinggul ke depan dan memeras gluteus."
+    ],
+    "images": { "start": "exercises/romanian-deadlift-start.webp", "end": "exercises/romanian-deadlift-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "calf-raise",
+    "name": "Calf Raise",
+    "equipment": "bodyweight",
+    "muscleGroup": "legs",
+    "targetMuscles": ["Gastrocnemius", "Soleus"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berdiri tegak dengan ujung kaki di lantai dan tumit sedikit terangkat.",
+      "Angkat tumit setinggi mungkin dengan bertumpu pada ujung kaki.",
+      "Turunkan tumit perlahan hingga kembali ke posisi awal."
+    ],
+    "images": { "start": "exercises/calf-raise-start.webp", "end": "exercises/calf-raise-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "equipment": "dumbbell",
+    "muscleGroup": "back",
+    "targetMuscles": ["Latissimus Dorsi", "Rhomboid"],
+    "isUnilateral": true,
+    "instructions": [
+      "Bertumpu pada bangku dengan satu tangan, pegang dumbbell dengan tangan lainnya.",
+      "Tarik dumbbell ke arah pinggul sambil menjaga punggung datar.",
+      "Turunkan perlahan hingga lengan lurus, lalu ganti sisi."
+    ],
+    "images": { "start": "exercises/one-arm-dumbbell-row-start.webp", "end": "exercises/one-arm-dumbbell-row-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "bent-over-row",
+    "name": "Bent-Over Row",
+    "equipment": "dumbbell",
+    "muscleGroup": "back",
+    "targetMuscles": ["Latissimus Dorsi", "Trapezius"],
+    "isUnilateral": false,
+    "instructions": [
+      "Bungkukkan badan dengan pinggul ke belakang dan pegang dumbbell di kedua tangan.",
+      "Tarik dumbbell ke arah perut dengan siku mendekati tubuh.",
+      "Turunkan dumbbell kembali secara terkontrol tanpa membulatkan punggung."
+    ],
+    "images": { "start": "exercises/bent-over-row-start.webp", "end": "exercises/bent-over-row-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "prone-y-raise",
+    "name": "Prone Y Raise",
+    "equipment": "bodyweight",
+    "muscleGroup": "back",
+    "targetMuscles": ["Trapezius Bawah", "Rhomboid"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring tengkurap dengan lengan diluruskan membentuk huruf Y di lantai.",
+      "Angkat lengan dan dada sedikit dari lantai dengan ibu jari mengarah ke atas.",
+      "Tahan sejenak lalu turunkan perlahan."
+    ],
+    "images": { "start": "exercises/prone-y-raise-start.webp", "end": "exercises/prone-y-raise-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "superman",
+    "name": "Superman",
+    "equipment": "bodyweight",
+    "muscleGroup": "back",
+    "targetMuscles": ["Erector Spinae", "Gluteus"],
+    "isUnilateral": false,
+    "instructions": [
+      "Berbaring tengkurap dengan kedua lengan diluruskan ke depan.",
+      "Angkat lengan, dada, dan tungkai bersamaan dari lantai.",
+      "Tahan sejenak lalu turunkan perlahan ke posisi awal."
+    ],
+    "images": { "start": "exercises/superman-start.webp", "end": "exercises/superman-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "dumbbell-reverse-fly",
+    "name": "Dumbbell Reverse Fly",
+    "equipment": "dumbbell",
+    "muscleGroup": "back",
+    "targetMuscles": ["Deltoid Belakang", "Rhomboid"],
+    "isUnilateral": false,
+    "instructions": [
+      "Bungkukkan badan dengan dumbbell di kedua tangan dan siku sedikit menekuk.",
+      "Buka lengan ke samping hingga dumbbell sejajar bahu sambil memeras punggung.",
+      "Turunkan kembali secara perlahan dengan kontrol."
+    ],
+    "images": { "start": "exercises/dumbbell-reverse-fly-start.webp", "end": "exercises/dumbbell-reverse-fly-end.webp" },
+    "isBuiltIn": true
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird-Dog",
+    "equipment": "bodyweight",
+    "muscleGroup": "back",
+    "targetMuscles": ["Erector Spinae", "Core"],
+    "isUnilateral": true,
+    "instructions": [
+      "Bertumpu pada lutut dan tangan dengan punggung netral seperti meja.",
+      "Luruskan satu tangan ke depan dan kaki berlawanan ke belakang bersamaan.",
+      "Tahan sejenak lalu kembali, ulangi dengan sisi lainnya."
+    ],
+    "images": { "start": "exercises/bird-dog-start.webp", "end": "exercises/bird-dog-end.webp" },
+    "isBuiltIn": true
+  }
+]

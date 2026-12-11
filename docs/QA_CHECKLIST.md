@@ -36,5 +36,10 @@ adb shell monkey -p com.tomlabs.fitflow -c android.intent.category.LAUNCHER 1
 - [ ] Layar tetap menyala selama sesi (wake lock).
 - [ ] Audio berbaur dengan musik eksternal (Spotify/YouTube Music) tanpa pumping (MAY_DUCK).
 
+## Dataset & Aset (PBI-2.1, verifikasi setelah wiring PBI-2.2)
+- [ ] Home menampilkan 3 workout built-in; Detail memuat 20 gerakan unik (7 chest/7 legs/6 back).
+- [ ] `<id>-start.webp`/`<id>-end.webp` tampil bertumpuk tanpa kedip ganti `src` saat set berjalan.
+- [ ] WebP ikut terkemas ke `dist` setelah diimpor; ukuran `dist/main.lynx.bundle` tetap ramping.
+
 ## Budget
 - [ ] APK debug universal ~86 MB (wajar, .so debug). Budget < 20 MB diuji di build release (arm64-only, strip debug .so) di Sprint 4.

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "chest-day",
+    "name": "Chest Day",
+    "isBuiltIn": true,
+    "items": [
+      {
+        "exerciseId": "push-up",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      },
+      {
+        "exerciseId": "dumbbell-floor-press",
+        "sets": 3,
+        "reps": 10,
+        "tempo": [3, 1, 2],
+        "restSeconds": 75,
+        "defaultWeightKg": 12
+      },
+      {
+        "exerciseId": "incline-push-up",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      },
+      {
+        "exerciseId": "dumbbell-fly",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [2, 1, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": 8
+      },
+      {
+        "exerciseId": "knee-push-up",
+        "sets": 3,
+        "reps": 15,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      }
+    ],
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "leg-day",
+    "name": "Leg Day",
+    "isBuiltIn": true,
+    "items": [
+      {
+        "exerciseId": "bodyweight-squat",
+        "sets": 3,
+        "reps": 15,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      },
+      {
+        "exerciseId": "goblet-squat",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [3, 1, 2],
+        "restSeconds": 75,
+        "defaultWeightKg": 14
+      },
+      {
+        "exerciseId": "reverse-lunge",
+        "sets": 3,
+        "reps": 10,
+        "tempo": [2, 0, 2],
+        "restSeconds": 75,
+        "defaultWeightKg": null
+      },
+      {
+        "exerciseId": "romanian-deadlift",
+        "sets": 3,
+        "reps": 10,
+        "tempo": [3, 1, 2],
+        "restSeconds": 90,
+        "defaultWeightKg": 16
+      },
+      {
+        "exerciseId": "calf-raise",
+        "sets": 3,
+        "reps": 18,
+        "tempo": [2, 1, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      }
+    ],
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "back-day",
+    "name": "Back Day",
+    "isBuiltIn": true,
+    "items": [
+      {
+        "exerciseId": "one-arm-dumbbell-row",
+        "sets": 4,
+        "reps": 10,
+        "tempo": [2, 0, 2],
+        "restSeconds": 75,
+        "defaultWeightKg": 16
+      },
+      {
+        "exerciseId": "bent-over-row",
+        "sets": 3,
+        "reps": 10,
+        "tempo": [3, 1, 2],
+        "restSeconds": 90,
+        "defaultWeightKg": 16
+      },
+      {
+        "exerciseId": "superman",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [2, 1, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      },
+      {
+        "exerciseId": "dumbbell-reverse-fly",
+        "sets": 3,
+        "reps": 12,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": 6
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 3,
+        "reps": 8,
+        "tempo": [2, 0, 2],
+        "restSeconds": 60,
+        "defaultWeightKg": null
+      }
+    ],
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

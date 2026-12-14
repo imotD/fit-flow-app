@@ -1,9 +1,10 @@
 // Fit Flow — Mapper murni ActiveWorkout VM (PBI-2.4). Tanpa React/native.
 import type { AudioPhase as BridgeAudioPhase } from '../models/bridge.js';
 import type { ActiveSessionDraft } from '../models/progress.js';
-import type { Exercise } from '../models/workout.js';
+import type { Exercise, Workout } from '../models/workout.js';
 import { MS_PER_SECOND, elapsedMs } from '../engine/driftTimer.js';
-import { currentItem, buildSession } from '../engine/machineTransitions.js';
+import { advanceAfterRest, buildSession, currentItem, enterCountdown } from '../engine/machineTransitions.js';
+import { createInitialState } from '../engine/workoutMachine.js';
 import type { AudioPhase as EngineAudioPhase } from '../engine/audioCuePlanner.js';
 import type { MachineEvent, Phase, WorkoutState } from '../engine/machineTypes.js';
 
@@ -83,4 +84,30 @@ export function shouldRenderTick(prev: WorkoutState, next: WorkoutState): boolea
   if (prev.isMuted !== next.isMuted) return true;
   if (next.phase === 'REST') return prev.lastElapsedMs !== next.lastElapsedMs;
   return false;
+}
+
+/** Pulihkan WorkoutState dari draft tersimpan (lanjut ke set berikutnya + countdown). */
+export function restoreStateFromDraft(
+  workout: Workout,
+  draft: ActiveSessionDraft,
+  isMuted: boolean,
+  nowMs: number,
+): WorkoutState | null {
+  if (draft.session.workoutId !== workout.id || workout.items.length === 0) return null;
+  const exerciseIndex = Math.max(0, Math.min(draft.currentExerciseIndex, workout.items.length - 1));
+  const item = workout.items[exerciseIndex];
+  const setIndex = Math.max(0, Math.min(draft.currentSetIndex, item.sets - 1));
+  const parsedStart = Date.parse(draft.session.startedAt);
+  const base: WorkoutState = {
+    ...createInitialState(workout, isMuted),
+    exerciseIndex,
+    setIndex,
+    logs: draft.session.sets,
+    startedAtMs: Number.isNaN(parsedStart) ? nowMs : parsedStart,
+  };
+  const alreadyLogged = draft.session.sets.some(
+    (s) => s.exerciseId === item.exerciseId && s.setIndex === setIndex,
+  );
+  const next = alreadyLogged ? advanceAfterRest(base, nowMs) : enterCountdown(base, nowMs);
+  return next.phase === 'ACTIVE_SET' ? enterCountdown(next, nowMs) : next;
 }

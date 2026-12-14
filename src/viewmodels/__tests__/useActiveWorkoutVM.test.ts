@@ -106,4 +106,28 @@ describe('useActiveWorkoutVM', () => {
     expect(result.current.phase).toBe('active');
     expect(result.current.ui?.setIndex).toBe(2);
   });
+
+  it('resumeDraft restores next uncompleted set and defaultMuted', async () => {
+    const adapter = makeAdapter({
+      loadDraft: async () => ok({
+        currentExerciseIndex: 0,
+        currentSetIndex: 0,
+        session: {
+          id: 'w1_0',
+          workoutId: 'w1',
+          workoutName: 'Chest Day',
+          startedAt: '2026-01-01T00:00:00.000Z',
+          finishedAt: '2026-01-01T00:01:00.000Z',
+          status: 'partial',
+          sets: [{ exerciseId: 'ex1', setIndex: 0, targetReps: 2, completedReps: 2, weightKg: 10 }],
+        },
+      }),
+    });
+    const { result } = renderHook(() =>
+      useActiveWorkoutVM('w1', adapter, { defaultMuted: true, resumeDraft: true }),
+    );
+    await flush(); await flush();
+    expect(result.current.ui?.muted).toBe(true);
+    expect(result.current.ui?.setIndex).toBe(2);
+  });
 });

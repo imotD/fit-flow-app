@@ -19,16 +19,24 @@ export interface RootNavigatorProps {
   /** Tumpuk layar fullscreen (dipakai tab Home). */
   onPushScreen: (screen: FullscreenRoute) => void;
   onBack: () => void;
+  onResetStack: () => void;
 }
 
 export function RootNavigator(props: RootNavigatorProps) {
-  const { activeTab, current, settings, onSwitchTab, onPushScreen, onBack } = props;
+  const { activeTab, current, settings, onSwitchTab, onPushScreen, onBack, onResetStack } = props;
 
   // Fullscreen menumpuk di atas tab dan menyembunyikan tab bar (DESIGN §navigasi).
   if (current !== null) {
     return (
       <view className="root-nav">
-        <FullscreenRouter key={current} current={current} onPushScreen={onPushScreen} onBack={onBack} />
+        <FullscreenRouter
+          key={current}
+          current={current}
+          defaultMuted={settings.goals.defaultMuted}
+          onPushScreen={onPushScreen}
+          onBack={onBack}
+          onResetStack={onResetStack}
+        />
       </view>
     );
   }

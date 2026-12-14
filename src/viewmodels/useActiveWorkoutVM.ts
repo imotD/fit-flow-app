@@ -2,16 +2,21 @@
 import { useCallback, useEffect, useRef, useState } from '@lynx-js/react';
 
 import { createInitialState, reduceMachine } from '../engine/workoutMachine.js';
-import { currentItem } from '../engine/machineTransitions.js';
 import type { EngineEffect, MachineEvent, WorkoutState } from '../engine/machineTypes.js';
-import type { Exercise, Workout } from '../models/workout.js';
 import { isOk } from '../models/result.js';
-import { getWorkout } from '../repositories/workoutRepo.js';
-import { listExercises } from '../repositories/exerciseRepo.js';
-import { clearActiveDraft, saveActiveDraft } from '../repositories/sessionDraftRepo.js';
-import { playAudio, setAudioPhase as setNativeAudioPhase } from '../native/audioBridge.js';
-import { setKeepScreenOn } from '../native/wakeLockBridge.js';
-import { bridgePhase, isSetLogged, mapEngineAudioPhase, mkTick, shouldRenderTick, toDraft, toUi, toUiPhase, type ActiveWorkoutUi, type UiPhase } from './activeWorkoutMappers.js';
+import type { Exercise, Workout } from '../models/workout.js';
+
+import {
+  defaultActiveAdapter, namesFrom, resolveImages, runEffects, tickIntervalMs,
+  type ActiveWorkoutAdapter, type ActiveWorkoutOptions,
+} from './activeWorkoutHelpers.js';
+import {
+  bridgePhase, isSetLogged, mkTick, restoreStateFromDraft, shouldRenderTick,
+  toDraft, toUi, toUiPhase, type ActiveWorkoutUi, type UiPhase,
+} from './activeWorkoutMappers.js';
+
+export type { ActiveWorkoutAdapter, ActiveWorkoutOptions };
+export { defaultActiveAdapter };
 
 export interface ActiveWorkoutVM {
   ui: ActiveWorkoutUi | null;
@@ -25,37 +30,13 @@ export interface ActiveWorkoutVM {
 }
 
 const EMPTY_NAMES = new Map<string, string>();
-export interface ActiveWorkoutAdapter {
-  getWorkout: (id: string) => ReturnType<typeof getWorkout>;
-  listExercises: () => ReturnType<typeof listExercises>;
-  playAudio: typeof playAudio; setAudioPhase: typeof setNativeAudioPhase;
-  setKeepScreenOn: typeof setKeepScreenOn; saveDraft: typeof saveActiveDraft;
-  clearDraft: typeof clearActiveDraft; now: () => number;
-}
-export const defaultActiveAdapter: ActiveWorkoutAdapter = {
-  getWorkout: (id) => getWorkout(id), listExercises: () => listExercises(),
-  playAudio, setAudioPhase: setNativeAudioPhase, setKeepScreenOn,
-  saveDraft: saveActiveDraft, clearDraft: clearActiveDraft, now: () => Date.now(),
-};
 
-function runEffects(effects: EngineEffect[], adapter: ActiveWorkoutAdapter): void {
-  for (const fx of effects) {
-    if (fx.kind === 'play_sound') void adapter.playAudio(fx.soundId);
-    else void adapter.setAudioPhase(mapEngineAudioPhase(fx.phase));
-  }
-}
-function namesFrom(list: Exercise[]): Map<string, string> { return new Map(list.map((e) => [e.id, e.name])); }
-function resolveImages(state: WorkoutState, list: Exercise[]): Exercise['images'] {
-  const ex = list.find((e) => e.id === currentItem(state).exerciseId);
-  return ex?.images ?? null;
-}
-function tickIntervalMs(phase: WorkoutState['phase']): number | null {
-  if (phase === 'REST' || phase === 'COUNTDOWN') return 1000;
-  if (phase === 'ACTIVE_SET') return 200; // poll; setState only on meaningful change
-  return null;
-}
-
-export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWorkoutAdapter = defaultActiveAdapter): ActiveWorkoutVM {
+export function useActiveWorkoutVM(
+  workoutId: string | null,
+  adapter: ActiveWorkoutAdapter = defaultActiveAdapter,
+  options: ActiveWorkoutOptions = {},
+): ActiveWorkoutVM {
+  const { defaultMuted = false, resumeDraft = false } = options;
   const [state, setState] = useState<WorkoutState | null>(null);
   const [names, setNames] = useState<Map<string, string>>(EMPTY_NAMES);
   const [images, setImages] = useState<Exercise['images']>(null);
@@ -68,13 +49,18 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
   const syncState = useCallback((next: WorkoutState): void => {
     stateRef.current = next; setState(next); setImages(resolveImages(next, exercisesRef.current));
   }, []);
-  // Always keep ref current (timer internal), only re-render when meaningful.
   const commit = useCallback((prev: WorkoutState, next: WorkoutState, effects: EngineEffect[]) => {
     runEffects(effects, adapter);
     stateRef.current = next;
     void adapter.setAudioPhase(bridgePhase(next));
+    if (next.phase === 'SUMMARY') {
+      void adapter.setKeepScreenOn(false);
+      void adapter.saveDraft(toDraft(next, adapter.now())).then(() => {
+        setState(next); setImages(resolveImages(next, exercisesRef.current));
+      });
+      return;
+    }
     if (isSetLogged(prev, next)) void adapter.saveDraft(toDraft(next, adapter.now()));
-    if (next.phase === 'SUMMARY') { void adapter.saveDraft(toDraft(next, adapter.now())); void adapter.setKeepScreenOn(false); }
     if (shouldRenderTick(prev, next)) { setState(next); setImages(resolveImages(next, exercisesRef.current)); }
   }, [adapter]);
   const apply = useCallback((event: MachineEvent) => {
@@ -92,12 +78,20 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
       if (!isOk(wRes)) { setErrorMessage(wRes.error.message); setLoading(false); return; }
       if (!isOk(exRes)) { setErrorMessage(exRes.error.message); setLoading(false); return; }
       const workout: Workout = wRes.data; exercisesRef.current = exRes.data; setNames(namesFrom(exRes.data));
-      const started = reduceMachine(createInitialState(workout, false), { type: 'START', nowMs: adapter.now() });
+      const nowMs = adapter.now();
+      const draftRes = resumeDraft && adapter.loadDraft ? await adapter.loadDraft() : null;
+      if (!active) return;
+      const restored = draftRes && isOk(draftRes) && draftRes.data
+        ? restoreStateFromDraft(workout, draftRes.data, defaultMuted, nowMs)
+        : null;
+      const started = restored
+        ? { state: restored, effects: [] as EngineEffect[] }
+        : reduceMachine(createInitialState(workout, defaultMuted), { type: 'START', nowMs });
       runEffects(started.effects, adapter); void adapter.setKeepScreenOn(true); void adapter.setAudioPhase(bridgePhase(started.state));
       stateRef.current = started.state; setState(started.state); setImages(resolveImages(started.state, exRes.data)); setLoading(false);
     })();
     return () => { active = false; };
-  }, [workoutId, adapter]);
+  }, [workoutId, adapter, defaultMuted, resumeDraft]);
 
   useEffect(() => {
     if (timerRef.current !== null) { clearInterval(timerRef.current); timerRef.current = null; }
@@ -114,7 +108,6 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
   useEffect(() => () => {
     if (timerRef.current !== null) { clearInterval(timerRef.current); timerRef.current = null; }
     void adapter.setKeepScreenOn(false);
-    // Draft SUMMARY dipertahankan agar SessionSummaryView bisa membacanya.
     const phase = stateRef.current?.phase;
     if (phase !== 'SUMMARY' && phase !== 'COMPLETED') void adapter.clearDraft();
   }, [adapter]);
@@ -132,7 +125,6 @@ export function useActiveWorkoutVM(workoutId: string | null, adapter: ActiveWork
     const cur = stateRef.current; if (!cur || cur.phase === 'SUMMARY' || cur.phase === 'COMPLETED') return;
     let s = cur; let guard = 0; const now = adapter.now();
     while (s.phase !== 'SUMMARY' && s.phase !== 'COMPLETED' && guard < 20) { s = reduceMachine(s, { type: 'SKIP_EXERCISE', nowMs: now }).state; guard += 1; }
-    // Simpan draft DULU agar simulator membaca SUMMARY sebelum re-render & cleanup unmount.
     await adapter.saveDraft(toDraft(s, now));
     void adapter.setKeepScreenOn(false); void adapter.setAudioPhase(bridgePhase(s)); syncState(s);
   }, [adapter, syncState]);

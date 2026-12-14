@@ -64,4 +64,13 @@ describe('navigationReducer', () => {
     expect(initialNavigationState.stack).toEqual([]);
     expect(pushed).not.toBe(initialNavigationState);
   });
+
+  it('resetStack mengosongkan seluruh tumpukan fullscreen', () => {
+    const s1 = reduceNavigation(initialNavigationState, { type: 'PUSH', screen: 'workoutDetail' });
+    const s2 = reduceNavigation(s1, { type: 'PUSH', screen: 'activeWorkout' });
+    const s3 = reduceNavigation(s2, { type: 'PUSH', screen: 'sessionSummary' });
+    const reset = reduceNavigation(s3, { type: 'RESET_STACK' });
+    expect(reset).toEqual({ activeTab: 'home', stack: [] });
+    expect(currentRoute(reset)).toBeNull();
+  });
 });

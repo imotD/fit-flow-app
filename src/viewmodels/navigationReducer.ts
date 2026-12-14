@@ -17,7 +17,8 @@ export interface NavigationState {
 export type NavigationAction =
   | { type: 'SWITCH_TAB'; tab: TabRoute }
   | { type: 'PUSH'; screen: FullscreenRoute }
-  | { type: 'BACK' };
+  | { type: 'BACK' }
+  | { type: 'RESET_STACK' };
 
 export const initialNavigationState: NavigationState = {
   activeTab: 'home',
@@ -44,5 +45,7 @@ export function reduceNavigation(
       return state.stack.length === 0
         ? state
         : { ...state, stack: state.stack.slice(0, -1) };
+    case 'RESET_STACK':
+      return state.stack.length === 0 ? state : { ...state, stack: [] };
   }
 }

@@ -43,15 +43,13 @@ export const defaultEditorAdapter: WorkoutEditorAdapter = {
   saveCustomExercise: (exercise) => saveCustomExercise(exercise),
 };
 
-/** edit: muat asli; copy: duplikasi menjadi custom baru. */
+/** Muat workout sumber untuk edit atau salin (tanpa menulis storage sebelum Simpan). */
 function loadWorkoutForTarget(
   target: EditorTarget,
   adapter: WorkoutEditorAdapter,
 ): ReturnType<typeof getWorkout> {
   if (target.workoutId === null) return adapter.getWorkout('');
-  return target.mode === 'copy'
-    ? adapter.duplicateWorkout(target.workoutId)
-    : adapter.getWorkout(target.workoutId);
+  return adapter.getWorkout(target.workoutId);
 }
 
 /** Muat draft + opsi sesuai target editor (create/edit/copy). */
@@ -67,10 +65,11 @@ export async function loadEditorTarget(
   }
   const workout = await loadWorkoutForTarget(target, adapter);
   if (!isOk(workout)) return { ok: false, error: workout.error.message };
+  const name = target.mode === 'copy' ? `${workout.data.name} (Salinan)` : workout.data.name;
   return {
     ok: true,
     value: {
-      draft: { name: workout.data.name, exercises: toEditorExercises(workout.data, exercises.data) },
+      draft: { name, exercises: toEditorExercises(workout.data, exercises.data) },
       options,
     },
   };

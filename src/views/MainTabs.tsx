@@ -2,7 +2,7 @@
 // Tab presentational; seluruh data via ViewModel (repo/native hanya di VM).
 
 import type { FullscreenRoute, TabRoute } from '../viewmodels/navigationReducer.js';
-import { selectDetail, selectEditor } from '../viewmodels/selectionStore.js';
+import { selectDetail, selectEditor, selectResumeDraft } from '../viewmodels/selectionStore.js';
 import { useHomeVM } from '../viewmodels/useHomeVM.js';
 import { useProgressVM } from '../viewmodels/useProgressVM.js';
 import type { SettingsVM } from '../viewmodels/useSettingsVM.js';
@@ -44,7 +44,7 @@ export function MainTabs(props: MainTabsProps) {
         }}
         onResumeDraft={() => {
           const workoutId = home.draft?.workoutId;
-          if (workoutId !== undefined) selectDetail(workoutId);
+          if (workoutId !== undefined) selectResumeDraft(workoutId);
           onPushScreen('activeWorkout');
         }}
         onDiscardDraft={home.discardDraft}

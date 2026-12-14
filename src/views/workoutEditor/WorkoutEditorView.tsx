@@ -95,7 +95,7 @@ export function WorkoutEditorView(props: WorkoutEditorViewProps) {
 
           {items.map((exercise, index) => (
             <EditorExerciseCard
-              key={exercise.id}
+              key={`${exercise.id}-${index}`}
               exercise={exercise}
               isFirst={index === 0}
               isLast={index === items.length - 1}

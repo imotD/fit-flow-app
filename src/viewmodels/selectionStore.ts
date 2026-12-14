@@ -13,17 +13,24 @@ export interface EditorTarget {
 
 interface SelectionState {
   detailWorkoutId: string | null;
+  resumeDraft: boolean;
   editorTarget: EditorTarget;
 }
 
 let state: SelectionState = {
   detailWorkoutId: null,
+  resumeDraft: false,
   editorTarget: { mode: 'create', workoutId: null },
 };
 
 /** Buka detail workout tertentu. */
 export function selectDetail(workoutId: string): void {
-  state = { ...state, detailWorkoutId: workoutId };
+  state = { ...state, detailWorkoutId: workoutId, resumeDraft: false };
+}
+
+/** Tandai pemulihan draft aktif untuk workout tertentu. */
+export function selectResumeDraft(workoutId: string): void {
+  state = { ...state, detailWorkoutId: workoutId, resumeDraft: true };
 }
 
 /** Set target editor (buat baru / edit / salin). */

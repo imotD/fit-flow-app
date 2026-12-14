@@ -92,4 +92,25 @@ describe('useWorkoutEditorVM', () => {
     expect(id).toBeNull();
     expect(result.current.errorMessage).toBe('kosong');
   });
+
+  it('copy: save membuat id baru + copiedFromId tanpa menimpa sumber', async () => {
+    const saved: Workout[] = [];
+    const copyAdapter = makeAdapter({
+      saveCustom: async (w) => {
+        saved.push(w);
+        return ok(w);
+      },
+    });
+    const COPY: EditorTarget = { mode: 'copy', workoutId: 'chest-day' };
+    const { result } = renderHook(() => useWorkoutEditorVM(COPY, copyAdapter));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.data.name).toBe('Chest Day (Salinan)');
+    let id: string | null = null;
+    await act(async () => {
+      id = await result.current.save({ name: 'Chest Day (Salinan)', exercises: [] });
+    });
+    expect(id).not.toBe('chest-day');
+    expect(String(id).startsWith('w_new_')).toBe(true);
+    expect(saved[0]?.copiedFromId).toBe('chest-day');
+  });
 });

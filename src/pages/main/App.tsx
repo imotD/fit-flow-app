@@ -40,6 +40,7 @@ export function App(props: { onMounted?: () => void }) {
           onSwitchTab={navigation.switchTab}
           onPushScreen={navigation.push}
           onBack={navigation.back}
+          onResetStack={navigation.resetStack}
         />
       </ErrorBoundary>
     </view>

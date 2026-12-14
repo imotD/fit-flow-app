@@ -23,6 +23,8 @@ export interface NavigationVM {
   push: (screen: FullscreenRoute) => void;
   /** Pop satu layar; no-op saat stack kosong. */
   back: () => void;
+  /** Kosongkan seluruh stack fullscreen dan kembali ke tab aktif. */
+  resetStack: () => void;
 }
 
 export function useNavigationVM(): NavigationVM {
@@ -37,11 +39,12 @@ export function useNavigationVM(): NavigationVM {
     [],
   );
   const back = useCallback(() => dispatch({ type: 'BACK' }), []);
+  const resetStack = useCallback(() => dispatch({ type: 'RESET_STACK' }), []);
 
   const current = useMemo<FullscreenRoute | null>(
     () => currentRoute(state),
     [state],
   );
 
-  return { activeTab: state.activeTab, current, switchTab, push, back };
+  return { activeTab: state.activeTab, current, switchTab, push, back, resetStack };
 }

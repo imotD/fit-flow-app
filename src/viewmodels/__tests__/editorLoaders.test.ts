@@ -62,7 +62,7 @@ describe('loadEditorTarget', () => {
     expect(out.value.draft.exercises[0]?.id).toBe('bench-press');
   });
 
-  it('copy: memakai duplicateWorkout', async () => {
+  it('copy: memuat workout sumber dengan sufiks (Salinan) tanpa menulis storage', async () => {
     const out = await loadEditorTarget({ mode: 'copy', workoutId: 'chest-day' }, adapter());
     expect(out.ok).toBe(true);
     if (!out.ok) return;

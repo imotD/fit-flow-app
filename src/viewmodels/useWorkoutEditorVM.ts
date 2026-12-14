@@ -58,10 +58,14 @@ export function useWorkoutEditorVM(
 
   const save = useCallback(
     async (draft: EditorDraftInit): Promise<string | null> => {
+      const isEdit = target.mode === 'edit' && target.workoutId !== null;
       const result = await adapter.saveCustom({
-        id: target.workoutId ?? `w_new_${Date.now()}`,
+        id: isEdit ? target.workoutId! : `w_new_${Date.now()}`,
         name: draft.name,
         isBuiltIn: false,
+        ...(target.mode === 'copy' && target.workoutId !== null
+          ? { copiedFromId: target.workoutId }
+          : {}),
         items: draft.exercises.map(toWorkoutItem),
         updatedAt: new Date().toISOString(),
       });
